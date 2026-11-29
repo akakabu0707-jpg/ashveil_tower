@@ -355,7 +355,7 @@ body.invon #qTop,body.invon #qBar,body.invon #qMap,body.invon #qMarks,body.invon
 <div class="q qov" id="qSto"><div class="qbox"><div class="qh"><b>篝火のそばの箱</b><button id="qSX" type="button">閉じる<kbd>Esc</kbd></button></div><div id="qSL"></div><p class="em">選んでもう一度押すと、預ける／出す<kbd>Enter</kbd></p></div></div>
 <div class="q qov" id="qSk"><div class="qbox"><div class="qh"><b>技</b></div><div id="qSL2"></div><div class="ifoot"><span style="flex:1"></span><button id="qSkX" type="button" style="flex:0 0 88px;padding:13px 4px">閉じる<kbd>Esc</kbd></button></div></div></div>
 <div class="q qov" id="qEnd"><div class="qbox"><h2 id="qET"></h2><p id="qES"></p><button id="qEB" type="button">[ もう一度 ]<kbd>Enter</kbd></button></div></div>
-<div class="q qov on" id="qTitle"><div class="qbox"><h1>残火の塔</h1><p>塔の試作 ─ 3D　<span class="ver">v0.15.0</span></p><p class="pro">空から陽が落ちて、百年が経った。<br>砕けた陽のかけらは、灰の降る塔の頂に<br>今も眠っているという。<br><br>灯をひとつ提げて、あなたは登っていく。</p><p id="qRuns"></p><p>画面をドラッグした方向へ進む（8方向）。<br>指を離さなければ歩き続ける。通路は自動で駆け抜ける。<br>タップでもその方向へ一歩。敵の方向へ進むと攻撃。<br>歩くほど灯（残火）が減る。尽きると闇に蝕まれる。<br>人に向かって進むと話しかける。</p><button id="qGo" type="button">[ 塔へ ]<kbd>Enter</kbd></button><p class="kbh">移動　矢印 / WASD　斜め　Q E Z C（テンキー1〜9も可）<br>矢印2つ同時押しでも斜め　押しっぱなしで歩き続ける<br>話す 相手の方向へ移動　会話 Enter / Space　選択肢 1〜3<br>持ち物 I　技 K（1〜4で直接）　燎原 R<br>足元 G　足踏み Space　登る Enter　地図 M<br>持ち物の中：↑↓で選ぶ　Enterで使う　Tで投げる　Xで置く　Escで閉じる</p></div></div>
+<div class="q qov on" id="qTitle"><div class="qbox"><h1>残火の塔</h1><p>塔の試作 ─ 3D　<span class="ver">v0.16.0</span></p><p class="pro">空から陽が落ちて、百年が経った。<br>砕けた陽のかけらは、灰の降る塔の頂に<br>今も眠っているという。<br><br>灯をひとつ提げて、あなたは登っていく。</p><p id="qRuns"></p><p>画面をドラッグした方向へ進む（8方向）。<br>指を離さなければ歩き続ける。通路は自動で駆け抜ける。<br>タップでもその方向へ一歩。敵の方向へ進むと攻撃。<br>歩くほど灯（残火）が減る。尽きると闇に蝕まれる。<br>人に向かって進むと話しかける。</p><button id="qGo" type="button">[ 塔へ ]<kbd>Enter</kbd></button><p class="kbh">移動　矢印 / WASD　斜め　Q E Z C（テンキー1〜9も可）<br>矢印2つ同時押しでも斜め　押しっぱなしで歩き続ける<br>話す 相手の方向へ移動　会話 Enter / Space　選択肢 1〜3<br>持ち物 I　技 K（1〜4で直接）　燎原 R<br>足元 G　足踏み Space　登る Enter　地図 M<br>持ち物の中：↑↓で選ぶ　Enterで使う　Tで投げる　Xで置く　Escで閉じる</p></div></div>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -2912,16 +2912,17 @@ function build3D(){objScene.remove(floorG);floorG=new THREE.Group();objScene.add
   if(G.sx>=0)stairs3D(tw(G.sx),tz(G.sy));
   for(const o of G.objs||[]){if(o.t==='fire')bonfire(tw(o.x),tz(o.y));if(o.t==='chest'){const c=chest(tw(o.x),tz(o.y));c.g.scale.setScalar(.62);c.g.rotation.y=.2;}if(o.t==='remains')remains3D(o);if(o.t==='rack')rack3D(o);if(o.t==='box')box3D(o);if(o.t==='booth')booth3D(o);if(o.t==='spear')spear3D(o);if(o.t==='anvil')anvil3D(o);}
   for(const it of G.items)itemModel(it);
+  for(const t of G.traps||[])trap3D(t);
   for(const n of G.npcs||[])if(NPCS[n.id].lamp&&!n.gone)LIGHTS.push({p:new THREE.Vector3(tw(n.x),1.3,tz(n.y)),col:NPCS[n.id].lamp,rad:4.2,fl:Math.random()*9});
   {const L2=G.mode==='tower'&&SECTIONS[G.section].light;if(L2)for(const L of LIGHTS)if(L.col[0]===1.5)L.col=L2.slice();}
   for(let j=0;j<MH;j++)for(let i=0;i<MW;i++){const k=(j*MW+i)*4;mapTexData[k]=MAP[j*MW+i]*255;mapTexData[k+1]=0;mapTexData[k+2]=0;mapTexData[k+3]=255;}
   mapTex.needsUpdate=true;}
-function nextFloor(){if(G.story.serv==='wait')G.story.serv='left';G.floor++;wipe();G.seen=null;dash=null;const{m,rooms}=genFloor();Object.assign(G,{m,rooms,foes:[],items:[],objs:[],spawnT:0,sight:0});
+function nextFloor(){if(G.story.serv==='wait')G.story.serv='left';G.floor++;wipe();G.seen=null;dash=null;const{m,rooms}=genFloor();Object.assign(G,{m,rooms,foes:[],items:[],objs:[],spawnT:0,sight:0,nest:null,traps:[]});
   const sr=pick(rooms);[G.sx,G.sy]=spot(sr);const pr=rooms.find(r=>r!==sr)||sr;const[px,py]=spot(pr);Object.assign(G.P,{x:px,y:py});placeStory(pr);placeCameo(pr);placeAllies();
   const KF=keeperFloor();if(KF){G.sx=-9;const br=rooms.reduce((a,b)=>b.w*b.h>a.w*a.h?b:a);spawnFoe(spot(br),SECTIONS[G.section].keeper);}
   for(let i=0;i<ri(5,7);i++)if(!KF||i<2)spawnFoe();
   for(let i=0;i<ri(4,7);i++){const[x,y]=spot();G.items.push({...randItem(),x,y});}
-  placeRemains();placeBoxes();
+  placeRemains();placeBoxes();placeNest(pr);G.traps=[];placeTraps();
   build3D();HP.x=tw(px);HP.z=tz(py);camPos.set(HP.x,0,HP.z);
   const FN=SECTIONS[G.section].floors[G.floor-1];showBanner(`${absFloor()}階`,FN[0]);say(FN[1]);if(keeperFloor())chat('keeper');else if(Math.random()<.5)chat('floor');G.hurtSaid=0;updUI();save();}
 const HP=player;// the knight's 3D body (the old player object): only its position, facing and model are used
@@ -2946,7 +2947,7 @@ function hitFoe(f,dmg,src){if(f.shellT>0)dmg=Math.max(1,Math.ceil(dmg/2));if(FOE
     if(FOE[f.k].boss){G.over=true;setTimeout(()=>end(true),1200);}}
   else if(FOE[f.k].split&&f.hp>3&&Math.random()<.5){const n=[[1,0],[-1,0],[0,1],[0,-1]].map(([a,b])=>[f.x+a,f.y+b]).find(([x,y])=>G.m[y]&&G.m[y][x]&&!unitAt(x,y));
     if(n){const h=Math.ceil(f.hp/2);f.hp-=h;const s=spawnFoe(n,'ooze');s.hp=h;s.max=f.max;s.atk=f.atk;s.sleep=false;say('粘体が分かれた');}}}
-function hitP(dmg,by){{const sv=liveAllies().find(a=>a.id==='servan'&&Math.max(Math.abs(a.x-G.P.x),Math.abs(a.y-G.P.y))===1);if(sv&&Math.random()<.3){say('セルヴァンが攻撃を受け止めた');hitAlly(sv,dmg,by);return;}}const d=Math.max(1,Math.round((dmg-defP())*(armFx('fury')?1.2:1)*(G.P.guardT>0?.5:1)));ultGain(d*1.0);G.P.hp-=d;say(`${by}から${d}のダメージを受けた`);if(G.P.hp>0&&G.P.hp<G.P.max*.3&&!G.hurtSaid){G.hurtSaid=1;chat('hurt');}HP.c.flash=.25;shake=Math.max(shake,.18);shock(new THREE.Vector3(HP.x,1,HP.z),[1,.25,.15],null,false);
+function hitP(dmg,by){{const sv=liveAllies().find(a=>a.id==='servan'&&Math.max(Math.abs(a.x-G.P.x),Math.abs(a.y-G.P.y))===1);if(sv&&by!=='棘'&&by!=='矢'&&Math.random()<.3){say('セルヴァンが攻撃を受け止めた');hitAlly(sv,dmg,by);return;}}const d=Math.max(1,Math.round((dmg-defP())*(armFx('fury')?1.2:1)*(G.P.guardT>0?.5:1)));ultGain(d*1.0);G.P.hp-=d;say(`${by}から${d}のダメージを受けた`);if(G.P.hp>0&&G.P.hp<G.P.max*.3&&!G.hurtSaid){G.hurtSaid=1;chat('hurt');}HP.c.flash=.25;shake=Math.max(shake,.18);shock(new THREE.Vector3(HP.x,1,HP.z),[1,.25,.15],null,false);
   if(G.P.hp<=0){G.P.hp=0;say(`${by}に倒された…`);G.over=true;HP.dieT=0;setTimeout(()=>end(false),900);}}
 // one blow at a time: each attack is queued and plays out before the next one starts
 const SEQ=[];let seqT=0;
@@ -2989,6 +2990,7 @@ function act(dx,dy){if(!G||G.over||busy()||G.P.sleepT>0)return false;const P=G.P
     // stepping into a corridor starts a dash that follows it to its end
     if(!inRoom(tx,ty)&&!G.foes.some(f=>f.hp>0&&!f.sleep&&Math.max(Math.abs(f.x-tx),Math.abs(f.y-ty))<=3))dash={px:ox,py:oy,hp:P.hp};else dash=null;
     const it=itemAt(tx,ty);if(it){if(P.inv.length<14){pickUp(it);}else say(`${nameOf(it)}がある（持ち物がいっぱい）`);}
+    {const tr=trapAt(tx,ty);if(tr)springTrap(tr);}nestCheck();noticeTraps(false);
     if(it)dash=null;if(tx===G.sx&&ty===G.sy){say(G.mode==='base'?'塔の入口だ':'上り階段がある');dash=null;}}
   endTurn();return true;}
 function pickUp(it){G.items.splice(G.items.indexOf(it),1);if(it.g)floorG.remove(it.g);const{x,y,g,...o}=it;addInv(o);if(ITEM[o.id].k!=='e')say(`${nameOf(o)}を拾った`);}
@@ -3048,7 +3050,7 @@ function useItem(i){const it=G.P.inv[i],P=G.P;const id=it.id,k=ITEM[id].k;
   switch(id){
     case'heal':P.hp=Math.min(P.max,P.hp+30);say('傷が癒えた');break;case'big':P.max+=5;P.hp=P.max;say('体の奥から力が満ちる');break;
     case'str':P.str++;say('力が湧いてきた');break;case'poison':if(armFx('nopoison')){say('毒だ。……だが、法衣が守ってくれた');break;}P.hp=Math.max(1,P.hp-8);P.str=Math.max(1,P.str-1);say('うっ…毒だ');break;
-    case'sight':G.sight=1;say('この階の物と階段が分かる');break;case'confz':P.conf=8;say('目が回る…');break;
+    case'sight':G.sight=1;for(const t of G.traps||[])revealTrap(t,true);say('この階の物と階段と罠が分かる');break;case'confz':P.conf=8;say('目が回る…');break;
     case'sleep':{let n=0;for(const f of G.foes)if(f.hp>0&&Math.hypot(f.x-P.x,f.y-P.y)<7){f.sleep=true;n++;}say(n?'敵が眠りについた':'何も起きなかった');break;}
     case'mapS':G.sight=Math.max(G.sight||0,.5);say('階段の場所が頭に浮かぶ');break;
     case'blast':{say('炎が巻き起こった！');shock(new THREE.Vector3(HP.x,.8,HP.z),[1,.5,.15],null,true);shock(new THREE.Vector3(HP.x,.4,HP.z),[1,.3,.1],null,true);shake=.35;
@@ -3142,12 +3144,14 @@ function holdTick(dt){if(!hold||G.over)return;if(anyOv()){hold=null;return;}
   hold.t+=dt;if((hold.t<0&&!hold.last)||busy())return;if(hold.last&&!hold.d){hold=null;return;}
   if(hold.last){act(...hold.d);hold=null;return;}
   if(hold.n>0&&G.foes.some(f=>f.hp>0&&!f.sleep&&Math.max(Math.abs(f.x-G.P.x),Math.abs(f.y-G.P.y))<=3)){hold=null;return;}
+  if(hold.n>0){const t=trapAt(G.P.x+hold.d[0],G.P.y+hold.d[1]);if(t&&t.seen){hold=null;return;}}
   if(act(...hold.d)){hold.n++;hold.t=hold.n===1?-.22:0;}else hold=null;}
 // ---------- corridor dash: keep going while the corridor has one way on ----------
 let dash=null;
 function dashTick(){if(!dash||busy()||G.over||hold&&hold.n||anyOv())return;const P=G.P;
   if(P.hp<dash.hp||inRoom(P.x,P.y)||itemAt(P.x,P.y)||G.foes.some(f=>f.hp>0&&!f.sleep&&Math.max(Math.abs(f.x-P.x),Math.abs(f.y-P.y))<=3)){dash=null;STEP=.13;return;}
   const ways=[[1,0],[-1,0],[0,1],[0,-1]].filter(([a,b])=>G.m[P.y+b]&&G.m[P.y+b][P.x+a]&&!(P.x+a===dash.px&&P.y+b===dash.py));
+  if(ways.length===1){const t=trapAt(P.x+ways[0][0],P.y+ways[0][1]);if(t&&t.seen){dash=null;STEP=.13;return;}}
   if(ways.length!==1){dash=null;STEP=.13;return;}
   STEP=.075;const d=dash;act(...ways[0]);if(dash===d)dash=null;if(!dash)STEP=.13;}
 // ---------- the map in the corner of your eye: what you have seen of this floor ----------
@@ -3165,6 +3169,7 @@ function drawMap(){if(!mapMode){mc.style.visibility='hidden';return;}mc.style.vi
   const dot=(x,y,col,r)=>{mx.fillStyle=col;mx.beginPath();mx.arc(x*cs+cs/2,y*cs+cs/2,cs*r,0,7);mx.fill();};
   if(G.sx>=0&&(S[G.sy*DW+G.sx]||G.sight)){mx.strokeStyle='#cfe0ff';mx.lineWidth=1.2;mx.strokeRect(G.sx*cs+1,G.sy*cs+1,cs-2,cs-2);}
   for(const it of G.items)if(S[it.y*DW+it.x]||G.sight>=1)dot(it.x,it.y,'#7fe0d0',.26);
+  for(const t of G.traps||[])if(t.seen){mx.fillStyle='#d06040';mx.fillRect(t.x*cs+cs*.3,t.y*cs+cs*.3,cs*.4,cs*.4);}
   for(const f of G.foes)if(f.hp>0&&!(f.k==='mimic'&&f.sleep)&&((room&&room===inRoom(f.x,f.y))||Math.max(Math.abs(f.x-P.x),Math.abs(f.y-P.y))<=2))dot(f.x,f.y,FOE[f.k].boss?'#ff5040':'#ff7060',.4);
   for(const a of liveAllies())dot(a.x,a.y,'#7fb8ff',.38);
   dot(P.x,P.y,performance.now()%700<420?'#ffe27a':'#a8903a',.45);}
@@ -3183,7 +3188,7 @@ addEventListener('keydown',e=>{const k=e.code;if(e.ctrlKey||e.metaKey||e.altKey)
   if(isOn('qSto')){const d=KD[k],n=stoList().length;if(d&&d[0]===0&&n){stoSel=(stoSel+d[1]+n)%n;renderStore();return;}if(e.repeat)return;
     if(k==='Enter'||k==='Space')stoMove(stoSel);else if(k==='Escape'||k==='Backspace'||k==='KeyI')Q('qSto').classList.remove('on');return;}
   if(isOn('qSk')){const n=SKIDS.length+1,d=KD[k];if(d&&d[0]===0){skSel=(skSel+d[1]+n)%n;renderSk();return;}if(e.repeat)return;
-    if(/^Digit[1-4]$/.test(k)){useSkill(SKIDS[+k.slice(-1)-1]);return;}if(k==='KeyR'){useUlt();return;}
+    if(/^Digit[1-4]$/.test(k)){useSkill(SKIDS[+k.slice(-1)-1]);return;}if(/^Digit[56]$/.test(k)){const a=liveAllies().filter(q=>AULT[q.id])[+k.slice(-1)-5];if(a)useAllyUlt(a.id);return;}if(k==='KeyR'){useUlt();return;}
     if(k==='Enter'||k==='Space'){if(skSel===SKIDS.length)useUlt();else useSkill(SKIDS[skSel]);}else if(k==='Escape'||k==='KeyK'||k==='Backspace')closeSk();return;}
   if(isOn('qDir')){if(e.repeat)return;if(KD[k]){Q('qDir').classList.remove('on');dirCb&&dirCb(KD[k]);}else if(k==='Escape'||k==='Backspace')Q('qDir').classList.remove('on');return;}
   if(isOn('qInv')){const n=G.P.inv.length,d=KD[k];
@@ -3206,7 +3211,7 @@ addEventListener('keydown',e=>{const k=e.code;if(e.ctrlKey||e.metaKey||e.altKey)
   else if(k==='KeyG'||k==='Comma')Q('qFoot').click();
   else if(k==='Enter'||k==='NumpadEnter'||k==='Period'&&e.shiftKey)Q('qStair').click();
   else if(k==='KeyM')Q('qMapB').click();
-  else if(k==='KeyK')openSk();else if(k==='KeyR')useUlt();else if(/^Digit[1-4]$/.test(k)&&G.mode==='tower')useSkill(SKIDS[+k.slice(-1)-1]);},true);
+  else if(k==='KeyK')openSk();else if(k==='KeyR')useUlt();else if(/^Digit[1-4]$/.test(k)&&G.mode==='tower')useSkill(SKIDS[+k.slice(-1)-1]);else if(/^Digit[56]$/.test(k)&&G.mode==='tower'){const a=liveAllies().filter(q=>AULT[q.id])[+k.slice(-1)-5];if(a)useAllyUlt(a.id);}},true);
 addEventListener('keyup',e=>{KEYS.delete(e.code);},true);
 addEventListener('blur',()=>{KEYS.clear();});
 // ---------- menus ----------
@@ -3260,7 +3265,7 @@ Q('qIA').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b
   else if(a==='drop'){if(itemAt(G.P.x,G.P.y)){say('ここには置けない');return;}const it=G.P.inv.splice(sel,1)[0];const n={...it,x:G.P.x,y:G.P.y};G.items.push(n);itemModel(n);say(`${nameOf(it)}を置いた`);closeInv();endTurn();}};
 Q('qIX').onclick=invCancel;Q('qInvB').onclick=openInv;
 Q('qMapB').onclick=()=>{mapMode=(mapMode+1)%3;};
-Q('qWait').onclick=()=>{if(!G.over&&!busy())endTurn();};
+Q('qWait').onclick=()=>{if(!G.over&&!busy()){if(G.mode==='tower')noticeTraps(true);endTurn();}};
 Q('qStair').onclick=()=>{if(G.over||busy()||anyOv()||G.P.x!==G.sx||G.P.y!==G.sy)return;if(G.mode==='base')chooseSection();else nextFloor();};
 Q('qFoot').onclick=()=>{const it=itemAt(G.P.x,G.P.y);if(!it)return;if(G.P.inv.length>=14){say('持ち物がいっぱいだ');return;}pickUp(it);endTurn();};
 let dirCb=null;
@@ -3279,7 +3284,7 @@ function end(won){G.over=true;const P=G.P,sec=SECTIONS[G.section];
   Q('qEB').firstChild.textContent='[ 野営地へ戻る ]';Q('qEnd').classList.add('on');}
 Q('qEB').onclick=()=>{Q('qEnd').classList.remove('on');HP.c.g.rotation.x=0;HP.c.g.position.y=0;HP.dieT=undefined;HP.c.poseW=0;goBase(G.P.hp>0?'篝火の温もりの中で、ひと息ついた。':'……野営地で目を覚ました。');};
 // ---------- keep the run between visits (only the rules; models are rebuilt) ----------
-function save(){try{if(G.over)return;syncProf();const s={...G,foes:G.foes.filter(f=>f.hp>0).map(({c,o,...f})=>f),items:G.items.map(({g,...i})=>i),npcs:(G.npcs||[]).map(({c,o,...n})=>n),allies:(G.allies||[]).filter(a=>a.hp>0).map(({c,o,...a})=>a)};localStorage.setItem('ashveil_rl3',JSON.stringify(s));}catch(e){}}
+function save(){try{if(G.over)return;syncProf();const s={...G,foes:G.foes.filter(f=>f.hp>0).map(({c,o,...f})=>f),items:G.items.map(({g,...i})=>i),npcs:(G.npcs||[]).map(({c,o,...n})=>n),allies:(G.allies||[]).filter(a=>a.hp>0).map(({c,o,...a})=>a),traps:(G.traps||[]).map(({g,...t})=>t),objs:(G.objs||[]).map(({lid,...o})=>o)};localStorage.setItem('ashveil_rl3',JSON.stringify(s));}catch(e){}}
 function load(){let g=null;try{g=JSON.parse(localStorage.getItem('ashveil_rl3')||'null');}catch(e){}if(!g||!g.m)return false;
   G=g;G.P.ember??=100;G.P.emax??=100;G.P.sleepT??=0;G.foes=G.foes.filter(f=>FOE[f.k]);G.foes.forEach(unit3D);G.story=G.story||{};G.npcs=(G.npcs||[]).filter(n=>!n.gone||n.dead);G.npcs.forEach(n=>{npc3D(n);if(n.dead)n.dt=9;});G.objs=G.objs||[];G.allies=(G.allies||[]);G.allies.forEach(ally3D);rebuildHero();if(!G.mode){localStorage.removeItem('ashveil_rl3');return false;}build3D();HP.x=tw(G.P.x);HP.z=tz(G.P.y);camPos.set(HP.x,0,HP.z);say('— 続きから —');updUI();return true;}
 Q('qGo').onclick=()=>{Q('qTitle').classList.remove('on');if(!load())newGame();};
@@ -3441,7 +3446,7 @@ function settleAllies(){if(G.settled)return;G.settled=true;
   saveProf();}
 // ---------- what a companion does on its turn ----------
 function alliesTurn(){const P=G.P;if(!DIST)DIST=bfs();
-  for(const a of liveAllies()){if(G.turn%4===0&&a.hp<a.max&&P.ember>0)a.hp++;
+  for(const a of liveAllies()){if(G.turn%4===0&&a.hp<a.max&&P.ember>0)a.hp++;if(a.guardT>0)a.guardT--;
     const near=G.foes.filter(f=>f.hp>0&&Math.max(Math.abs(f.x-a.x),Math.abs(f.y-a.y))===1&&canStep(a.x,a.y,f.x-a.x,f.y-a.y));
     a.cd=Math.max(0,(a.cd||0)-1);
     if(a.id==='mirea'&&!a.cd){const hurt=[G.P,...liveAllies()].filter(u=>u.hp<u.max*.4);if(hurt.length){a.cd=8;allyHeal(a);continue;}}
@@ -3462,12 +3467,12 @@ function lucaThrust(a,t){push(()=>{if(a.hp<=0||G.over)return 0;a.face=Math.atan2
   push(()=>{for(const f of t.fs)if(f.hp>0)hitFoe(f,Math.round(a.atk*1.3),'ルカ');updUI();return .2;});}
 function allyAttack(a,f){
   push(()=>{if(a.hp<=0||f.hp<=0||G.over)return 0;strike(a,a.c,'hero',f.x,f.y,a.x,a.y);a.o.face=a.face;return .13;});
-  push(()=>{if(a.hp<=0||f.hp<=0||G.over)return 0;if(Math.random()<.1)say(`${ALLY[a.id].n}の攻撃は外れた`);else{hitFoe(f,Math.max(1,Math.round(a.atk*rnd(.85,1.15))),ALLY[a.id].sn);thornSting(f,a);}updUI();return .18;});}
+  push(()=>{if(a.hp<=0||f.hp<=0||G.over)return 0;if(Math.random()<.1)say(`${ALLY[a.id].n}の攻撃は外れた`);else{const dd=Math.max(1,Math.round(a.atk*rnd(.85,1.15)));aultGain(a,dd*.9);hitFoe(f,dd,ALLY[a.id].sn);thornSting(f,a);}updUI();return .18;});}
 const adjAlly=f=>liveAllies().find(a=>Math.max(Math.abs(f.x-a.x),Math.abs(f.y-a.y))===1&&canStep(f.x,f.y,a.x-f.x,a.y-f.y));
 function foeAttackAlly(f,a){const D=FOE[f.k];
   push(()=>{if(!alive(f)||a.hp<=0)return 0;strike(f,f.c,D.heavy?'heavy':D.pose==='fn'?null:D.pose,a.x,a.y,f.x,f.y);f.o.face=f.face;if(D.pose==='fn')f.T=D.T;return .15;});
   push(()=>{if(!alive(f)||a.hp<=0)return 0;if(Math.random()<.1){say(`${D.n}の攻撃は外れた`);return .2;}hitAlly(a,Math.round(f.atk*rnd(.85,1.15)),D.n);updUI();return .24;});}
-function hitAlly(a,dmg,by){const d=Math.max(1,dmg-a.def);a.hp-=d;say(`${ALLY[a.id].sn}は${by}から${d}のダメージを受けた`);a.c.flash=.25;shock(new THREE.Vector3(a.o.x,1,a.o.z),[1,.35,.2],null,false);
+function hitAlly(a,dmg,by){const d=Math.max(1,Math.round((dmg-a.def)*(a.guardT>0?.5:1)));aultGain(a,d*1.4);a.hp-=d;say(`${ALLY[a.id].sn}は${by}から${d}のダメージを受けた`);a.c.flash=.25;shock(new THREE.Vector3(a.o.x,1,a.o.z),[1,.35,.2],null,false);
   if(a.hp<=0){a.hp=0;a.dieT=0;say(`${ALLY[a.id].n}は倒れた……`);}}
 function allyTick(dt,t){for(const a of G.allies||[]){if(!a.c)continue;const mv=glide(a.o,tw(a.x),tz(a.y),dt);if(a.face!==undefined)a.o.face=a.face;
   if(a.hp<=0){a.dieT=(a.dieT||0)+dt;const k=Math.min(1,a.dieT/.9);a.c.poseW=1;a.c.pose=HURT;a.c.g.rotation.x=-k*1.35;a.c.g.position.y=-k*k*.7;place(a.o,false,dt,t);a.c.g.rotation.x=-k*1.35;a.c.g.position.y=-k*k*.7;if(a.dieT>1.4){objScene.remove(a.c.g);a.c=null;}continue;}
@@ -3491,7 +3496,7 @@ function campTalk(n){const id=n.id,A=ALLY[id],S=PROF.allies[id],inP=PROF.party.i
     ['話すだけ',()=>[]]]});
   talkOpen(A.n,lines,null,n);}
 function partyHud(){return liveAllies().concat((G.allies||[]).filter(a=>a.hp<=0)).map(a=>{const k=a.hp/a.max,n=10,q=Math.max(0,Math.min(n,Math.round(k*n)));
-  return`\n<span class="al">${ALLY[a.id].sn} Lv${a.lv} [${a.hp>0?'#'.repeat(q)+'.'.repeat(n-q):'倒れた....'}] ${a.hp}/${a.max}</span>`;}).join('');}
+  return`\n<span class="al">${ALLY[a.id].sn} Lv${a.lv} [${a.hp>0?'#'.repeat(q)+'.'.repeat(n-q):'倒れた....'}] ${a.hp}/${a.max}${a.hp>0&&(a.ult||0)>=100?' <b class="u full">★</b>':''}</span>`;}).join('');}
 
 // ---------- small voices on the way up ----------
 const CHAT={
@@ -3609,8 +3614,9 @@ function closeSk(){Q('qSk').classList.remove('on');}
 function renderSk(){const P=G.P;const rows=[...SKIDS.map((id,i)=>{const S=SKILLS[id],lock=P.lv<S.lv;
     return`<button class="it${i===skSel?' sel':''}${lock?' no':''}" data-s="${id}" type="button"><span><b>${S.n}</b>　<small>${lock?`Lv${S.lv}で覚える`:S.d}</small></span><small>灯 ${S.cost}<kbd>${i+1}</kbd></small></button>`;}),
     `<button class="it ult${skSel===SKIDS.length?' sel':''}${(P.ult||0)<100?' no':''}" data-s="ult" type="button"><span><b>${ULT.n}</b>　<small>${ULT.d}</small></span><small>${Math.floor(P.ult||0)}%<kbd>R</kbd></small></button>`];
+  liveAllies().filter(a=>AULT[a.id]).forEach((a,i)=>rows.push(`<button class="it ult${(a.ult||0)<100?' no':''}" data-s="a:${a.id}" type="button"><span><b>${AULT[a.id].n}</b>　<small>${AULT[a.id].d}</small></span><small>${Math.floor(a.ult||0)}%<kbd>${i+5}</kbd></small></button>`));
   Q('qSL2').innerHTML=rows.join('');}
-Q('qSL2').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;const id=b.dataset.s;if(id==='ult')useUlt();else useSkill(id);};
+Q('qSL2').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;const id=b.dataset.s;if(id==='ult')useUlt();else if(id.startsWith('a:'))useAllyUlt(id.slice(2));else useSkill(id);};
 Q('qSkB').onclick=openSk;Q('qSkX').onclick=closeSk;
 
 // ================= the second section: a cold cathedral inside the tower =================
@@ -3827,6 +3833,52 @@ const CAMEO={luca:{2:['あ、やっぱり来てた！ 僕、こっそり後を�
 function placeCameo(pr){if(G.section<2||G.floor!==3||Math.random()>.6)return;const off=Object.keys(PROF.allies).filter(id=>!PROF.party.includes(id)&&CAMEO[id]);if(!off.length)return;
   const id=pick(off),others=G.rooms.filter(r=>r!==pr);addNpc(id,innerSpot(pick(others.length?others:G.rooms)),{cameo:true});}
 function cameoTalk(n){const L=CAMEO[n.id][G.section]||CAMEO[n.id][2];talkOpen(NPCS[n.id].n,[...L,{do:()=>{const it=n.id==='mirea'?{id:'oil'}:randItem();if(G.P.inv.length<14){addInv(it);say(`${nameOf(it)}を受け取った`);}}}],()=>npcVanish(n,''),n);}
+
+// ================= traps hidden in the floor, and rooms where monsters sleep in heaps =================
+const TRAPS={
+  spike:{n:'棘の床',col:0xa04030},sleep:{n:'眠りの霧',col:0x7080c0},warp:{n:'飛ばし石',col:0x60a0a0},
+  ember:{n:'灯喰いの穴',col:0x302018},alarm:{n:'警鐘の糸',col:0xc0a040},arrow:{n:'矢の仕掛け',col:0x806040},rust:{n:'錆の水',col:0x8a5a2a}};
+function placeTraps(){if(G.mode!=='tower'||keeperFloor())return;G.traps=[];const n=Math.min(7,2+Math.floor((absFloor()-1)/4)+ri(0,1));const kinds=Object.keys(TRAPS);
+  for(let i=0;i<n;i++){const[x,y]=spot();if(itemAt(x,y)||objAt(x,y)||(x===G.sx&&y===G.sy)||(x===G.P.x&&y===G.P.y))continue;G.traps.push({x,y,k:pick(kinds),seen:false});}}
+const trapAt=(x,y)=>(G.traps||[]).find(t=>t.x===x&&t.y===y);
+function trap3D(t){if(!t.seen)return;const{g,M}=prop(tw(t.x),tz(t.y));t.g=g;const c=M('metal',TRAPS[t.k].col,.5);part(g,B(.8,.02,.8),M('stone',0x1a1612,0),0,.012);
+  part(g,B(.5,.03,.08),c,0,.03,0,0,Math.PI/4);part(g,B(.5,.03,.08),c,0,.03,0,0,-Math.PI/4);}
+function revealTrap(t,quiet){if(t.seen)return;t.seen=true;trap3D(t);if(!quiet)say(`${TRAPS[t.k].n}を見つけた`);}
+function noticeTraps(all){const P=G.P;for(const t of G.traps||[])if(!t.seen&&Math.max(Math.abs(t.x-P.x),Math.abs(t.y-P.y))<=1&&(all||Math.random()<.12))revealTrap(t);}
+function springTrap(t){const P=G.P;revealTrap(t,true);say(`${TRAPS[t.k].n}だ！`);dash=null;hold=null;shake=Math.max(shake,.2);
+  if(t.k==='spike')hitP(6+absFloor()*1.2|0,'棘');
+  else if(t.k==='arrow'){streak(HP.x+3,HP.z,HP.x,HP.z,'-',[.95,.9,.75]);hitP(8+absFloor()|0,'矢');}
+  else if(t.k==='sleep'){if(armFx('stout'))say('丸鎧が霧を弾いた');else{P.sleepT=Math.max(P.sleepT,3);say('眠ってしまった……');}}
+  else if(t.k==='warp'){const[x,y]=spot();P.x=x;P.y=y;HP.x=tw(x);HP.z=tz(y);say('どこかへ飛ばされた');}
+  else if(t.k==='ember'){const v=Math.min(P.ember,15);P.ember-=v;say(`灯が吸われた（-${v}）`);}
+  else if(t.k==='alarm'){for(const f of G.foes)if(f.hp>0&&!FOE[f.k].mimic){f.sleep=false;f.aware=true;}say('けたたましい音が鳴り響いた');}
+  else if(t.k==='rust'){if(armFx('norust'))say('鎧が錆を弾いた');else if(P.sword>0){P.sword--;say(`拾った剣が錆びた（+${P.sword}）`);}else if(P.shield>0){P.shield--;say(`拾った盾が錆びた（+${P.shield}）`);}else say('……錆びる物は、持っていなかった');}
+  if(t.k!=='spike'&&t.k!=='arrow')updUI();}
+// ---------- the monster nest ----------
+function placeNest(pr){if(G.mode!=='tower'||keeperFloor()||G.floor<2||Math.random()>.13)return;const cand=G.rooms.filter(r=>r!==pr&&r.w*r.h>=16&&!(G.sx>=0&&inRoom(G.sx,G.sy)===r));if(!cand.length)return;
+  const r=pick(cand);G.nest={x:r.x,y:r.y,w:r.w,h:r.h,woke:false};const n=Math.min(r.w*r.h/2|0,ri(6,10));
+  for(let i=0;i<n;i++){const[x,y]=spot(r);if(unitAt(x,y))continue;const f=spawnFoe([x,y]);f.sleep=true;f.nest=true;}
+  for(let i=0;i<ri(4,6);i++){const[x,y]=spot(r);if(!itemAt(x,y))G.items.push({...randItem(),x,y});}}
+function nestCheck(){const N=G.nest;if(!N||N.woke)return;const P=G.P;if(P.x>=N.x&&P.x<N.x+N.w&&P.y>=N.y&&P.y<N.y+N.h){N.woke=true;
+  for(const f of G.foes)if(f.nest&&f.hp>0){f.sleep=false;f.aware=true;}shake=.45;showBanner('',  '魔物の巣だ！');say('魔物の巣だ！ 眠っていたものたちが一斉に目を覚ました');dash=null;hold=null;chat('hurt');}}
+// ================= companions' great blows =================
+const AULT={
+  luca:{n:'流星突き',d:'ルカが一直線に駆け抜け、並んだ敵をまとめて貫く。'},
+  servan:{n:'誓いの盾',d:'4ターンの間、味方全員の受けるダメージが半分になる。セルヴァンの傷も癒える。'},
+  mirea:{n:'灯りの祝福',d:'灯を40戻し、味方全員の傷を大きく癒やして、異常を消す。'}};
+const aultGain=(a,v)=>{if(!a||a.hp<=0||!AULT[a.id])return;const was=a.ult||0;a.ult=Math.min(100,was+v);if(was<100&&a.ult>=100)say(`${ALLY[a.id].sn}の大技が使える`);};
+function useAllyUlt(id){const a=liveAllies().find(q=>q.id===id),P=G.P;if(!a||!G||G.over||busy()||G.mode!=='tower'||P.sleepT>0)return;if((a.ult||0)<100){say(`${ALLY[id].sn}の大技はまだ使えない`);return;}
+  closeSk();a.ult=0;dash=null;hold=null;say(`${ALLY[id].sn}「${{luca:'いきます！ 流星突き！',servan:'……退かん。誓いの盾だ。',mirea:'みんなの火に、祝福を。'}[id]}」`);
+  if(id==='luca'){let best=null;for(const[u,v]of MIR8){const hits=[];let x=a.x,y=a.y;for(let i=0;i<5;i++){if(!canStep(x,y,u,v))break;x+=u;y+=v;const f=G.foes.find(q=>q.hp>0&&q.x===x&&q.y===y);if(f)hits.push(f);else if(unitAt(x,y))break;}
+      if(!best||hits.length>best.hits.length)best={u,v,hits};}
+    push(()=>{a.face=Math.atan2(best.u,best.v);strike(a,a.c,'hero',a.x+best.u,a.y+best.v,a.x,a.y);a.o.face=a.face;
+      streak(a.o.x,a.o.z,a.o.x+best.u*5,a.o.z+best.v*5,'-',[.7,.9,1]);shake=.3;return .25;});
+    push(()=>{for(const f of best.hits)if(f.hp>0)hitFoe(f,Math.round(a.atk*2.4),'ルカ');if(!best.hits.length)say('……誰もいなかった');updUI();return .3;});}
+  if(id==='servan'){push(()=>{P.guardT=Math.max(P.guardT||0,4);for(const q of liveAllies())q.guardT=4;a.hp=Math.min(a.max,a.hp+Math.round(a.max*.3));
+    for(const u of[HP,...liveAllies().map(q=>q.o)])shock(new THREE.Vector3(u.x,1,u.z),[.8,.85,1],null,true);updUI();return .35;});}
+  if(id==='mirea'){push(()=>{P.ember=Math.min(P.emax,P.ember+40);for(const u of[P,...liveAllies()])u.hp=Math.min(u.max,u.hp+Math.round(u.max*.5));P.conf=0;P.silT=0;P.burnT=0;P.sleepT=0;
+    for(const u of[HP,...liveAllies().map(q=>q.o)])shock(new THREE.Vector3(u.x,1.2,u.z),[1,.8,.4],null,true);say('灯と傷が癒えた');updUI();return .35;});}
+  push(()=>{endTurn();return 0;});}
 
 document.body.classList.add('rl3');
 requestAnimationFrame(frame);
