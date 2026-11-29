@@ -291,6 +291,7 @@ body.rl3>*:not(#c):not(.q):not(script):not(style){display:none!important}
 #qPadB button{font:inherit;font-size:22px;color:#e8dcc0;background:#0d0c0bcc;border:1px solid #5a5040;border-radius:6px;padding:0;touch-action:none}
 #qPadB button.mid{font-size:13px;color:#a89a80}#qPadB button.on{background:#3a2a14;border-color:#c8a050}
 #qGfxB{position:fixed;left:calc(env(safe-area-inset-left) + 10px);bottom:calc(env(safe-area-inset-bottom) + 12px);font:inherit;font-size:12px;color:#a89a80;background:#0d0c0bcc;border:1px solid #4a443c;border-radius:2px;padding:9px 10px;z-index:5}
+#qGM{display:flex;gap:6px;margin-bottom:10px}#qGM button{flex:1;padding:11px 4px}#qGM button.sel{border-color:#c8a050;color:#f0e0b0}
 #qGL{display:flex;flex-direction:column;gap:10px;overflow:auto;max-height:55vh;padding-right:4px}#qGL label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:#c8bfae}
 #qGL label span{display:flex;justify-content:space-between}#qGL b{font-weight:300;color:#e0b060}#qGL input[type=range]{width:100%;accent-color:#c8a050}#qGL .tg{flex-direction:row;justify-content:space-between;align-items:center}
 body.invon #qPadB,body.invon #qGfxB{visibility:hidden}
@@ -364,9 +365,9 @@ body.invon #qTop,body.invon #qBar,body.invon #qMap,body.invon #qMarks,body.invon
 <div class="q qov" id="qTalk"><div id="qTB"><div id="qTN"></div><div id="qTT"></div><div id="qTC"></div><div id="qTM">▼</div></div></div>
 <div class="q qov" id="qSto"><div class="qbox"><div class="qh"><b>篝火のそばの箱</b><button id="qSX" type="button">閉じる<kbd>Esc</kbd></button></div><div id="qSL"></div><p class="em">選んでもう一度押すと、預ける／出す<kbd>Enter</kbd></p></div></div>
 <div class="q qov" id="qSk"><div class="qbox"><div class="qh"><b>技</b></div><div id="qSL2"></div><div class="ifoot"><span style="flex:1"></span><button id="qSkX" type="button" style="flex:0 0 88px;padding:13px 4px">閉じる<kbd>Esc</kbd></button></div></div></div>
-<div class="q qov" id="qGfx"><div class="qbox"><div class="qh"><b>画面の調整</b></div><div id="qGL"></div><div class="ifoot"><button id="qGR" type="button" style="flex:0 0 auto;padding:12px 10px">初期値に戻す</button><span style="flex:1"></span><button id="qGX" type="button" style="flex:0 0 88px;padding:13px 4px">閉じる<kbd>Esc</kbd></button></div></div></div>
+<div class="q qov" id="qGfx"><div class="qbox"><div class="qh"><b>画面の調整</b></div><div id="qGM"></div><div id="qGL"></div><div class="ifoot"><button id="qGR" type="button" style="flex:0 0 auto;padding:12px 10px">初期値に戻す</button><span style="flex:1"></span><button id="qGX" type="button" style="flex:0 0 88px;padding:13px 4px">閉じる<kbd>Esc</kbd></button></div></div></div>
 <div class="q qov" id="qEnd"><div class="qbox"><h2 id="qET"></h2><p id="qES"></p><button id="qEB" type="button">[ もう一度 ]<kbd>Enter</kbd></button></div></div>
-<div class="q qov on" id="qTitle"><div class="qbox"><h1>残火の塔</h1><p>塔の試作 ─ 3D　<span class="ver">v0.21.0</span></p><p class="pro">空から陽が落ちて、百年が経った。<br>砕けた陽のかけらは、灰の降る塔の頂に<br>今も眠っているという。<br><br>灯をひとつ提げて、あなたは登っていく。</p><p id="qRuns"></p><p>右下の矢印ボタンで進む（8方向）。<br>押したままなら歩き続ける。通路は自動で駆け抜ける。<br>真ん中の・で足踏み。敵の方向へ進むと攻撃。<br>歩くほど灯（残火）が減る。尽きると闇に蝕まれる。<br>人に向かって進むと話しかける。</p><button id="qGo" type="button">[ 塔へ ]<kbd>Enter</kbd></button><p class="kbh">移動　矢印 / WASD　斜め　Q E Z C（テンキー1〜9も可）<br>矢印2つ同時押しでも斜め　押しっぱなしで歩き続ける<br>話す 相手の方向へ移動　会話 Enter / Space　選択肢 1〜3<br>持ち物 I　技 K（1〜4で直接）　燎原 R<br>足元 G　足踏み Space　登る Enter　地図 M<br>持ち物の中：↑↓で選ぶ　Enterで使う　Tで投げる　Xで置く　Escで閉じる</p></div></div>
+<div class="q qov on" id="qTitle"><div class="qbox"><h1>残火の塔</h1><p>塔の試作 ─ 3D　<span class="ver">v0.22.0</span></p><p class="pro">空から陽が落ちて、百年が経った。<br>砕けた陽のかけらは、灰の降る塔の頂に<br>今も眠っているという。<br><br>灯をひとつ提げて、あなたは登っていく。</p><p id="qRuns"></p><p>右下の矢印ボタンで進む（8方向）。<br>押したままなら歩き続ける。通路は自動で駆け抜ける。<br>真ん中の・で足踏み。敵の方向へ進むと攻撃。<br>歩くほど灯（残火）が減る。尽きると闇に蝕まれる。<br>人に向かって進むと話しかける。</p><button id="qGo" type="button">[ 塔へ ]<kbd>Enter</kbd></button><p class="kbh">移動　矢印 / WASD　斜め　Q E Z C（テンキー1〜9も可）<br>矢印2つ同時押しでも斜め　押しっぱなしで歩き続ける<br>話す 相手の方向へ移動　会話 Enter / Space　選択肢 1〜3<br>持ち物 I　技 K（1〜4で直接）　燎原 R<br>足元 G　足踏み Space　登る Enter　地図 M<br>持ち物の中：↑↓で選ぶ　Enterで使う　Tで投げる　Xで置く　Escで閉じる</p></div></div>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -2830,7 +2831,8 @@ function step(now){
 const Q=id=>document.getElementById(id);
 VIEW=4.8;resize();
 SH.uFill.value=.34;SH.uInk.value=2.2;SH.hemiSky.value.set(.38,.37,.45);SH.hemiGround.value.set(.12,.11,.09);SH.dirCol.value.set(.32,.33,.4);
-const glow=(c,v=.18)=>{if(c&&c.mats&&!c.glowed){c.glowed=1;c.mats.forEach(m=>{m.userData.e+=v;});}return c;};
+let GLOWV=0;const GLOWN=[];const glow=(c)=>{if(c&&c.mats&&c.glowV==null){c.glowV=GLOWV;c.mats.forEach(m=>{m.userData.e+=GLOWV;});GLOWN.push(c);if(GLOWN.length>400)GLOWN.splice(0,200);}return c;};
+function setGlow(v){for(const c of GLOWN){if(c.glowV==null)continue;c.mats.forEach(m=>{m.userData.e+=v-c.glowV;});c.glowV=v;}GLOWV=v;}
 const DW=40,DH=30,TS=1;            // dungeon size in tiles; one tile is one world unit
 const tw=(t)=>X0+t*TS+TS/2,tz=(t)=>Z0+t*TS+TS/2;
 const MIR8=[[0,-1],[1,-1],[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1]];
@@ -3129,6 +3131,7 @@ function tick(dt,t){anim=Math.max(0,anim-dt);runSeq(dt);if(pendAct&&!busy()){con
   const casters=[HP,...liveAllies().filter(a=>a.c).map(a=>a.o),...G.foes.filter(f=>f.c&&f.hp>0).map(f=>f.o)];for(let i=0;i<NS;i++){const o=casters[i];if(o)SH.shad.value[i].set(o.x,o.z,.6);else SH.shad.value[i].set(0,0,0);}
   const INV=Q('qInv').classList.contains('on');if(INV)invPreview(dt,t);
   updFx(dt,t);
+  if(!INV&&PROF.gfx.mode==='pixel'){pixFrame();drawMarks();drawMap();return;}
   renderer.setRenderTarget(null);renderer.setClearColor(0x000000,1);renderer.clear();if(!INV)renderer.render(scene,cam);
   renderer.setClearColor(0x000000,0);
   SH.uPass.value=0;renderer.setRenderTarget(rtCol);renderer.clear();renderer.render(objScene,cam);
@@ -3854,7 +3857,7 @@ function withShield(st,sid){if(!sid)return st;const{M}=st;const piv0=new THREE.G
   st.wi.one=true;const a0=st.anim;st.anim=function(dt,mv,t){a0.call(this,dt,mv,t);ik(this.armL,this.armL.sh.position,SHLH,_POLE_L);};return st;}
 function heroEq(){const L=PROF.look,s=G&&G.P&&G.P.armor||L.a;return{...player.eq,weapon:mkW(L.w),head:mkA(s,'head'),body:mkA(s,'body'),legs:mkA(s,'legs')};}
 function heroFull(){return withShield(heroBuild(heroEq()),PROF.look.s);}
-function rebuildHero(){const old=HP.c;const c=glow(heroFull(),.22);if(old){objScene.remove(old.g);c.g.position.copy(old.g.position);c.g.rotation.y=old.g.rotation.y;}HP.c=c;player.eq=heroEq();HP.heroKey=[PROF.look.w,PROF.look.s,G.P.armor||PROF.look.a].join();}
+function rebuildHero(){const old=HP.c;const c=glow(heroFull());if(old){objScene.remove(old.g);c.g.position.copy(old.g.position);c.g.rotation.y=old.g.rotation.y;}HP.c=c;player.eq=heroEq();HP.heroKey=[PROF.look.w,PROF.look.s,G.P.armor||PROF.look.a].join();}
 function chooseLook(){const L=PROF.look,K=PROF.skins;
   const list=(kind,T,cur,cb)=>({t:'どれにする？',ch:[...Object.keys(K[kind]).map(id=>[`${T[id].n}${id===cur?'（今の姿）':''}`,()=>{cb(id);saveProf();rebuildHero();updUI();return[`${T[id].n}にした。`,top()];}]),['戻る',()=>[top()]]]});
   const top=()=>({t:`剣：${SKW[L.w].n}　盾：${SKS[L.s].n}　鎧：${ARMS[L.a].n}`,ch:[['剣の見た目を選ぶ',()=>[list('w',SKW,L.w,id=>L.w=id)]],['盾の見た目を選ぶ',()=>[list('s',SKS,L.s,id=>L.s=id)]],['鎧の見た目を選ぶ',()=>[list('a',ARMS,L.a,id=>L.a=id)]],['やめる',()=>[]]]});
@@ -4055,22 +4058,41 @@ function chapterEnd(){const al=liveAllies(),P=G.P;
   Q('qPadB').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-d]');if(!b||!G||G.over||anyOv())return;e.preventDefault();e.stopPropagation();
     const d=b.dataset.d.split(',').map(Number);dash=null;b.classList.add('on');
     if(!d[0]&&!d[1]){Q('qWait').click();return;}
-    act(...d);hold={d,t:-.26,n:1,pad:true};
+    if(act(...d))hold={d,t:-.24,n:1,pad:true};else hold={d,t:0,n:0,pad:true};
     try{b.setPointerCapture(e.pointerId);}catch(_){}});
   ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>Q('qPadB').addEventListener(ev,e=>{Q('qPadB').querySelectorAll('.on').forEach(x=>x.classList.remove('on'));if(hold&&hold.pad)stop();}));})();
 // ================= picture settings =================
-const GFX0={amb:1,lamp:1,zoom:4.8,bg:.2,ch:.09,dens:1.25,ink:2.2,fill:.34,edge:.6,ascii:1};
-PROF.gfx=Object.assign({},GFX0,PROF.gfx||{});
+const GFX0={mode:'ascii',amb:1,lamp:1,zoom:4.8,bg:.2,ch:.09,dens:1.25,ink:2.2,fill:.34,edge:.6,glow:0,fx:.5,px:4,cols:6};
+PROF.gfx=Object.assign({},GFX0,PROF.gfx||{});if(PROF.gfx.ascii===0&&!PROF.gfx.modeSet){PROF.gfx.mode='raw';}delete PROF.gfx.ascii;PROF.gfx.modeSet=1;
 let LAMPK=1;
 function applyGfx(){const g=PROF.gfx;SH.hemiSky.value.set(.38*g.amb,.37*g.amb,.45*g.amb);SH.hemiGround.value.set(.12*g.amb,.11*g.amb,.09*g.amb);SH.dirCol.value.set(.32*g.amb,.33*g.amb,.4*g.amb);
-  LAMPK=g.lamp;VIEW=g.zoom;SH.uCell.value.set(g.bg*.6,g.bg);PS=g.bg*.6;CS=g.ch;SH.uDens.value=g.dens;SH.uInk.value=g.ink;SH.uFill.value=g.fill;SH.uEdge.value=g.edge;SH.uAscii.value=g.ascii;resize();}
-const GFXUI=[['amb','明るさ',.4,2.2,.05],['lamp','灯りの広さ',.6,1.8,.05],['zoom','ズーム（小さいほど寄る）',3.2,7.5,.1],['bg','背景の文字の大きさ',.12,.4,.01],['ch','キャラの文字の大きさ',.04,.18,.005],
+  LAMPK=g.lamp;VIEW=g.zoom;SH.uCell.value.set(g.bg*.6,g.bg);PS=g.bg*.6;CS=g.ch;SH.uDens.value=g.dens;SH.uInk.value=g.ink;SH.uFill.value=g.fill;SH.uEdge.value=g.edge;SH.uAscii.value=g.mode==='ascii'?1:0;setGlow(g.glow);FXK=g.fx;resize();pixResize();}
+const GFXUI=[['glow','キャラの際立ち',0,.4,.02],['fx','エフェクトの量',0,1,.05],['px','ドットの大きさ（ドット絵）',2,8,1],['cols','色数（ドット絵）',3,12,1],['amb','明るさ',.4,2.2,.05],['lamp','灯りの広さ',.6,1.8,.05],['zoom','ズーム（小さいほど寄る）',3.2,7.5,.1],['bg','背景の文字の大きさ',.12,.4,.01],['ch','キャラの文字の大きさ',.04,.18,.005],
   ['dens','文字の濃さ',.6,2,.05],['ink','文字の明るさ',.6,3.2,.1],['fill','下地の塗り',0,1,.02],['edge','輪郭の線（低いほど多い）',.2,1.2,.02]];
 function openGfx(){const g=PROF.gfx;Q('qGL').innerHTML=GFXUI.map(([k,n,a,b,st])=>`<label><span>${n}<b id="gv_${k}">${(+g[k]).toFixed(2)}</b></span><input type="range" min="${a}" max="${b}" step="${st}" value="${g[k]}" data-k="${k}"></label>`).join('')
-    +`<label class="tg"><span>文字で描く</span><input type="checkbox" data-k="ascii" ${g.ascii?'checked':''}></label>`;Q('qGfx').classList.add('on');}
-Q('qGL').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;PROF.gfx[k]=k==='ascii'?(e.target.checked?1:0):+e.target.value;const v=Q('gv_'+k);if(v)v.textContent=(+PROF.gfx[k]).toFixed(2);applyGfx();saveProf();});
+;Q('qGM').innerHTML=[['ascii','文字'],['pixel','ドット絵'],['raw','そのまま']].map(([m,n])=>`<button type="button" data-m="${m}" class="${g.mode===m?'sel':''}">${n}</button>`).join('');Q('qGfx').classList.add('on');}
+Q('qGM').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;PROF.gfx.mode=b.dataset.m;saveProf();applyGfx();openGfx();};
+Q('qGL').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;PROF.gfx[k]=+e.target.value;const v=Q('gv_'+k);if(v)v.textContent=(+PROF.gfx[k]).toFixed(2);applyGfx();saveProf();});
 Q('qGR').onclick=()=>{PROF.gfx=Object.assign({},GFX0);saveProf();applyGfx();openGfx();};
 Q('qGX').onclick=()=>Q('qGfx').classList.remove('on');Q('qGfxB').onclick=openGfx;
+// ---------- pixel art: the raw 3D picture, drawn small, coloured with few shades, blown up ----------
+let rtPix=null,FXK=.5;
+const pixMat=new THREE.ShaderMaterial({uniforms:{t:{value:null},res:{value:new THREE.Vector2(1,1)},lv:{value:6}},depthTest:false,depthWrite:false,
+  vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}',
+  fragmentShader:`uniform sampler2D t;uniform vec2 res;uniform float lv;varying vec2 vUv;
+    void main(){vec2 p=floor(vUv*res);vec3 c=texture2D(t,(p+.5)/res).rgb;
+      float d=mod(p.x+2.*mod(p.y,2.),4.)/4.-.375;c=pow(c,vec3(1.08));
+      c=floor(c*lv+d*.9+.5)/lv;gl_FragColor=vec4(c,1.);}`});
+const pixScene=new THREE.Scene();pixScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),pixMat));
+function pixResize(){if(rtPix){rtPix.dispose();rtPix=null;}if(PROF.gfx.mode!=='pixel')return;const b=renderer.getDrawingBufferSize(new THREE.Vector2()),k=PROF.gfx.px*(renderer.getPixelRatio()||1);
+  const w=Math.max(40,Math.round(b.x/k)),h=Math.max(40,Math.round(b.y/k));rtPix=new THREE.WebGLRenderTarget(w,h,{minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter,depthBuffer:true});
+  pixMat.uniforms.t.value=rtPix.texture;pixMat.uniforms.res.value.set(w,h);}
+addEventListener('resize',()=>setTimeout(pixResize,50));
+function pixFrame(){if(!rtPix)pixResize();pixMat.uniforms.lv.value=PROF.gfx.cols;
+  renderer.setRenderTarget(rtPix);renderer.setClearColor(0x000000,1);renderer.clear();renderer.render(scene,cam);SH.uPass.value=0;renderer.render(objScene,cam);
+  renderer.setRenderTarget(null);renderer.clear();renderer.render(pixScene,pcam);renderer.render(fxScene,cam);}
+// effects: fewer bursts unless asked for
+{const _shock=shock;shock=function(p,c,sp,big){if(Math.random()>.35+FXK*.65)return;_shock(p,c,FXK>.7?sp:null,big&&FXK>.6);};}
 applyGfx();
 
 document.body.classList.add('rl3');
