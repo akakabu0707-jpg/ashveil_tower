@@ -332,12 +332,16 @@ kbd{display:none;font:inherit;font-size:10px;color:#8a8270;margin-left:5px}
 .cell2.sel{border-color:#c8a050!important;background:#1a120a!important}.cell2.no{opacity:.3}.cell2.hero pre{color:#f0d890}
 body.invon #qTop,body.invon #qBar,body.invon #qMap,body.invon #qMarks,body.invon #qBan{visibility:hidden}
 .ver{color:#6a6250;font-size:11px}
+#qSL2{display:flex;flex-direction:column;gap:5px;overflow:auto}#qSL2 .it{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;padding:11px 10px}
+#qSL2 .it b{font-weight:300;color:#f0e2c0}#qSL2 .it small{color:#8a8270;font-size:11px}#qSL2 .it>small{white-space:nowrap;flex:0 0 auto}#qSL2 .it.sel{border-color:#c8a050}#qSL2 .it.no{opacity:.4}#qSL2 .ult b{color:#ffa050}
+#qStat .u{color:#c86a30;font-weight:300}#qStat .u.full{color:#ffb060;animation:qb .8s steps(2) infinite}
+#qBar button{font-size:12px;padding:11px 2px}
 </style>
 <div class="q" id="qTop"><pre id="qStat"></pre><div id="qLog"></div></div>
 <div class="q" id="qMarks"></div>
 <canvas class="q" id="qMap"></canvas>
 <div class="q" id="qPad"><b></b></div>
-<div class="q" id="qBar"><button id="qInvB" type="button">持ち物<kbd>I</kbd></button><button id="qMapB" type="button">地図<kbd>M</kbd></button><button id="qFoot" type="button">足元<kbd>G</kbd></button><button id="qWait" type="button">足踏み<kbd>Space</kbd></button><button id="qStair" type="button">登る<kbd>Enter</kbd></button></div>
+<div class="q" id="qBar"><button id="qInvB" type="button">持ち物<kbd>I</kbd></button><button id="qSkB" type="button">技<kbd>K</kbd></button><button id="qMapB" type="button">地図<kbd>M</kbd></button><button id="qFoot" type="button">足元<kbd>G</kbd></button><button id="qWait" type="button">足踏み<kbd>Space</kbd></button><button id="qStair" type="button">登る<kbd>Enter</kbd></button></div>
 <div class="q qov" id="qInv"><div class="inv2">
  <div class="itop2"><div class="stage2" id="qStage"><span id="qCap"></span></div><div class="side2"><div id="qSD"></div><div id="qIA"></div></div></div>
  <div class="ibot2"><div class="qh"><b id="qIT"></b><button id="qIX" type="button">閉じる<kbd>Esc</kbd></button></div><div id="qIL" class="grid2"></div></div>
@@ -346,8 +350,9 @@ body.invon #qTop,body.invon #qBar,body.invon #qMap,body.invon #qMarks,body.invon
 <div class="q" id="qBan"></div>
 <div class="q qov" id="qTalk"><div id="qTB"><div id="qTN"></div><div id="qTT"></div><div id="qTC"></div><div id="qTM">▼</div></div></div>
 <div class="q qov" id="qSto"><div class="qbox"><div class="qh"><b>篝火のそばの箱</b><button id="qSX" type="button">閉じる<kbd>Esc</kbd></button></div><div id="qSL"></div><p class="em">選んでもう一度押すと、預ける／出す<kbd>Enter</kbd></p></div></div>
+<div class="q qov" id="qSk"><div class="qbox"><div class="qh"><b>技</b><button id="qSkX" type="button">閉じる<kbd>Esc</kbd></button></div><div id="qSL2"></div></div></div>
 <div class="q qov" id="qEnd"><div class="qbox"><h2 id="qET"></h2><p id="qES"></p><button id="qEB" type="button">[ もう一度 ]<kbd>Enter</kbd></button></div></div>
-<div class="q qov on" id="qTitle"><div class="qbox"><h1>残火の塔</h1><p>塔の試作 ─ 3D　<span class="ver">v0.9.0</span></p><p class="pro">空から陽が落ちて、百年が経った。<br>砕けた陽のかけらは、灰の降る塔の頂に<br>今も眠っているという。<br><br>灯をひとつ提げて、あなたは登っていく。</p><p id="qRuns"></p><p>画面をドラッグした方向へ進む（8方向）。<br>指を離さなければ歩き続ける。通路は自動で駆け抜ける。<br>タップでもその方向へ一歩。敵の方向へ進むと攻撃。<br>歩くほど灯（残火）が減る。尽きると闇に蝕まれる。<br>人に向かって進むと話しかける。</p><button id="qGo" type="button">[ 塔へ ]<kbd>Enter</kbd></button><p class="kbh">移動　矢印 / WASD　斜め　Q E Z C（テンキー1〜9も可）<br>矢印2つ同時押しでも斜め　押しっぱなしで歩き続ける<br>話す 相手の方向へ移動　会話 Enter / Space　選択肢 1〜3<br>持ち物 I　足元 G　足踏み Space　登る Enter　地図 M<br>持ち物の中：↑↓で選ぶ　Enterで使う　Tで投げる　Xで置く　Escで閉じる</p></div></div>
+<div class="q qov on" id="qTitle"><div class="qbox"><h1>残火の塔</h1><p>塔の試作 ─ 3D　<span class="ver">v0.10.0</span></p><p class="pro">空から陽が落ちて、百年が経った。<br>砕けた陽のかけらは、灰の降る塔の頂に<br>今も眠っているという。<br><br>灯をひとつ提げて、あなたは登っていく。</p><p id="qRuns"></p><p>画面をドラッグした方向へ進む（8方向）。<br>指を離さなければ歩き続ける。通路は自動で駆け抜ける。<br>タップでもその方向へ一歩。敵の方向へ進むと攻撃。<br>歩くほど灯（残火）が減る。尽きると闇に蝕まれる。<br>人に向かって進むと話しかける。</p><button id="qGo" type="button">[ 塔へ ]<kbd>Enter</kbd></button><p class="kbh">移動　矢印 / WASD　斜め　Q E Z C（テンキー1〜9も可）<br>矢印2つ同時押しでも斜め　押しっぱなしで歩き続ける<br>話す 相手の方向へ移動　会話 Enter / Space　選択肢 1〜3<br>持ち物 I　技 K（1〜4で直接）　燎原 R<br>足元 G　足踏み Space　登る Enter　地図 M<br>持ち物の中：↑↓で選ぶ　Enterで使う　Tで投げる　Xで置く　Escで閉じる</p></div></div>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -2855,7 +2860,7 @@ function newGame(){if(G)wipe();
     P:{x:0,y:0,hp:PROF.max,max:PROF.max,str:PROF.str,lv:PROF.lv,xp:PROF.xp,ember:100,emax:100,sleepT:0,dir:[0,1],sword:0,shield:0,inv:[],conf:0}};
   shuffleLooks();goBase();}
 function startClimb(sec){const P=G.P;wipe();Object.assign(G,{mode:'tower',section:sec,floor:0,turn:0,story:{},npcs:[],objs:[],over:false});shuffleLooks();
-  Object.assign(P,{hp:P.max,ember:P.emax,conf:0,sleepT:0,sword:0,shield:0,armor:PROF.wear||'wander',inv:[{id:'heal'},{id:'oil'}]});rebuildHero();PROF.runs++;saveProf();clearAllies();G.gain=0;G.settled=false;G.allies=PROF.party.filter(id=>ALLY[id]&&PROF.allies[id]).map(id=>makeAlly(id));nextFloor();}
+  Object.assign(P,{hp:P.max,ember:P.emax,conf:0,sleepT:0,sword:0,shield:0,ult:0,guardT:0,armor:PROF.wear||'wander',inv:[{id:'heal'},{id:'oil'}]});rebuildHero();PROF.runs++;saveProf();clearAllies();G.gain=0;G.settled=false;G.allies=PROF.party.filter(id=>ALLY[id]&&PROF.allies[id]).map(id=>makeAlly(id));nextFloor();}
 const nameOf=it=>{const b=G.known[it.id]?ITEM[it.id].n:G.look[it.id];return it.id==='stone'||it.id==='arrow'?`${b} ${it.n}${it.id==='stone'?'個':'本'}`:ITEM[it.id].k==='w'?`${b}［${it.c}］`:ITEM[it.id].k==='e'?`${b}+${it.p}`:b;};
 // ---------- the level ----------
 function genFloor(){const m=Array.from({length:DH},()=>Array(DW).fill(0)),rooms=[];
@@ -2927,14 +2932,14 @@ function animStrike(u,c,dt){if(!(u.atkT>0)){return;}u.atkT-=dt;const k=1-Math.ma
 // ---------- combat ----------
 const atkP=()=>G.P.str+G.P.sword+2*((PROF.forge||{}).sword||0),defP=()=>G.P.shield+((PROF.forge||{}).shield||0)+ARMS[G.P.armor||'wander'].def+Math.floor(G.P.lv/4),need=()=>Math.round(8*Math.pow(G.P.lv,1.55))+4;
 const posOf=u=>u===G.P?{x:HP.x,z:HP.z}:{x:u.o.x,z:u.o.z};
-function hitFoe(f,dmg,src){f.hp-=dmg;say(`${src?src+'の攻撃！ ':''}${FOE[f.k].n}に${dmg}のダメージ`);f.c.flash=.25;f.sleep=false;const p=posOf(f);shock(new THREE.Vector3(p.x,1,p.z),[1,.75,.4],f.c.splat,dmg>=15);
+function hitFoe(f,dmg,src){f.hp-=dmg;ultGain(dmg*.9);say(`${src?src+'の攻撃！ ':''}${FOE[f.k].n}に${dmg}のダメージ`);f.c.flash=.25;f.sleep=false;const p=posOf(f);shock(new THREE.Vector3(p.x,1,p.z),[1,.75,.4],f.c.splat,dmg>=15);
   if(f.hp<=0){say(`${FOE[f.k].n}を倒した`);f.dieT=0;if(FOE[f.k].thief&&f.stole){G.items.push({...f.stole,x:f.x,y:f.y});itemModel(G.items[G.items.length-1]);}
     const XP=Math.round(FOE[f.k].xp*(f.xpm||1));G.gain=(G.gain||0)+XP;for(const a of liveAllies())allyXp(a,XP);G.P.xp+=XP;while(G.P.xp>=need()){G.P.xp-=need();G.P.lv++;G.P.max+=5;G.P.hp=Math.min(G.P.max,G.P.hp+5);G.P.str++;say(`レベルが${G.P.lv}に上がった`);}
     if(f.k==='fallen'){const d={id:'sword',p:3,x:f.x,y:f.y};if(!itemAt(f.x,f.y)){G.items.push(d);itemModel(d);}say('……すまない、と、どこかで声がした');G.story.serv='fallen';}
     if(f.k==='king'){G.over=true;setTimeout(()=>end(true),1200);}}
   else if(FOE[f.k].split&&f.hp>3&&Math.random()<.5){const n=[[1,0],[-1,0],[0,1],[0,-1]].map(([a,b])=>[f.x+a,f.y+b]).find(([x,y])=>G.m[y]&&G.m[y][x]&&!unitAt(x,y));
     if(n){const h=Math.ceil(f.hp/2);f.hp-=h;const s=spawnFoe(n,'ooze');s.hp=h;s.max=f.max;s.atk=f.atk;s.sleep=false;say('粘体が分かれた');}}}
-function hitP(dmg,by){const d=Math.max(1,Math.round((dmg-defP())*(armFx('fury')?1.2:1)));G.P.hp-=d;say(`${by}から${d}のダメージを受けた`);if(G.P.hp>0&&G.P.hp<G.P.max*.3&&!G.hurtSaid){G.hurtSaid=1;chat('hurt');}HP.c.flash=.25;shake=Math.max(shake,.18);shock(new THREE.Vector3(HP.x,1,HP.z),[1,.25,.15],null,false);
+function hitP(dmg,by){{const sv=liveAllies().find(a=>a.id==='servan'&&Math.max(Math.abs(a.x-G.P.x),Math.abs(a.y-G.P.y))===1);if(sv&&Math.random()<.3){say('セルヴァンが攻撃を受け止めた');hitAlly(sv,dmg,by);return;}}const d=Math.max(1,Math.round((dmg-defP())*(armFx('fury')?1.2:1)*(G.P.guardT>0?.5:1)));ultGain(d*1.6);G.P.hp-=d;say(`${by}から${d}のダメージを受けた`);if(G.P.hp>0&&G.P.hp<G.P.max*.3&&!G.hurtSaid){G.hurtSaid=1;chat('hurt');}HP.c.flash=.25;shake=Math.max(shake,.18);shock(new THREE.Vector3(HP.x,1,HP.z),[1,.25,.15],null,false);
   if(G.P.hp<=0){G.P.hp=0;say(`${by}に倒された…`);G.over=true;HP.dieT=0;setTimeout(()=>end(false),900);}}
 // one blow at a time: each attack is queued and plays out before the next one starts
 const SEQ=[];let seqT=0;
@@ -2983,7 +2988,7 @@ function pickUp(it){G.items.splice(G.items.indexOf(it),1);if(it.g)floorG.remove(
 function addInv(o){if(ITEM[o.id]&&ITEM[o.id].k==='a')learnArmor(ITEM[o.id].set);if(o.id==='stone'||o.id==='arrow'){const h=G.P.inv.find(i=>i.id===o.id);if(h){h.n+=o.n;return;}}
   if(ITEM[o.id].k==='e'){if(o.p>G.P[o.id]){say(`${ITEM[o.id].n}+${o.p}を装備した`);G.P[o.id]=o.p;}else say(`${ITEM[o.id].n}+${o.p}は今のより弱い`);return;}G.P.inv.push(o);}
 const adj=f=>Math.max(Math.abs(f.x-G.P.x),Math.abs(f.y-G.P.y))===1&&canStep(f.x,f.y,Math.sign(G.P.x-f.x),Math.sign(G.P.y-f.y));
-function endTurn(){const P=G.P;if(G.mode==='base'){updUI();save();return;}G.turn++;if(P.conf>0)P.conf--;DIST=null;
+function endTurn(){const P=G.P;if(G.mode==='base'){updUI();save();return;}G.turn++;if(P.guardT>0)P.guardT--;if(P.conf>0)P.conf--;DIST=null;
   if(G.turn%((liveAllies().some(a=>ALLY[a.id].lamp)?12:8)+(armFx('slowember')?3:0)-(armFx('heavy')?2:0))===0&&P.ember>0){P.ember--;if(P.ember===20){say('灯が弱まってきた…');chat('ember');}if(P.ember===10)say('灯が今にも消えそうだ！');if(P.ember===0)say('灯が消えた。闇が体を蝕む');}
   if(P.ember>0){if(G.turn%4===0&&P.hp<P.max)P.hp++;}
   else{P.hp--;if(P.hp<=0&&!G.over){P.hp=0;say('闇に呑まれた…');G.over=true;HP.dieT=0;setTimeout(()=>end(false),900);}}
@@ -3100,7 +3105,7 @@ function drawMarks(){const L=Q('qMarks');if(!G.sight){if(L.innerHTML)L.innerHTML
   if(G.sx>=0)mark(tw(G.sx),tz(G.sy),'[階段]','#8ab0ff');if(G.sight>=1)for(const it of G.items)mark(tw(it.x),tz(it.y),'(*)','#e8d8a0');L.innerHTML=h;}
 // ---------- HUD ----------
 function updUI(){reveal();const P=G.P,b=(v,n)=>{const k=Math.max(0,Math.min(n,Math.round(v*n)));return'#'.repeat(k)+'.'.repeat(n-k);};
-  Q('qStat').innerHTML=`${G.mode==='base'?'野営地':G.floor+'階'}  Lv${P.lv}  力${atkP()}  守${defP()}\nHP [<b class="h">${b(P.hp/P.max,16)}</b>] ${P.hp}/${P.max}\n灯 [<b class="${P.ember<=20?'e lo':'e'}">${b(P.ember/P.emax,16)}</b>] ${P.ember}\nEX [<b class="x">${b(P.xp/need(),16)}</b>]${P.conf>0?'  [混乱]':''}${P.sleepT>0?'  [眠り]':''}${partyHud()}`;
+  Q('qStat').innerHTML=`${G.mode==='base'?'野営地':G.floor+'階'}  Lv${P.lv}  力${atkP()}  守${defP()}\nHP [<b class="h">${b(P.hp/P.max,16)}</b>] ${P.hp}/${P.max}\n灯 [<b class="${P.ember<=20?'e lo':'e'}">${b(P.ember/P.emax,16)}</b>] ${P.ember}\nEX [<b class="x">${b(P.xp/need(),16)}</b>]${G.mode==='tower'?`\n燎 [<b class="${(P.ult||0)>=100?'u full':'u'}">${b((P.ult||0)/100,16)}</b>]`:''}${P.guardT>0?'  [盾構え]':''}${P.conf>0?'  [混乱]':''}${P.sleepT>0?'  [眠り]':''}${partyHud()}`;
   const on=P.x===G.sx&&P.y===G.sy;Q('qStair').firstChild.textContent=G.mode==='base'?'塔へ':'登る';Q('qStair').disabled=!on;Q('qStair').classList.toggle('hot',on);Q('qFoot').disabled=!itemAt(P.x,P.y);}
 // ---------- input: drag (flick) from anywhere to pick one of 8 directions; keep holding to keep walking.
 // A plain tap still steps toward the tapped spot, measured from the knight.
@@ -3162,6 +3167,9 @@ addEventListener('keydown',e=>{const k=e.code;if(e.ctrlKey||e.metaKey||e.altKey)
   if(isOn('qEnd')){if(k==='Enter'||k==='Space')Q('qEB').click();return;}
   if(isOn('qSto')){const d=KD[k],n=stoList().length;if(d&&d[0]===0&&n){stoSel=(stoSel+d[1]+n)%n;renderStore();return;}if(e.repeat)return;
     if(k==='Enter'||k==='Space')stoMove(stoSel);else if(k==='Escape'||k==='Backspace'||k==='KeyI')Q('qSto').classList.remove('on');return;}
+  if(isOn('qSk')){const n=SKIDS.length+1,d=KD[k];if(d&&d[0]===0){skSel=(skSel+d[1]+n)%n;renderSk();return;}if(e.repeat)return;
+    if(/^Digit[1-4]$/.test(k)){useSkill(SKIDS[+k.slice(-1)-1]);return;}if(k==='KeyR'){useUlt();return;}
+    if(k==='Enter'||k==='Space'){if(skSel===SKIDS.length)useUlt();else useSkill(SKIDS[skSel]);}else if(k==='Escape'||k==='KeyK'||k==='Backspace')closeSk();return;}
   if(isOn('qDir')){if(e.repeat)return;if(KD[k]){Q('qDir').classList.remove('on');dirCb&&dirCb(KD[k]);}else if(k==='Escape'||k==='Backspace')Q('qDir').classList.remove('on');return;}
   if(isOn('qInv')){const n=G.P.inv.length,d=KD[k];
     if(d&&!d[0]!==!d[1]){const nx=sel+d[0]+d[1]*4;sel=Math.max(-1,Math.min(n-1,nx));renderInv();return;}
@@ -3182,7 +3190,8 @@ addEventListener('keydown',e=>{const k=e.code;if(e.ctrlKey||e.metaKey||e.altKey)
   else if(k==='KeyI'||k==='Tab')openInv();
   else if(k==='KeyG'||k==='Comma')Q('qFoot').click();
   else if(k==='Enter'||k==='NumpadEnter'||k==='Period'&&e.shiftKey)Q('qStair').click();
-  else if(k==='KeyM')Q('qMapB').click();},true);
+  else if(k==='KeyM')Q('qMapB').click();
+  else if(k==='KeyK')openSk();else if(k==='KeyR')useUlt();else if(/^Digit[1-4]$/.test(k)&&G.mode==='tower')useSkill(SKIDS[+k.slice(-1)-1]);},true);
 addEventListener('keyup',e=>{KEYS.delete(e.code);},true);
 addEventListener('blur',()=>{KEYS.clear();});
 // ---------- menus ----------
@@ -3417,6 +3426,9 @@ function settleAllies(){if(G.settled)return;G.settled=true;
 function alliesTurn(){const P=G.P;if(!DIST)DIST=bfs();
   for(const a of liveAllies()){if(G.turn%4===0&&a.hp<a.max&&P.ember>0)a.hp++;
     const near=G.foes.filter(f=>f.hp>0&&Math.max(Math.abs(f.x-a.x),Math.abs(f.y-a.y))===1&&canStep(a.x,a.y,f.x-a.x,f.y-a.y));
+    a.cd=Math.max(0,(a.cd||0)-1);
+    if(a.id==='mirea'&&!a.cd){const hurt=[G.P,...liveAllies()].filter(u=>u.hp<u.max*.4);if(hurt.length){a.cd=8;allyHeal(a);continue;}}
+    if(a.id==='luca'&&!a.cd){const t=lucaLine(a);if(t){a.cd=4;lucaThrust(a,t);continue;}}
     if(near.length){const f=near.sort((p,q)=>p.hp-q.hp)[0];allyAttack(a,f);continue;}
     const tgt=G.foes.filter(f=>f.hp>0&&!f.sleep&&Math.max(Math.abs(f.x-a.x),Math.abs(f.y-a.y))<=4&&Math.max(Math.abs(f.x-P.x),Math.abs(f.y-P.y))<=5)
       .sort((p,q)=>Math.max(Math.abs(p.x-a.x),Math.abs(p.y-a.y))-Math.max(Math.abs(q.x-a.x),Math.abs(q.y-a.y)))[0];
@@ -3424,6 +3436,13 @@ function alliesTurn(){const P=G.P;if(!DIST)DIST=bfs();
     if(tgt){let bd=Math.max(Math.abs(tgt.x-a.x),Math.abs(tgt.y-a.y));for(const[u,v]of MIR8){const nx=a.x+u,ny=a.y+v;if(!canStep(a.x,a.y,u,v)||unitAt(nx,ny))continue;const d=Math.max(Math.abs(tgt.x-nx),Math.abs(tgt.y-ny));if(d<bd){bd=d;best=[u,v];}}}
     if(!best&&Math.max(Math.abs(P.x-a.x),Math.abs(P.y-a.y))>1){let bd=DIST[a.y][a.x];for(const[u,v]of MIR8){const nx=a.x+u,ny=a.y+v;if(!canStep(a.x,a.y,u,v)||unitAt(nx,ny))continue;if(DIST[ny][nx]<bd){bd=DIST[ny][nx];best=[u,v];}}}
     if(best){a.x+=best[0];a.y+=best[1];a.face=Math.atan2(best[0],best[1]);anim=Math.max(anim,STEP);}}}
+function allyHeal(a){push(()=>{if(a.hp<=0||G.over)return 0;say('ミレア「……灯を、分けてあげる」');const v=8+a.lv*2;for(const u of[G.P,...liveAllies()]){u.hp=Math.min(u.max,u.hp+v);}
+  shock(new THREE.Vector3(a.o.x,1.2,a.o.z),[1,.8,.4],null,true);shock(new THREE.Vector3(HP.x,1,HP.z),[1,.8,.4],null,false);say(`皆の傷が${v}癒えた`);updUI();return .3;});}
+// Luca's spear reaches two tiles in a straight line, through the first foe
+function lucaLine(a){for(const[u,v]of MIR8){const f1=G.foes.find(f=>f.hp>0&&f.x===a.x+u&&f.y===a.y+v),f2=G.foes.find(f=>f.hp>0&&f.x===a.x+2*u&&f.y===a.y+2*v);
+  if((f1||f2)&&(f1&&f2||f2&&canStep(a.x,a.y,u,v)&&!unitAt(a.x+u,a.y+v)&&canStep(a.x+u,a.y+v,u,v)))return{u,v,fs:[f1,f2].filter(Boolean)};}return null;}
+function lucaThrust(a,t){push(()=>{if(a.hp<=0||G.over)return 0;a.face=Math.atan2(t.u,t.v);strike(a,a.c,'hero',a.x+t.u,a.y+t.v,a.x,a.y);a.o.face=a.face;say('ルカ「届けっ！」');return .14;});
+  push(()=>{for(const f of t.fs)if(f.hp>0)hitFoe(f,Math.round(a.atk*1.3),'ルカ');updUI();return .2;});}
 function allyAttack(a,f){
   push(()=>{if(a.hp<=0||f.hp<=0||G.over)return 0;strike(a,a.c,'hero',f.x,f.y,a.x,a.y);a.o.face=a.face;return .13;});
   push(()=>{if(a.hp<=0||f.hp<=0||G.over)return 0;if(Math.random()<.1)say(`${ALLY[a.id].n}の攻撃は外れた`);else hitFoe(f,Math.max(1,Math.round(a.atk*rnd(.85,1.15))),ALLY[a.id].sn);updUI();return .18;});}
@@ -3539,6 +3558,49 @@ function rack3D(o){const{g,M}=prop(tw(o.x),tz(o.y),.3);const w=M('wood',0x5a3a22
   part(g,CY(.04,.05,1.3,6),w,0,.65);part(g,B(.6,.05,.05),w,0,1.2);part(g,B(.5,.04,.5),w,0,.02);part(g,sc(sph(.2,12,8),1,1.2,.7),ir,0,.95);part(g,sph(.11,10,8),ir,0,1.32);}
 function chooseArmor(){const own=['wander',...Object.keys(PROF.armOwn||{})],cur=PROF.wear||'wander';
   talkOpen('鎧掛け',[{t:own.length>1?'どの鎧を着ていく？':'まだ、古鎧しか掛かっていない。',ch:[...own.map(id=>[`${ARMS[id].n}　守り+${ARMS[id].def}${id===cur?'（着ている）':''}`,()=>{PROF.wear=id;saveProf();G.P.armor=id;rebuildHero();updUI();return[`${ARMS[id].n}を身に着けた。`];}]),['やめる',()=>[]]]}]);}
+
+// ================= skills that burn the lantern, and one great blow charged by battle =================
+const SKILLS={
+  sweep:{n:'薙ぎ払い',cost:6,lv:1,dir:false,d:'周りの敵すべてを斬る。'},
+  lunge:{n:'踏み込み',cost:5,lv:1,dir:true,d:'最大3マス踏み込み、最初に当たった敵を強く斬る。'},
+  guard:{n:'盾構え',cost:4,lv:3,dir:false,d:'3ターンの間、受けるダメージが半分になる。'},
+  flare:{n:'灯火',cost:8,lv:6,dir:true,d:'灯を削って炎を放つ。一直線に飛び、当たった敵を焼く。'}};
+const SKIDS=Object.keys(SKILLS);
+const ULT={n:'燎原',d:'周囲2マスの敵すべてを炎で薙ぎ払う。戦うほど溜まる。'};
+const ultGain=v=>{const P=G.P;if(G.mode!=='tower')return;const was=P.ult||0;P.ult=Math.min(100,was+v);if(was<100&&P.ult>=100)say('燎原の火が満ちた');};
+function canSkill(id){const S=SKILLS[id],P=G.P;if(P.lv<S.lv){say(`${S.n}はLv${S.lv}で覚える`);return false;}if(P.ember<S.cost+1){say('灯が足りない');return false;}return true;}
+function useSkill(id){if(!G||G.over||busy()||G.mode!=='tower'||G.P.sleepT>0)return;if(!canSkill(id))return;closeSk();
+  if(SKILLS[id].dir)askDir(d=>doSkill(id,d));else doSkill(id,G.P.dir||[0,1]);}
+function doSkill(id,[dx,dy]){const P=G.P,S=SKILLS[id];P.ember-=S.cost;P.face=Math.atan2(dx,dy);HP.face=P.face;dash=null;hold=null;say(`${S.n}！`);
+  const A=()=>Math.max(1,Math.round(atkP()*rnd(.85,1.15)*(armFx('fury')?1.2:1)));
+  if(id==='sweep'){const fs=G.foes.filter(f=>f.hp>0&&Math.max(Math.abs(f.x-P.x),Math.abs(f.y-P.y))===1&&canStep(P.x,P.y,f.x-P.x,f.y-P.y));
+    push(()=>{strike(P,HP.c,'heavy',P.x+dx,P.y+dy,P.x,P.y);HP.face=P.face;return .18;});
+    push(()=>{for(const f of fs)if(f.hp>0)hitFoe(f,Math.round(A()*.9));if(!fs.length)say('空を斬った');shock(new THREE.Vector3(HP.x,.5,HP.z),[.9,.95,1],null,true);updUI();return .2;});}
+  if(id==='lunge'){let n=0;while(n<3&&canStep(P.x,P.y,dx,dy)&&!unitAt(P.x+dx,P.y+dy)){P.x+=dx;P.y+=dy;n++;}anim=Math.max(anim,.12);
+    const f=G.foes.find(f=>f.hp>0&&f.x===P.x+dx&&f.y===P.y+dy);
+    push(()=>{strike(P,HP.c,'hero',P.x+dx,P.y+dy,P.x,P.y);HP.face=P.face;return .14;});
+    push(()=>{if(f&&f.hp>0&&canStep(P.x,P.y,dx,dy))hitFoe(f,Math.round(A()*1.6));else say('踏み込みは空を切った');updUI();return .2;});}
+  if(id==='guard'){P.guardT=3;shock(new THREE.Vector3(HP.x,1,HP.z),[.7,.8,1],null,false);}
+  if(id==='flare'){const r=firstInLine(dx,dy,8);streak(HP.x,HP.z,tw(r.x),tz(r.y),'*',[1,.6,.2]);
+    push(()=>{if(r.f&&r.f.hp>0){hitFoe(r.f,10+P.lv*2);shock(new THREE.Vector3(r.f.o.x,.6,r.f.o.z),[1,.5,.15],null,true);}else say('炎は何にも当たらなかった');updUI();return .2;});}
+  push(()=>{endTurn();return 0;});updUI();}
+function useUlt(){const P=G.P;if(!G||G.over||busy()||G.mode!=='tower'||P.sleepT>0)return;if((P.ult||0)<100){say('燎原の火はまだ満ちていない');return;}closeSk();
+  P.ult=0;dash=null;hold=null;say(`${ULT.n}！`);const fs=G.foes.filter(f=>f.hp>0&&Math.max(Math.abs(f.x-P.x),Math.abs(f.y-P.y))<=2);
+  push(()=>{strike(P,HP.c,'heavy',P.x+(P.dir||[0,1])[0],P.y+(P.dir||[0,1])[1],P.x,P.y);shake=.45;
+    for(let i=0;i<3;i++)shock(new THREE.Vector3(HP.x,.3+i*.4,HP.z),[1,.45+i*.1,.1],null,true);
+    for(let i=0;i<40;i++){const a=i/40*6.283;addB({x:HP.x,y:.3,z:HP.z,vx:Math.cos(a)*5,vy:rnd(.5,2),vz:Math.sin(a)*5,drag:2.5,max:rnd(.5,.8),glyph:FXI[pick(['*','^','%'])],col:[1,rnd(.4,.7),.15]});}return .3;});
+  push(()=>{for(const f of fs)if(f.hp>0)hitFoe(f,Math.round(atkP()*2.5));updUI();return .3;});
+  push(()=>{endTurn();return 0;});}
+// ---------- the menu ----------
+let skSel=0;
+function openSk(){if(G.mode!=='tower'){say('塔の中でしか使えない');return;}skSel=0;renderSk();Q('qSk').classList.add('on');}
+function closeSk(){Q('qSk').classList.remove('on');}
+function renderSk(){const P=G.P;const rows=[...SKIDS.map((id,i)=>{const S=SKILLS[id],lock=P.lv<S.lv;
+    return`<button class="it${i===skSel?' sel':''}${lock?' no':''}" data-s="${id}" type="button"><span><b>${S.n}</b>　<small>${lock?`Lv${S.lv}で覚える`:S.d}</small></span><small>灯 ${S.cost}<kbd>${i+1}</kbd></small></button>`;}),
+    `<button class="it ult${skSel===SKIDS.length?' sel':''}${(P.ult||0)<100?' no':''}" data-s="ult" type="button"><span><b>${ULT.n}</b>　<small>${ULT.d}</small></span><small>${Math.floor(P.ult||0)}%<kbd>R</kbd></small></button>`];
+  Q('qSL2').innerHTML=rows.join('');}
+Q('qSL2').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;const id=b.dataset.s;if(id==='ult')useUlt();else useSkill(id);};
+Q('qSkB').onclick=openSk;Q('qSkX').onclick=closeSk;
 
 document.body.classList.add('rl3');
 requestAnimationFrame(frame);
