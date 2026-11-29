@@ -347,7 +347,7 @@ body.invon #qTop,body.invon #qBar,body.invon #qMap,body.invon #qMarks,body.invon
 <div class="q qov" id="qTalk"><div id="qTB"><div id="qTN"></div><div id="qTT"></div><div id="qTC"></div><div id="qTM">▼</div></div></div>
 <div class="q qov" id="qSto"><div class="qbox"><div class="qh"><b>篝火のそばの箱</b><button id="qSX" type="button">閉じる<kbd>Esc</kbd></button></div><div id="qSL"></div><p class="em">選んでもう一度押すと、預ける／出す<kbd>Enter</kbd></p></div></div>
 <div class="q qov" id="qEnd"><div class="qbox"><h2 id="qET"></h2><p id="qES"></p><button id="qEB" type="button">[ もう一度 ]<kbd>Enter</kbd></button></div></div>
-<div class="q qov on" id="qTitle"><div class="qbox"><h1>残火の塔</h1><p>塔の試作 ─ 3D　<span class="ver">v0.7.0</span></p><p class="pro">空から陽が落ちて、百年が経った。<br>砕けた陽のかけらは、灰の降る塔の頂に<br>今も眠っているという。<br><br>灯をひとつ提げて、あなたは登っていく。</p><p id="qRuns"></p><p>画面をドラッグした方向へ進む（8方向）。<br>指を離さなければ歩き続ける。通路は自動で駆け抜ける。<br>タップでもその方向へ一歩。敵の方向へ進むと攻撃。<br>歩くほど灯（残火）が減る。尽きると闇に蝕まれる。<br>人に向かって進むと話しかける。</p><button id="qGo" type="button">[ 塔へ ]<kbd>Enter</kbd></button><p class="kbh">移動　矢印 / WASD　斜め　Q E Z C（テンキー1〜9も可）<br>矢印2つ同時押しでも斜め　押しっぱなしで歩き続ける<br>話す 相手の方向へ移動　会話 Enter / Space　選択肢 1〜3<br>持ち物 I　足元 G　足踏み Space　登る Enter　地図 M<br>持ち物の中：↑↓で選ぶ　Enterで使う　Tで投げる　Xで置く　Escで閉じる</p></div></div>
+<div class="q qov on" id="qTitle"><div class="qbox"><h1>残火の塔</h1><p>塔の試作 ─ 3D　<span class="ver">v0.7.1</span></p><p class="pro">空から陽が落ちて、百年が経った。<br>砕けた陽のかけらは、灰の降る塔の頂に<br>今も眠っているという。<br><br>灯をひとつ提げて、あなたは登っていく。</p><p id="qRuns"></p><p>画面をドラッグした方向へ進む（8方向）。<br>指を離さなければ歩き続ける。通路は自動で駆け抜ける。<br>タップでもその方向へ一歩。敵の方向へ進むと攻撃。<br>歩くほど灯（残火）が減る。尽きると闇に蝕まれる。<br>人に向かって進むと話しかける。</p><button id="qGo" type="button">[ 塔へ ]<kbd>Enter</kbd></button><p class="kbh">移動　矢印 / WASD　斜め　Q E Z C（テンキー1〜9も可）<br>矢印2つ同時押しでも斜め　押しっぱなしで歩き続ける<br>話す 相手の方向へ移動　会話 Enter / Space　選択肢 1〜3<br>持ち物 I　足元 G　足踏み Space　登る Enter　地図 M<br>持ち物の中：↑↓で選ぶ　Enterで使う　Tで投げる　Xで置く　Escで閉じる</p></div></div>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -3244,8 +3244,8 @@ Q('qDX').onclick=()=>Q('qDir').classList.remove('on');
 function end(won){G.over=true;const P=G.P,sec=SECTIONS[G.section];
   if(won){PROF.lit[G.section]=1;PROF.wins++;if(G.story.serv==='saved'&&!PROF.allies.servan)PROF.allies.servan={lv:Math.max(3,G.P.lv-1),xp:0};}else{PROF.deaths++;P.inv=[];P.sword=0;P.shield=0;}settleAllies();syncProf();
   Q('qET').textContent=won?'篝火が灯った':'倒れた';
-  Q('qES').innerHTML=(won?`${FOE[sec.keeper].n}を討ち、${sec.name}の頂に火が灯った。<br>塔で得た物は、外の光に触れて灰になった。<br>この先の区間は、まだ闇に閉ざされている。`
-    :(P.ember<=0?'灯は、塔の中で静かに消えた。':`あなたの灯は、${sec.floors[G.floor-1][0]}で途絶えた。`)+'<br>持っていた物は、すべて失われた。<br>……それでも、体は覚えている。')
+  Q('qES').innerHTML=(won?`${FOE[sec.keeper].n}を討ち、${sec.name}の頂に火が灯った。<br>この先の区間は、まだ闇に閉ざされている。`
+    :(P.ember<=0?'灯は、塔の中で静かに消えた。':`あなたの灯は、${sec.floors[G.floor-1][0]}で途絶えた。`)+'<br><small>持ち物は失われた。レベルは引き継がれる。</small>')
     +`<br><br><small>${sec.name} ${G.floor}階 ・ Lv${P.lv} ・ ${G.turn}手</small>`;
   Q('qEB').firstChild.textContent='[ 野営地へ戻る ]';Q('qEnd').classList.add('on');}
 Q('qEB').onclick=()=>{Q('qEnd').classList.remove('on');HP.c.g.rotation.x=0;HP.c.g.position.y=0;HP.dieT=undefined;HP.c.poseW=0;goBase(G.P.hp>0?'篝火の温もりの中で、ひと息ついた。':'……野営地で目を覚ました。');};
@@ -3278,7 +3278,7 @@ function goBase(msg){const P=G.P;wipe();if(G.mode==='tower')settleAllies();clear
   Object.assign(P,{x:20,y:16,hp:P.max,ember:P.emax,conf:0,sleepT:0,face:Math.PI});HP.face=Math.PI;HP.c.g.rotation.x=0;HP.c.g.position.y=0;HP.dieT=undefined;HP.c.poseW=0;
   campNpcs();build3D();HP.x=tw(P.x);HP.z=tz(P.y);camPos.set(HP.x,0,HP.z);showBanner('塔の麓','野営地');if(msg)say(msg);updUI();save();
   if(PROF.first){PROF.first=0;saveProf();talkOpen('',['塔の麓に、小さな野営地がある。','灰の降りしきる空の下、塔は雲の上まで続いている。頂には、落ちた陽のかけらが眠っているという。',
-    'ここから先は、灯ひとつが頼りだ。','倒れても、体が覚えたことは残る。……持っていた物は、残らない。','塔で拾った物は、塔の外へは持ち出せない。外の光に触れると、灰になって崩れてしまう。','……篝火の向こうで、誰かがこちらを見ている。']);}}
+    'ここから先は、灯ひとつが頼りだ。','……篝火の向こうで、誰かがこちらを見ている。']);}}
 function useObj(o){const P=G.P;
   if(o.t==='fire'){const lit=Object.keys(PROF.lit).length;
     talkOpen('篝火',[`篝火が静かに燃えている。`,`Lv${P.lv}　次のレベルまで ${need()-P.xp}　灯った篝火 ${lit}`,`挑んだ回数 ${PROF.runs}　倒れた回数 ${PROF.deaths}`]);}
@@ -3441,7 +3441,7 @@ const CAMPLINES={
     idle:['師匠は、塔に登ったきり戻ってきませんでした。……いつか、追いつきたいんです。','灯って、近くで見るとけっこう綺麗ですよね。','次は、もっと上まで行きましょう！']},
   servan:{first:['……借りは返す。そう言ったはずだ。','上へ行くなら声をかけろ。剣くらいは、まだ振れる。'],
     idle:['あの炉の熱を、まだ腕が覚えている。','麓の砦は、もう誰もいない。……俺の帰る場所は、塔の上にしかない。','ルカといったか。あいつの構えは悪くない。']},
-  mirea:{first:['ここ、いい火ね。……来ちゃった。','あなたの灯、近くで見ていたいの。連れていってくれたら、火の減りを抑えてあげる。'],
+  mirea:{first:['ここ、いい火ね。……来ちゃった。','あなたの灯、近くで見ていたいの。'],
     idle:['目が見えなくても、火の数なら分かるの。この野営地、少しずつ明るくなってる。','昔ね、空にはもっと大きな火があったんですって。……見てみたかったな。','セルヴァンさんの火は、真っ直ぐで、少し寂しい色。']}};
 function campTalk(n){const id=n.id,A=ALLY[id],S=PROF.allies[id],inP=PROF.party.includes(id);const L=CAMPLINES[id];S.met=S.met||0;
   const lines=S.met?[pick(L.idle.concat(id==='luca'&&PROF.lucaNote?['あの手紙……師匠は、どこまで登ったんでしょう。','師匠には悪いけど、やっぱり僕、登りたいです。']:[]))]:[...L.first];S.met=1;
