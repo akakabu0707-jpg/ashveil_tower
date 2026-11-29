@@ -285,7 +285,8 @@ body.rl3>*:not(#c):not(.q):not(script):not(style){display:none!important}
 #qStat{white-space:pre;font-size:12px;line-height:1.35;margin:0}
 #qStat .h{color:#e05a4a;font-weight:300}#qStat .x{color:#c8a050;font-weight:300}
 #qLog{font-size:12px;line-height:1.4;margin-top:6px;color:#c8bfae}#qLog div:last-child{color:#f0e6d0}
-#qBar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:6px;padding:8px 8px calc(env(safe-area-inset-bottom) + 10px);background:linear-gradient(#0000,#000d);z-index:5}
+#qBar{position:fixed;right:0;bottom:0;display:grid;grid-template-columns:repeat(2,76px);grid-auto-rows:50px;gap:6px;padding:8px calc(env(safe-area-inset-right) + 10px) calc(env(safe-area-inset-bottom) + 12px) 8px;z-index:5;direction:rtl}
+#qBar button{direction:ltr;background:#0d0c0bdd!important}
 #qBar button,.qov button{font:inherit;font-size:13px;color:#d8d0c0;background:#0d0c0b;border:1px solid #4a443c;padding:11px 4px;flex:1;border-radius:2px}
 #qBar button:disabled{opacity:.35}#qBar button.hot{border-color:#8ab0ff;color:#cfe0ff}
 #qMarks{position:fixed;inset:0;pointer-events:none;z-index:4}#qMarks b{position:absolute;transform:translate(-50%,-50%);font-size:11px;font-weight:300;text-shadow:0 0 3px #000}
@@ -294,7 +295,7 @@ body.rl3>*:not(#c):not(.q):not(script):not(style){display:none!important}
 .qh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.qh button{flex:0 0 auto;padding:6px 12px}
 #qIL{overflow:auto;display:flex;flex-direction:column;gap:4px}#qIL .it{display:flex;justify-content:space-between;text-align:left;padding:10px}#qIL .it.sel{border-color:#c8a050;color:#f0e0b0}#qIL small{color:#8a8270}
 #qIA{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}#qIA p{margin:4px 0;font-size:12px;color:#b8b0a0}
-#qDG{display:grid;grid-template-columns:repeat(3,64px);gap:6px;justify-content:center;margin:10px 0}#qDG button{height:56px;font-size:20px}
+#qDG{display:grid;grid-template-columns:repeat(3,68px);gap:6px;justify-content:end;margin:10px 4px 0 0}#qDG button{height:56px;font-size:20px}
 #qEnd .qbox,#qTitle .qbox{align-items:center;text-align:center}#qEnd,#qTitle{align-items:center}
 #qTitle{background:#000}#qTitle h1{font-weight:200;letter-spacing:.3em;margin:0 0 4px;font-size:26px}#qTitle p{color:#8a8270;font-size:12px}
 #qTitle button,#qEnd button{flex:0 0 auto;padding:12px 30px;margin-top:16px}
@@ -311,7 +312,7 @@ kbd{display:none;font:inherit;font-size:10px;color:#8a8270;margin-left:5px}
 #qTB{width:100%;max-width:560px;background:#0b0a09ee;border-top:1px solid #6a5a40;padding:14px 16px calc(env(safe-area-inset-bottom) + 16px);cursor:pointer}
 #qTN{color:#e0b060;font-size:12px;letter-spacing:.15em;margin-bottom:8px}#qTT{font-size:15px;line-height:1.75;min-height:3.5em;color:#ece2cc}
 #qTM{text-align:right;color:#8a7f6a;font-size:12px;animation:qb 1.2s steps(2) infinite}
-#qTC{display:flex;flex-direction:column;gap:6px;margin-top:10px}#qTC button{text-align:left;padding:11px 12px}#qTC button.sel{border-color:#c8a050;color:#f0e0b0}
+#qTC{display:flex;flex-direction:column;align-items:flex-end;gap:6px;margin-top:10px}#qTC button{text-align:left;padding:12px 12px;width:min(100%,360px)}#qTC button.sel{border-color:#c8a050;color:#f0e0b0}
 #qBan{position:fixed;left:0;right:0;top:36%;text-align:center;pointer-events:none;z-index:7;opacity:0}
 #qBan.on{animation:qban 3.2s ease forwards}#qBan small{display:block;font-size:12px;color:#a89a80;letter-spacing:.4em}#qBan b{display:block;font-size:24px;font-weight:200;letter-spacing:.35em;color:#f0e2c0;text-shadow:0 0 12px #000}
 @keyframes qban{0%{opacity:0;transform:translateY(6px)}15%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0}}
@@ -324,7 +325,7 @@ kbd{display:none;font:inherit;font-size:10px;color:#8a8270;margin-left:5px}
 .stage2{position:relative;border:1px solid #3b352c}.stage2 span{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:11px;color:#8a8270}
 .side2{background:#0a0908;border:1px solid #3b352c;padding:10px;overflow:auto;min-height:0;font-size:12px;line-height:1.6;display:flex;flex-direction:column}
 .side2 h3{margin:0;font-size:14px;font-weight:300;color:#f0e2c0}.side2 .ty{color:#8a8270;font-size:11px;margin:0 0 6px}.side2 p{margin:0 0 6px}
-#qSD{flex:1}#qIA{display:flex;flex-wrap:wrap;gap:5px}#qIA button{flex:1 1 40%;padding:9px 4px}
+#qSD{flex:1}.ifoot{display:flex;gap:6px;margin-top:8px;align-items:stretch}#qIA{display:flex;gap:6px;flex:1;justify-content:flex-end}#qIA button{flex:0 1 92px;padding:13px 4px}#qIA p{margin:auto 0;font-size:12px;color:#8a8270}#qIX{flex:0 0 88px;padding:13px 4px}
 .ibot2{background:#0a0908;border:1px solid #3b352c;padding:10px;display:flex;flex-direction:column;min-height:0}
 .grid2,#qIL.grid2{display:grid;flex-direction:row;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:66px;gap:5px;overflow:auto;flex:1;align-content:start}
 .cell2{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:2px!important;background:#0e0d0b!important;min-width:0}
@@ -335,24 +336,26 @@ body.invon #qTop,body.invon #qBar,body.invon #qMap,body.invon #qMarks,body.invon
 #qSL2{display:flex;flex-direction:column;gap:5px;overflow:auto}#qSL2 .it{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;padding:11px 10px}
 #qSL2 .it b{font-weight:300;color:#f0e2c0}#qSL2 .it small{color:#8a8270;font-size:11px}#qSL2 .it>small{white-space:nowrap;flex:0 0 auto}#qSL2 .it.sel{border-color:#c8a050}#qSL2 .it.no{opacity:.4}#qSL2 .ult b{color:#ffa050}
 #qStat .u{color:#c86a30;font-weight:300}#qStat .u.full{color:#ffb060;animation:qb .8s steps(2) infinite}
-#qBar button{font-size:12px;padding:11px 2px}
+#qBar button{font-size:13px;padding:4px 2px}#qBar kbd{display:none!important}
 </style>
 <div class="q" id="qTop"><pre id="qStat"></pre><div id="qLog"></div></div>
 <div class="q" id="qMarks"></div>
 <canvas class="q" id="qMap"></canvas>
 <div class="q" id="qPad"><b></b></div>
-<div class="q" id="qBar"><button id="qInvB" type="button">持ち物<kbd>I</kbd></button><button id="qSkB" type="button">技<kbd>K</kbd></button><button id="qMapB" type="button">地図<kbd>M</kbd></button><button id="qFoot" type="button">足元<kbd>G</kbd></button><button id="qWait" type="button">足踏み<kbd>Space</kbd></button><button id="qStair" type="button">登る<kbd>Enter</kbd></button></div>
+<div class="q" id="qBar"><button id="qStair" type="button">登る<kbd>Enter</kbd></button><button id="qMapB" type="button">地図<kbd>M</kbd></button><button id="qInvB" type="button">持ち物<kbd>I</kbd></button><button id="qFoot" type="button">足元<kbd>G</kbd></button><button id="qSkB" type="button">技<kbd>K</kbd></button><button id="qWait" type="button">足踏み<kbd>Space</kbd></button></div>
 <div class="q qov" id="qInv"><div class="inv2">
- <div class="itop2"><div class="stage2" id="qStage"><span id="qCap"></span></div><div class="side2"><div id="qSD"></div><div id="qIA"></div></div></div>
+ <div class="itop2"><div class="stage2" id="qStage"><span id="qCap"></span></div><div class="side2"><div id="qSD"></div></div></div>
+ <div class="ibot2"><div class="qh"><b id="qIT"></b></div><div id="qIL" class="grid2"></div><div class="ifoot"><div id="qIA"></div><button id="qIX" type="button">閉じる<kbd>Esc</kbd></button></div></div>
+</div></div>
  <div class="ibot2"><div class="qh"><b id="qIT"></b><button id="qIX" type="button">閉じる<kbd>Esc</kbd></button></div><div id="qIL" class="grid2"></div></div>
 </div></div>
-<div class="q qov" id="qDir"><div class="qbox"><div class="qh"><b>方向を選ぶ</b><button id="qDX" type="button">やめる<kbd>Esc</kbd></button></div><div id="qDG"></div></div></div>
+<div class="q qov" id="qDir"><div class="qbox"><div class="qh"><b>方向を選ぶ</b></div><div id="qDG"></div><div class="ifoot"><span style="flex:1"></span><button id="qDX" type="button" style="flex:0 0 88px;padding:13px 4px">やめる<kbd>Esc</kbd></button></div></div></div>
 <div class="q" id="qBan"></div>
 <div class="q qov" id="qTalk"><div id="qTB"><div id="qTN"></div><div id="qTT"></div><div id="qTC"></div><div id="qTM">▼</div></div></div>
 <div class="q qov" id="qSto"><div class="qbox"><div class="qh"><b>篝火のそばの箱</b><button id="qSX" type="button">閉じる<kbd>Esc</kbd></button></div><div id="qSL"></div><p class="em">選んでもう一度押すと、預ける／出す<kbd>Enter</kbd></p></div></div>
-<div class="q qov" id="qSk"><div class="qbox"><div class="qh"><b>技</b><button id="qSkX" type="button">閉じる<kbd>Esc</kbd></button></div><div id="qSL2"></div></div></div>
+<div class="q qov" id="qSk"><div class="qbox"><div class="qh"><b>技</b></div><div id="qSL2"></div><div class="ifoot"><span style="flex:1"></span><button id="qSkX" type="button" style="flex:0 0 88px;padding:13px 4px">閉じる<kbd>Esc</kbd></button></div></div></div>
 <div class="q qov" id="qEnd"><div class="qbox"><h2 id="qET"></h2><p id="qES"></p><button id="qEB" type="button">[ もう一度 ]<kbd>Enter</kbd></button></div></div>
-<div class="q qov on" id="qTitle"><div class="qbox"><h1>残火の塔</h1><p>塔の試作 ─ 3D　<span class="ver">v0.14.0</span></p><p class="pro">空から陽が落ちて、百年が経った。<br>砕けた陽のかけらは、灰の降る塔の頂に<br>今も眠っているという。<br><br>灯をひとつ提げて、あなたは登っていく。</p><p id="qRuns"></p><p>画面をドラッグした方向へ進む（8方向）。<br>指を離さなければ歩き続ける。通路は自動で駆け抜ける。<br>タップでもその方向へ一歩。敵の方向へ進むと攻撃。<br>歩くほど灯（残火）が減る。尽きると闇に蝕まれる。<br>人に向かって進むと話しかける。</p><button id="qGo" type="button">[ 塔へ ]<kbd>Enter</kbd></button><p class="kbh">移動　矢印 / WASD　斜め　Q E Z C（テンキー1〜9も可）<br>矢印2つ同時押しでも斜め　押しっぱなしで歩き続ける<br>話す 相手の方向へ移動　会話 Enter / Space　選択肢 1〜3<br>持ち物 I　技 K（1〜4で直接）　燎原 R<br>足元 G　足踏み Space　登る Enter　地図 M<br>持ち物の中：↑↓で選ぶ　Enterで使う　Tで投げる　Xで置く　Escで閉じる</p></div></div>
+<div class="q qov on" id="qTitle"><div class="qbox"><h1>残火の塔</h1><p>塔の試作 ─ 3D　<span class="ver">v0.15.0</span></p><p class="pro">空から陽が落ちて、百年が経った。<br>砕けた陽のかけらは、灰の降る塔の頂に<br>今も眠っているという。<br><br>灯をひとつ提げて、あなたは登っていく。</p><p id="qRuns"></p><p>画面をドラッグした方向へ進む（8方向）。<br>指を離さなければ歩き続ける。通路は自動で駆け抜ける。<br>タップでもその方向へ一歩。敵の方向へ進むと攻撃。<br>歩くほど灯（残火）が減る。尽きると闇に蝕まれる。<br>人に向かって進むと話しかける。</p><button id="qGo" type="button">[ 塔へ ]<kbd>Enter</kbd></button><p class="kbh">移動　矢印 / WASD　斜め　Q E Z C（テンキー1〜9も可）<br>矢印2つ同時押しでも斜め　押しっぱなしで歩き続ける<br>話す 相手の方向へ移動　会話 Enter / Space　選択肢 1〜3<br>持ち物 I　技 K（1〜4で直接）　燎原 R<br>足元 G　足踏み Space　登る Enter　地図 M<br>持ち物の中：↑↓で選ぶ　Enterで使う　Tで投げる　Xで置く　Escで閉じる</p></div></div>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -2860,8 +2863,8 @@ function newGame(){if(G)wipe();
     P:{x:0,y:0,hp:PROF.max,max:PROF.max,str:PROF.str,lv:PROF.lv,xp:PROF.xp,ember:100,emax:100,sleepT:0,dir:[0,1],sword:0,shield:0,inv:[],conf:0}};
   shuffleLooks();goBase();}
 function startClimb(sec){const P=G.P;wipe();Object.assign(G,{mode:'tower',section:sec,floor:0,turn:0,story:{},npcs:[],objs:[],over:false});shuffleLooks();
-  Object.assign(P,{hp:P.max,ember:P.emax,conf:0,sleepT:0,sword:0,shield:0,ult:0,guardT:0,silT:0,tStr:0,burnT:0,armor:PROF.wear||'wander',inv:[{id:'heal'},{id:'oil'}]});rebuildHero();PROF.runs++;saveProf();clearAllies();G.gain=0;G.settled=false;G.allies=PROF.party.filter(id=>ALLY[id]&&PROF.allies[id]).map(id=>makeAlly(id));nextFloor();}
-const nameOf=it=>{const b=G.known[it.id]?ITEM[it.id].n:G.look[it.id];return it.id==='stone'||it.id==='arrow'?`${b} ${it.n}${it.id==='stone'?'個':'本'}`:ITEM[it.id].k==='w'?`${b}［${it.c}］`:ITEM[it.id].k==='e'?`${b}+${it.p}`:b;};
+  Object.assign(P,{hp:P.max,ember:P.emax,conf:0,sleepT:0,sword:0,shield:0,ult:0,guardT:0,silT:0,tStr:0,burnT:0,armor:null,inv:[{id:'heal'},{id:'oil'}]});rebuildHero();PROF.runs++;saveProf();clearAllies();G.gain=0;G.settled=false;G.allies=PROF.party.filter(id=>ALLY[id]&&PROF.allies[id]).map(id=>makeAlly(id));nextFloor();}
+const nameOf=it=>{const b=G.known[it.id]?ITEM[it.id].n:G.look[it.id];return it.id==='stone'||it.id==='arrow'?`${b} ${it.n}${it.id==='stone'?'個':'本'}`:ITEM[it.id].k==='w'?`${b}［${it.c}］`:ITEM[it.id].k==='e'?`${it.skin?(it.id==='sword'?SKW[it.skin].n:SKS[it.skin].n):b}+${it.p}`:b;};
 // ---------- the level ----------
 function genFloor(){const m=Array.from({length:DH},()=>Array(DW).fill(0)),rooms=[];
   for(let t=0;t<200&&rooms.length<7;t++){const w=ri(4,8),h=ri(3,6),x=ri(1,DW-w-2),y=ri(1,DH-h-2);
@@ -2878,7 +2881,7 @@ const unitAt=(x,y)=>(G.P.x===x&&G.P.y===y)?G.P:G.foes.find(f=>f.x===x&&f.y===y&&
 const itemAt=(x,y)=>G.items.find(i=>i.x===x&&i.y===y);
 function spot(room){for(let t=0;t<100;t++){const r=room||pick(G.rooms);const x=ri(r.x,r.x+r.w-1),y=ri(r.y,r.y+r.h-1);if(!unitAt(x,y)&&!itemAt(x,y)&&!(G.sx===x&&G.sy===y))return[x,y];}return[G.rooms[0].x,G.rooms[0].y];}
 function randItem(){if(Math.random()<.08)return{id:randArmor()};const pool=['heal','heal','big','str','poison','sight','confz','sleep','mapS','blast','warp','ident','swap','knock','slow','bolt','stone','arrow','sword','shield','oil','oil','oil','tinder','tinder','bigoil','whet'];const id=pick(pool);
-  const it={id};if(id==='stone')it.n=ri(2,5);if(id==='arrow')it.n=ri(4,8);if(ITEM[id].k==='w')it.c=ri(3,5);if(ITEM[id].k==='e')it.p=ri(1,2)+Math.floor(G.floor/2);return it;}
+  const it={id};if(id==='stone')it.n=ri(2,5);if(id==='arrow')it.n=ri(4,8);if(ITEM[id].k==='w')it.c=ri(3,5);if(ITEM[id].k==='e'){it.p=ri(1,2)+Math.floor(G.floor/2);const g=SECGEAR[G.section]||SECGEAR[1];it.skin=id==='sword'?pick(g.w):pick(g.s);}return it;}
 // ---------- 3D: models for everyone on the floor ----------
 function unit3D(f){const D=FOE[f.k];f.c=D.make();f.o={c:f.c,x:tw(f.x),z:tz(f.y),face:0,yOff:0};if(D.scale)f.c.g.scale.setScalar(D.scale);}
 function wipe(){for(const f of(G.foes||[]))if(f.c)objScene.remove(f.c.g);for(const n of(G.npcs||[]))if(n.c)objScene.remove(n.c.g);}
@@ -2914,7 +2917,7 @@ function build3D(){objScene.remove(floorG);floorG=new THREE.Group();objScene.add
   for(let j=0;j<MH;j++)for(let i=0;i<MW;i++){const k=(j*MW+i)*4;mapTexData[k]=MAP[j*MW+i]*255;mapTexData[k+1]=0;mapTexData[k+2]=0;mapTexData[k+3]=255;}
   mapTex.needsUpdate=true;}
 function nextFloor(){if(G.story.serv==='wait')G.story.serv='left';G.floor++;wipe();G.seen=null;dash=null;const{m,rooms}=genFloor();Object.assign(G,{m,rooms,foes:[],items:[],objs:[],spawnT:0,sight:0});
-  const sr=pick(rooms);[G.sx,G.sy]=spot(sr);const pr=rooms.find(r=>r!==sr)||sr;const[px,py]=spot(pr);Object.assign(G.P,{x:px,y:py});placeStory(pr);placeAllies();
+  const sr=pick(rooms);[G.sx,G.sy]=spot(sr);const pr=rooms.find(r=>r!==sr)||sr;const[px,py]=spot(pr);Object.assign(G.P,{x:px,y:py});placeStory(pr);placeCameo(pr);placeAllies();
   const KF=keeperFloor();if(KF){G.sx=-9;const br=rooms.reduce((a,b)=>b.w*b.h>a.w*a.h?b:a);spawnFoe(spot(br),SECTIONS[G.section].keeper);}
   for(let i=0;i<ri(5,7);i++)if(!KF||i<2)spawnFoe();
   for(let i=0;i<ri(4,7);i++){const[x,y]=spot();G.items.push({...randItem(),x,y});}
@@ -2933,7 +2936,7 @@ function animStrike(u,c,dt){if(!(u.atkT>0)){return;}u.atkT-=dt;const k=1-Math.ma
   else{const T=ETYPES[u.T];if(T&&T.pose){const e={c,atk:T.atk,from:SK_REST,pt:0};T.pose(e,k<.5?'wind':'act',k<.5?k/.5:(k-.5)/.5);}}
   if(u.atkT<=0){c.poseW=0;c.slashing=false;if(c.rear!==undefined){c.rear=0;c.slam=0;}}}
 // ---------- combat ----------
-const atkP=()=>G.P.str+(G.P.tStr||0)+G.P.sword+2*((PROF.forge||{}).sword||0),defP=()=>G.P.shield+((PROF.forge||{}).shield||0)+ARMS[G.P.armor||'wander'].def+Math.floor(G.P.lv/4),need=()=>Math.round(8*Math.pow(G.P.lv,1.75))+4;
+const atkP=()=>G.P.str+(G.P.tStr||0)+G.P.sword+2*((PROF.forge||{}).sword||0),defP=()=>G.P.shield+((PROF.forge||{}).shield||0)+(G.P.armor?ARMS[G.P.armor].def:1)+((PROF.forge||{}).armor||0)+Math.floor(G.P.lv/4),need=()=>Math.round(8*Math.pow(G.P.lv,1.75))+4;
 const posOf=u=>u===G.P?{x:HP.x,z:HP.z}:{x:u.o.x,z:u.o.z};
 function hitFoe(f,dmg,src){if(f.shellT>0)dmg=Math.max(1,Math.ceil(dmg/2));if(FOE[f.k].armor&&!HITMAGIC){dmg=Math.max(1,Math.ceil(dmg/2));if(!G.story.stoneSaid){G.story.stoneSaid=1;say('刃が石に弾かれる……');}}f.hp-=dmg;ultGain(dmg*.5);say(`${src?src+'の攻撃！ ':''}${FOE[f.k].n}に${dmg}のダメージ`);f.c.flash=.25;f.sleep=false;const p=posOf(f);shock(new THREE.Vector3(p.x,1,p.z),[1,.75,.4],f.c.splat,dmg>=15);
   if(f.hp<=0){say(`${FOE[f.k].n}を倒した`);f.dieT=0;if(FOE[f.k].thief&&f.stole){G.items.push({...f.stole,x:f.x,y:f.y});itemModel(G.items[G.items.length-1]);}
@@ -2990,7 +2993,7 @@ function act(dx,dy){if(!G||G.over||busy()||G.P.sleepT>0)return false;const P=G.P
   endTurn();return true;}
 function pickUp(it){G.items.splice(G.items.indexOf(it),1);if(it.g)floorG.remove(it.g);const{x,y,g,...o}=it;addInv(o);if(ITEM[o.id].k!=='e')say(`${nameOf(o)}を拾った`);}
 function addInv(o){if(ITEM[o.id]&&ITEM[o.id].k==='a')learnArmor(ITEM[o.id].set);if(o.id==='stone'||o.id==='arrow'){const h=G.P.inv.find(i=>i.id===o.id);if(h){h.n+=o.n;return;}}
-  if(ITEM[o.id].k==='e'){if(o.p>G.P[o.id]){say(`${ITEM[o.id].n}+${o.p}を装備した`);G.P[o.id]=o.p;}else say(`${ITEM[o.id].n}+${o.p}は今のより弱い`);return;}G.P.inv.push(o);}
+  if(ITEM[o.id].k==='e'){if(o.skin)unlockSkin(o.id==='sword'?'w':'s',o.skin);if(o.p>G.P[o.id]){say(`${nameOf(o)}を装備した`);G.P[o.id]=o.p;}else say(`${nameOf(o)}は今のより弱い`);return;}G.P.inv.push(o);}
 const adj=f=>Math.max(Math.abs(f.x-G.P.x),Math.abs(f.y-G.P.y))===1&&canStep(f.x,f.y,Math.sign(G.P.x-f.x),Math.sign(G.P.y-f.y));
 function endTurn(){const P=G.P;if(G.mode==='base'){updUI();save();return;}G.turn++;if(P.guardT>0)P.guardT--;if(P.silT>0)P.silT--;burnTick();if(P.conf>0)P.conf--;DIST=null;
   if(G.turn%((liveAllies().some(a=>ALLY[a.id].lamp)?12:8)+(armFx('slowember')?3:0)-(armFx('heavy')?2:0))===0&&P.ember>0){P.ember--;if(P.ember===20){say('灯が弱まってきた…');chat('ember');}if(P.ember===10)say('灯が今にも消えそうだ！');if(P.ember===0)say('灯が消えた。闇が体を蝕む');}
@@ -3217,7 +3220,7 @@ function renderInv(){const P=G.P;Q('qIT').textContent=giveMode?'渡す物を選�
   h+=P.inv.map((it,i)=>`<button class="cell2${i===sel?' sel':''}${giveMode&&!canGive(it)?' no':''}" data-i="${i}" type="button"><pre>${iconOf(it)}</pre><small>${nameOf(it)}</small></button>`).join('');
   Q('qIL').innerHTML=h;const it=P.inv[sel];
   if(!it){const al=liveAllies();Q('qCap').textContent='あなた';
-    Q('qSD').innerHTML=`<h3>あなた</h3><p class="ty">Lv${P.lv}　次のレベルまで ${need()-P.xp}</p><p>HP ${P.hp} / ${P.max}<br>力 ${atkP()}　（剣 +${PROF.forge.sword}${P.sword?'・拾った剣 +'+P.sword:''}）<br>守 ${defP()}　（盾 +${PROF.forge.shield}${P.shield?'・拾った盾 +'+P.shield:''}）<br>鎧 ${ARMS[P.armor||'wander'].n}<br>灯 ${P.ember} / ${P.emax}</p>`
+    Q('qSD').innerHTML=`<h3>あなた</h3><p class="ty">Lv${P.lv}　次のレベルまで ${need()-P.xp}</p><p>HP ${P.hp} / ${P.max}<br>力 ${atkP()}　（${SKW[PROF.look.w].n} +${PROF.forge.sword}${P.sword?'・拾った剣 +'+P.sword:''}）<br>守 ${defP()}　（${SKS[PROF.look.s].n} +${PROF.forge.shield}${P.shield?'・拾った盾 +'+P.shield:''}）<br>鎧 ${P.armor?ARMS[P.armor].n:ARMS[PROF.look.a].n+' +'+(PROF.forge.armor||0)}<br>灯 ${P.ember} / ${P.emax}</p>`
       +(al.length?'<p class="ty">仲間</p><p>'+al.map(a=>`${ALLY[a.id].sn}　Lv${a.lv}　HP ${a.hp}/${a.max}`).join('<br>')+'</p>':'');Q('qIA').innerHTML='';}
   else{const k=ITEM[it.id].k,kn=G.known[it.id];Q('qCap').textContent=nameOf(it);
     Q('qSD').innerHTML=`<h3>${nameOf(it)}</h3><p class="ty">${KN[k]}</p>`+(kn?`<p>${ITEM[it.id].d}</p>${ITEM[it.id].L?`<p class="lore">${ITEM[it.id].L}</p>`:''}`:'<p>正体は分からない</p>');
@@ -3235,11 +3238,11 @@ function pvItem(it){const st=rig();const{g,M,piv}=st;const h=piv(g,0,0,0);st.ani
   else if(it.id==='arrow'){part(h,CY(.025,.025,1.3,6),M('wood',0x8a6a40),0,1,0,0,0,.8);part(h,new THREE.ConeGeometry(.06,.18,6),M('metal',0x9a9a9a,.2),-.47,1.43,0,0,0,.8);}
   else if(k==='t'){part(h,new THREE.DodecahedronGeometry(.38,0),M('stone',0x8a857c),0,.95,0,.4,.3,0);}
   else if(k==='a'){const s=ITEM[it.id].set;return heroBuild({weapon:mkW('longsword'),head:mkA(s,'head'),body:mkA(s,'body'),legs:mkA(s,'legs')},{only:'body'});}
-  else if(it.id==='sword'){const w=piv(h,0,.35,0);buildWeapon(w,'knightsword',M,piv);}
-  else{part(h,B(.72,.9,.08),M('metal',0x8a8478,.15),0,1);part(h,sph(.12,10,8),M('metal',0xc8a050,.3),0,1,.06);}
+  else if(it.id==='sword'){const w=piv(h,0,.35,0);buildWeapon(w,it.skin||'longsword',M,piv);}
+  else{const q=piv(h,0,1,0);q.scale.setScalar(2.2);shieldMesh(q,it.skin||'round',M);}
   return st;}
 function invPreview(rdt,t){const it=sel>=0?G.P.inv[sel]:null;
-  if(it)pvSet('it:'+it.id+':'+(G.look[it.id]||''),0,()=>pvItem(it),true);else pvSet('hero:'+HP.heroKey,3.1,()=>heroBuild(heroEq()));
+  if(it)pvSet('it:'+it.id+':'+(G.look[it.id]||''),0,()=>pvItem(it),true);else pvSet('hero:'+HP.heroKey,3.1,()=>heroFull());
   const o=PV.obj;PV.root.rotation.y+=rdt*.9;o.mats.forEach(m=>m.uniforms.uAnchor.value.set(PV.x,0,PV.z));if(o.anim)o.anim(rdt,false,t);
   const R=Q('qStage').getBoundingClientRect(),H=innerHeight,W=innerWidth;const hvN=ASP<1?VIEW*1.3:VIEW;
   const hv=PV.size/2*H/Math.max(60,R.height);setCam(hv,hv/hvN*1.2);
@@ -3299,7 +3302,7 @@ function goBase(msg){const P=G.P;wipe();if(G.mode==='tower')settleAllies();clear
   const m=Array.from({length:DH},()=>Array(DW).fill(0)),room={x:14,y:9,w:13,h:10};for(let y=room.y;y<room.y+room.h;y++)for(let x=room.x;x<room.x+room.w;x++)m[y][x]=1;
   Object.assign(G,{mode:'base',section:0,floor:0,log:[],m,rooms:[room],foes:[],items:[],npcs:[],story:{},over:false,sight:0,seen:null,sx:20,sy:9,
     objs:[{t:'fire',x:20,y:14},{t:'rack',x:16,y:11}]});
-  P.inv=[];P.sword=0;P.shield=0;P.armor=PROF.wear||'wander';rebuildHero();
+  P.inv=[];P.sword=0;P.shield=0;P.armor=null;rebuildHero();
   if(P.drained){P.lv+=P.drained;P.max+=6*P.drained;P.str+=P.drained;P.drained=0;}
   Object.assign(P,{x:20,y:16,hp:P.max,ember:P.emax,conf:0,sleepT:0,face:Math.PI});HP.face=Math.PI;HP.c.g.rotation.x=0;HP.c.g.position.y=0;HP.dieT=undefined;HP.c.poseW=0;
   campNpcs();build3D();HP.x=tw(P.x);HP.z=tz(P.y);camPos.set(HP.x,0,HP.z);showBanner('塔の麓','野営地');if(msg)say(msg);updUI();save();
@@ -3308,7 +3311,7 @@ function goBase(msg){const P=G.P;wipe();if(G.mode==='tower')settleAllies();clear
 function useObj(o){const P=G.P;
   if(o.t==='fire'){const lit=Object.keys(PROF.lit).length;
     talkOpen('篝火',[`篝火が静かに燃えている。`,`Lv${P.lv}　次のレベルまで ${need()-P.xp}　灯った篝火 ${lit}`,`挑んだ回数 ${PROF.runs}　倒れた回数 ${PROF.deaths}`]);}
-  if(o.t==='chest')openStore();if(o.t==='remains')readRemains(o);if(o.t==='rack')chooseArmor();if(o.t==='box')openBox(o);if(o.t==='booth')useBooth(o);if(o.t==='spear')useSpear(o);if(o.t==='anvil')useAnvil(o);}
+  if(o.t==='chest')openStore();if(o.t==='remains')readRemains(o);if(o.t==='rack')chooseLook();if(o.t==='box')openBox(o);if(o.t==='booth')useBooth(o);if(o.t==='spear')useSpear(o);if(o.t==='anvil')useAnvil(o);}
 function chooseSection(){const ch=[];
   for(let i=1;i<SECTIONS.length;i++){const S=SECTIONS[i];if(i>1&&!PROF.lit[i-1])break;ch.push([`${S.name}（${S.base+1}〜${S.base+S.floors.length}階）`,()=>{startClimb(i);return[];}]);}
   if(PROF.lit[SECTIONS.length-1])ch.push(['その先へ',()=>['……この先は、まだ闇に閉ざされている。']]);
@@ -3378,7 +3381,7 @@ function giveResult(n,i){if(n.id==='orin')return giveResult2(n,i);const P=G.P,S=
     return[id==='sight'?'……目が冴えるだけだ。傷は、塞がらん。':id==='confz'?'……ぐ、世界が回る……これでは、立てん。':'……何も、変わらんな。','……他に、ないか。'];}
   if(n.id==='mirea'){n.trades++;const join=n.trades>=2&&!PROF.allies.mirea;
     return[known?'……ふうん。悪くないわ。':`これは……${ITEM[id].n}ね。匂いで分かるの。`,{do:()=>{if(!known)learn(id);addInv({id:'oil'});say('灯油を受け取った');}},'はい、灯油。……絶やさないでね。',...(join?['……ねえ。あなたの火、もう少し見ていたいの。','塔の麓に野営地があるのよね？ 先に行って、待ってる。',{do:()=>{PROF.allies.mirea={lv:Math.max(1,G.P.lv-2),xp:0};saveProf();npcVanish(n,'ミレアは鈴の音と共に去っていった');}}]:[])];}}
-function talkTo(n){if(n.id==='smith'){smithTalk(n);return;}if(n.id==='garan'){talkGaran(n);return;}if(n.id==='rize'||n.id==='orin'){n.face=Math.atan2(G.P.x-n.x,G.P.y-n.y);n.o.face=n.face;talk2(n);return;}if(n.camp){campTalk(n);return;}const S=G.story,P=G.P,r2=META.runs>1,nm=NPCS[n.id].n;n.face=Math.atan2(P.x-n.x,P.y-n.y);n.o.face=n.face;
+function talkTo(n){if(n.cameo){n.face=Math.atan2(G.P.x-n.x,G.P.y-n.y);n.o.face=n.face;cameoTalk(n);return;}if(n.id==='smith'){smithTalk(n);return;}if(n.id==='garan'){talkGaran(n);return;}if(n.id==='rize'||n.id==='orin'){n.face=Math.atan2(G.P.x-n.x,G.P.y-n.y);n.o.face=n.face;talk2(n);return;}if(n.camp){campTalk(n);return;}const S=G.story,P=G.P,r2=META.runs>1,nm=NPCS[n.id].n;n.face=Math.atan2(P.x-n.x,P.y-n.y);n.o.face=n.face;
   if(n.id==='servan'){
     if(n.stage==='meet'){talkOpen(nm,[r2?'……灯持ちか。妙だな、お前の顔は初めて見る気がしない。':'……灯持ちか。こんな所まで、まだ登ってくる者がいるとはな。',
       '俺はセルヴァン。麓の砦で、騎士をしていた。','この上に、陽を喰らった化け物がいる。あれを斬らん限り、空は戻らん。','先に行く。……お前は、灯を絶やすなよ。'],()=>{S.met=1;npcVanish(n,'セルヴァンは闇の奥へ歩いていった');},n);return;}
@@ -3544,36 +3547,28 @@ function roundify(st,only){const{M}=st;const br=M('metal',0xa8743c,.14),dk=M('me
   return st;}
 const heroBuild=(eq,O={})=>{const st=buildHero(eq,O);return eq.body&&eq.body.set==='round'?roundify(st,O.only):st;};
 KN.a='鎧';ICOL.a=0x9a9488;
-const armFx=fx=>ARMS[G.P.armor||'wander'].fx===fx;
-function randArmor(){const t=tierOf(G.floor),c=Object.keys(ARMS).filter(id=>!ARMS[id].start&&ARMS[id].tier<=t&&ARMS[id].tier>=t-1);return'arm_'+pick(c);}
-function heroEq(){const s=G.P.armor||'wander',f=PROF.forge||{sword:0};
-  return{...player.eq,weapon:mkW(f.sword>=3?'knightsword':'longsword'),head:mkA(s,'head'),body:mkA(s,'body'),legs:mkA(s,'legs')};}
-function rebuildHero(){const old=HP.c;const c=heroBuild(heroEq());if(old){objScene.remove(old.g);c.g.position.copy(old.g.position);c.g.rotation.y=old.g.rotation.y;}HP.c=c;player.eq=heroEq();HP.heroKey=(G.P.armor||'wander')+(PROF.forge||{}).sword;}
-function learnArmor(id){PROF.armSeen=PROF.armSeen||{};if(!PROF.armSeen[id]&&!(PROF.armOwn||{})[id]){PROF.armSeen[id]=1;saveProf();say(`${ARMS[id].n}を覚えた（鍛冶屋で作れる）`);}}
-function wearArmor(i){const P=G.P,it=P.inv[i],prev=P.armor||'wander';P.inv.splice(i,1);P.armor=ITEM[it.id].set;
-  if(!ARMS[prev].start&&prev!==PROF.wear)P.inv.push({id:'arm_'+prev});say(`${ARMS[P.armor].n}を身に着けた`);rebuildHero();}
+const armFx=fx=>!!G.P.armor&&ARMS[G.P.armor].fx===fx;
+function randArmor(){const g=SECGEAR[G.section]||SECGEAR[1];return'arm_'+pick(g.a);}
+function learnArmor(id){unlockSkin('a',id);}
+function wearArmor(i){const P=G.P,it=P.inv[i],prev=P.armor;P.inv.splice(i,1);P.armor=ITEM[it.id].set;
+  if(prev)P.inv.push({id:'arm_'+prev});say(`${ARMS[P.armor].n}を身に着けた`);rebuildHero();}
 // ---------- the smith ----------
 if(!PROF.forge)PROF.forge={sword:0,shield:0};if(PROF.iron==null)PROF.iron=0;
-const forgeCost=lv=>lv+2,FORGEMAX_=()=>PROF.ozTold?8:6,armCost=id=>ARMS[id].tier*2+1+(id==='blackiron'?2:0);
+const forgeCost=lv=>(lv||0)+2,FORGEMAX_=()=>PROF.ozTold?8:6,armCost=id=>ARMS[id].tier*2+1+(id==='blackiron'?2:0);
 NPCS.smith={n:'鍛冶師オズ',make:()=>buildHero({weapon:mkW('warhammer'),head:mkA('merc','head'),body:mkA('rags','body'),legs:mkA('merc','legs')})};
 function smithTalk(n){const F=PROF.forge;const first=!PROF.smithMet;PROF.smithMet=1;
   if(PROF.ozMark&&!PROF.ozTold){PROF.ozTold=1;saveProf();talkOpen(NPCS.smith.n,['……その煤の匂い。鋳造層まで行ったのか。','金床を見た？ 俺の名が刻んであった？','…………そうか。まだ、あったのか。','あそこで、俺は鉄の打ち方を覚えた。そして、逃げ出した。','……いいだろう。あそこで覚えた打ち方を、お前の剣にくれてやる。',{do:()=>say('鍛えられる上限が上がった（+8まで）')}],null,n);return;}
   const offer=()=>{const ch=[];
-    for(const[k,nm]of[['sword','剣'],['shield','盾']]){const c=forgeCost(F[k]);
+    for(const[k,nm]of[['sword','剣'],['shield','盾'],['armor','鎧']]){const c=forgeCost(F[k]);
       ch.push(F[k]>=FORGEMAX_()?[`${nm}（+${F[k]}・これ以上は鍛えられない）`,()=>['そいつはもう、俺の腕の限界だ。']]
-        :[`${nm}を鍛える　+${F[k]} → +${F[k]+1}（熾鉄 ${c}）`,()=>{if(PROF.iron<c)return[`熾鉄が足りん。${c}つ持ってこい。`,offerLine()];PROF.iron-=c;F[k]++;saveProf();if(k==='sword')rebuildHero();
+        :[`${nm}を鍛える　+${F[k]} → +${F[k]+1}（熾鉄 ${c}）`,()=>{if(PROF.iron<c)return[`熾鉄が足りん。${c}つ持ってこい。`,offerLine()];PROF.iron-=c;F[k]=(F[k]||0)+1;saveProf();if(k==='sword')rebuildHero();
           return[pick(['……よし。いい音だ。','火が通った。前より、ずっといい。','こいつはまだ伸びる。また来い。']),`${nm}が +${F[k]} になった。`,offerLine()];}]);}
-    const rec=Object.keys(PROF.armSeen||{}).filter(id=>!(PROF.armOwn||{})[id]);
-    if(rec.length)ch.push(['鎧を作る',()=>[{t:'どれを打つ？',ch:[...rec.map(id=>[`${ARMS[id].n}（熾鉄 ${armCost(id)}）`,()=>{const c=armCost(id);if(PROF.iron<c)return[`熾鉄が足りん。${c}つ要る。`,offerLine()];
-      PROF.iron-=c;PROF.armOwn=PROF.armOwn||{};PROF.armOwn[id]=1;saveProf();return['……できたぞ。鎧掛けに掛けておいた。',`${ARMS[id].n}を手に入れた。`,offerLine()];}]),['やめる',()=>[offerLine()]]]}]]);
     ch.push(['やめておく',()=>['ああ。塔で死ぬなよ。']]);return ch;};
-  const offerLine=()=>({t:`熾鉄 ${PROF.iron}つ。剣 +${F.sword}　盾 +${F.shield}。どうする？`,ch:offer()});
-  talkOpen(NPCS.smith.n,[...(first?['……客か。俺はオズ。この野営地で、鉄を打っている。','塔で拾った鉄はすぐ駄目になる。だが、火守りの体から出る熾鉄だけは別だ。','持ってきたら、お前の剣と盾を鍛えてやる。']
+  const offerLine=()=>({t:`熾鉄 ${PROF.iron}つ。剣 +${F.sword}　盾 +${F.shield}　鎧 +${F.armor||0}。どうする？`,ch:offer()});
+  talkOpen(NPCS.smith.n,[...(first?['……客か。俺はオズ。この野営地で、鉄を打っている。','塔で拾った鉄はすぐ駄目になる。だが、火守りの体から出る熾鉄だけは別だ。','持ってきたら、お前の剣と盾と鎧を鍛えてやる。']
     :[pick(['……来たか。','火の具合はどうだ。','熾鉄の匂いがするな。'])]),offerLine()],null,n);}
 function rack3D(o){const{g,M}=prop(tw(o.x),tz(o.y),.3);const w=M('wood',0x5a3a22),ir=M('metal',0x6a665e);
   part(g,CY(.04,.05,1.3,6),w,0,.65);part(g,B(.6,.05,.05),w,0,1.2);part(g,B(.5,.04,.5),w,0,.02);part(g,sc(sph(.2,12,8),1,1.2,.7),ir,0,.95);part(g,sph(.11,10,8),ir,0,1.32);}
-function chooseArmor(){const own=['wander',...Object.keys(PROF.armOwn||{})],cur=PROF.wear||'wander';
-  talkOpen('鎧掛け',[{t:own.length>1?'どの鎧を着ていく？':'まだ、古鎧しか掛かっていない。',ch:[...own.map(id=>[`${ARMS[id].n}　守り+${ARMS[id].def}${id===cur?'（着ている）':''}`,()=>{PROF.wear=id;saveProf();G.P.armor=id;rebuildHero();updUI();return[`${ARMS[id].n}を身に着けた。`];}]),['やめる',()=>[]]]}]);}
 
 // ================= skills that burn the lantern, and one great blow charged by battle =================
 const SKILLS={
@@ -3651,7 +3646,7 @@ function nunHeal(f,t){const D=FOE[f.k];
     shock(new THREE.Vector3(t.o.x,1.2,t.o.z),[.7,.9,1],null,false);say(`${D.n}が祈り、${FOE[t.k].n}の傷が${v}癒えた`);return .3;});}
 function saintBeam(f){const D=FOE[f.k];
   push(()=>{if(!alive(f))return 0;f.face=Math.atan2(G.P.x-f.x,G.P.y-f.y);f.o.face=f.face;strike(f,f.c,'hero',G.P.x,G.P.y,f.x,f.y);streak(f.o.x,f.o.z,HP.x,HP.z,'|',[.85,.9,1]);say(`${D.n}の沈黙の光`);return .25;});
-  push(()=>{if(!alive(f))return 0;hitP(Math.round(f.atk*.8),D.n);if(!G.over){G.P.silT=4;say('声が奪われた。しばらく技が使えない');}updUI();return .3;});}
+  push(()=>{if(!alive(f))return 0;hitP(Math.round(f.atk*.8),D.n);if(!G.over&&armFx('nosilence'))say('聖堂の鎧が、声を守った');else if(!G.over){G.P.silT=4;say('声が奪われた。しばらく技が使えない');}updUI();return .3;});}
 function saintMend(f){const D=FOE[f.k];f.healed=1;
   push(()=>{if(!alive(f))return 0;const v=Math.round(f.max*.25);f.hp=Math.min(f.max,f.hp+v);shake=.3;shock(new THREE.Vector3(f.o.x,1.5,f.o.z),[.85,.9,1],null,true);
     say(`${D.n}は音もなく祈った。傷が${v}癒えた`);return .4;});}
@@ -3724,7 +3719,7 @@ SECTIONS[3]={name:'吊られた庭園',keeper:'thornq',base:16,light:[.75,1.3,.5
 const NOTES3=['花に触れるな。眠くなったら、もう遅い。','庭師は、まだ働いている。主がいなくなったことも知らずに。','棘の番人を素手で殴るな。殴った分だけ、こちらも刺される。','園丁は、半分まで刈ると種を撒く。'];
 // spores burst when they die; thorns sting back; the big gardener swats you away
 function sporeBurst(f){shock(new THREE.Vector3(f.o.x,.6,f.o.z),[.7,.9,.4],null,true);for(let i=0;i<18;i++)addB({x:f.o.x,y:.5,z:f.o.z,vx:rnd(-2,2),vy:rnd(.5,2),vz:rnd(-2,2),drag:2,max:rnd(.6,1),glyph:FXI[pick(['.','*',"'"])],col:[.75,.9,.45]});
-  if(Math.max(Math.abs(f.x-G.P.x),Math.abs(f.y-G.P.y))<=1){G.P.conf=Math.max(G.P.conf,4);say('胞子を吸い込んだ……頭がくらくらする');}}
+  if(Math.max(Math.abs(f.x-G.P.x),Math.abs(f.y-G.P.y))<=1&&!armFx('nospore')){G.P.conf=Math.max(G.P.conf,4);say('胞子を吸い込んだ……頭がくらくらする');}}
 function thornSting(f,who){if(!FOE[f.k].thorns)return;if(who===G.P){if(G.P.hp>3){G.P.hp-=3;say('棘が刺さった（3）');}}else if(who&&who.hp>0)hitAlly(who,3+who.def,'棘');}
 function knockBack(f){const P=G.P,dx=Math.sign(P.x-f.x),dy=Math.sign(P.y-f.y);let n=0;while(n<2&&canStep(P.x,P.y,dx,dy)&&!unitAt(P.x+dx,P.y+dy)){P.x+=dx;P.y+=dy;n++;}if(n){anim=Math.max(anim,.15);say('吹き飛ばされた！');}}
 function queenRain(f){const D=FOE[f.k];
@@ -3789,6 +3784,49 @@ function useAnvil(o){const first=!PROF.ozMark;PROF.ozMark=1;saveProf();
 function placeStory4(pr){const fl=G.floor,others=G.rooms.filter(r=>r!==pr&&!(G.sx>=0&&inRoom(G.sx,G.sy)===r)),any=()=>pick(others.length?others:G.rooms);
   if(fl===4&&PROF.orinSaved)addNpc('orin',innerSpot(any()),{stage:'foundry'});
   if(fl===6){const[x,y]=innerSpot(any());if(!itemAt(x,y)&&!(x===G.sx&&y===G.sy))G.objs.push({t:'anvil',x,y});}}
+
+// ================= looks: what you wear is chosen at the camp; what it does comes from the forge =================
+const SKW={longsword:{n:'放浪騎士の剣'},chipped:{n:'欠けた剣'},knightsword:{n:'聖堂騎士の剣'},scimitar:{n:'庭師の曲刀'},handaxe:{n:'鋳造工の手斧'}};
+const SKS={round:{n:'木の丸盾'},rim:{n:'鉄縁の盾'},crest:{n:'聖堂の紋章盾'},wicker:{n:'蔦編みの盾'},slab:{n:'鋳鉄の大盾'}};
+ARMOR.cathedral={name:'聖堂騎士',cls:'plate',a:0xc8ccd4,b:0x2a3a6a,c:0xd8c070,fx:{},d:''};
+ARMOR.gardener={name:'庭師',cls:'leather',a:0x4a6a34,b:0x5a4a2a,c:0x2a3a1a,fx:{},d:''};
+Object.assign(ARMS,{cathedral:{n:'聖堂騎士の鎧',def:4,fx:'nosilence',d:'声を奪われない。'},gardener:{n:'庭師の革鎧',def:3,fx:'nospore',d:'胞子や混乱にかからない。'}});
+for(const id of['cathedral','gardener'])ITEM['arm_'+id]={k:'a',n:ARMS[id].n,d:`守り+${ARMS[id].def}　${ARMS[id].d}`,set:id};
+const SECGEAR={1:{w:['chipped'],s:['rim'],a:['rags','pilgrim','ashpriest','hunter','thief','emberp']},2:{w:['knightsword'],s:['crest'],a:['cathedral','merc','guard']},
+  3:{w:['scimitar'],s:['wicker'],a:['gardener','grave','exec']},4:{w:['handaxe'],s:['slab'],a:['round','knight','blackiron']}};
+// what has been seen, and what is worn
+if(!PROF.skins){PROF.skins={w:{longsword:1},s:{round:1},a:{wander:1}};for(const id in Object.assign({},PROF.armSeen||{},PROF.armOwn||{}))PROF.skins.a[id]=1;}
+if(!PROF.look)PROF.look={w:'longsword',s:'round',a:PROF.wear&&ARMS[PROF.wear]?PROF.wear:'wander'};
+if(PROF.forge&&PROF.forge.armor==null)PROF.forge.armor=0;
+function unlockSkin(kind,id){if(PROF.skins[kind][id])return;PROF.skins[kind][id]=1;saveProf();const nm=kind==='w'?SKW[id].n:kind==='s'?SKS[id].n:ARMS[id].n;say(`${nm}の姿を覚えた（野営地の鎧掛けで選べる）`);}
+// a shield on the left forearm, facing forward
+function shieldMesh(parent,id,M){const g=new THREE.Group();parent.add(g);const wood=M('wood',0x6a4a2c),iron=M('metal',0x6a665e,.08),gold=M('metal',0xc8a050,.2);
+  const disc=(r,mat,z=0)=>{const q=CY(r,r,.035,18);q.rotateX(Math.PI/2);part(g,q,mat,0,0,z);};
+  if(id==='round'){disc(.2,wood);part(g,new THREE.TorusGeometry(.2,.018,6,20),iron);part(g,sph(.05,8,6),iron,0,0,.03);}
+  else if(id==='rim'){part(g,B(.32,.4,.035),M('metal',0x7a7470,.08));part(g,new THREE.TorusGeometry(.19,.016,4,4),gold,0,0,.02,0,0,Math.PI/4);part(g,sph(.045,8,6),gold,0,0,.03);}
+  else if(id==='crest'){part(g,B(.32,.42,.035),M('metal',0xd0d4dc,.1));part(g,new THREE.ConeGeometry(.16,.18,4),M('metal',0xd0d4dc,.1),0,-.29,0,Math.PI,Math.PI/4,0);part(g,B(.05,.32,.02),M('cloth',0x2a3a8a,.15),0,0,.03);part(g,B(.22,.05,.02),M('cloth',0x2a3a8a,.15),0,.06,.03);}
+  else if(id==='wicker'){disc(.21,M('wood',0x7a6a3a));for(let i=-2;i<=2;i++){part(g,B(.03,.36,.02),M('wood',0x4a5a2a),i*.08,0,.03);part(g,B(.36,.03,.02),M('wood',0x4a5a2a),0,i*.08,.03);}part(g,new THREE.TorusGeometry(.21,.02,6,20),M('wood',0x4a5a2a));}
+  else{part(g,B(.38,.62,.05),M('metal',0x3a3836,.06));for(let i=0;i<6;i++)part(g,sph(.025,6,5),M('metal',0xa05a2a,.3),(i%2?.14:-.14),.25-Math.floor(i/2)*.25,.03);part(g,B(.3,.04,.02),M('metal',0xa05a2a,.3),0,0,.03);}
+  return g;}
+// the knight holds the sword in the right hand and the shield in the left
+const SHLH=new THREE.Vector3(-.22,.3,.24);
+function withShield(st,sid){if(!sid)return st;const{M}=st;const piv0=new THREE.Group();piv0.position.copy(SHLH).add(new THREE.Vector3(-.03,0,.06));piv0.rotation.y=-.25;st.torso.add(piv0);
+  const m=shieldMesh(piv0,sid,M);m.traverse(o=>{if(o.material&&!st.mats.includes(o.material))st.mats.push(o.material);});
+  st.wi.one=true;const a0=st.anim;st.anim=function(dt,mv,t){a0.call(this,dt,mv,t);ik(this.armL,this.armL.sh.position,SHLH,_POLE_L);};return st;}
+function heroEq(){const L=PROF.look,s=G&&G.P&&G.P.armor||L.a;return{...player.eq,weapon:mkW(L.w),head:mkA(s,'head'),body:mkA(s,'body'),legs:mkA(s,'legs')};}
+function heroFull(){return withShield(heroBuild(heroEq()),PROF.look.s);}
+function rebuildHero(){const old=HP.c;const c=heroFull();if(old){objScene.remove(old.g);c.g.position.copy(old.g.position);c.g.rotation.y=old.g.rotation.y;}HP.c=c;player.eq=heroEq();HP.heroKey=[PROF.look.w,PROF.look.s,G.P.armor||PROF.look.a].join();}
+function chooseLook(){const L=PROF.look,K=PROF.skins;
+  const list=(kind,T,cur,cb)=>({t:'どれにする？',ch:[...Object.keys(K[kind]).map(id=>[`${T[id].n}${id===cur?'（今の姿）':''}`,()=>{cb(id);saveProf();rebuildHero();updUI();return[`${T[id].n}にした。`,top()];}]),['戻る',()=>[top()]]]});
+  const top=()=>({t:`剣：${SKW[L.w].n}　盾：${SKS[L.s].n}　鎧：${ARMS[L.a].n}`,ch:[['剣の見た目を選ぶ',()=>[list('w',SKW,L.w,id=>L.w=id)]],['盾の見た目を選ぶ',()=>[list('s',SKS,L.s,id=>L.s=id)]],['鎧の見た目を選ぶ',()=>[list('a',ARMS,L.a,id=>L.a=id)]],['やめる',()=>[]]]});
+  talkOpen('鎧掛け',['見た目だけが変わる。強さは、鍛えた分のまま。',top()]);}
+// ---------- old friends who did not come along drop by ----------
+const CAMEO={luca:{2:['あ、やっぱり来てた！ 僕、こっそり後をつけてきちゃいました。','……これ、途中で拾ったんです。使ってください。'],3:['すごい、塔の中に庭がある……。','あ、ちゃんと引き返しますから！ これだけ渡しに来たんです。'],4:['あつい……。ここ、師匠が言ってた鋳造層ですよね。','これ、使ってください。僕はもう戻ります！']},
+  servan:{2:['……来たか。俺は別の道を探っている。','持っていけ。礼はいらん。'],3:['蔦に足を取られるな。……俺も、さっき一度転んだ。','これを。お前の方が上手く使う。'],4:['この熱、陽喰らいの炉を思い出す。','……持っていけ。死ぬなよ。']},
+  mirea:{2:['ふふ、迷子じゃないわよ。火の匂いを追ってきたの。','はい、これ。あなたの火に。'],3:['ここ、花の匂いがするのね。……見えないけど、わかるわ。','これ、持っていって。'],4:['熱い火がたくさん。でも、あなたの火はすぐわかる。','はい、灯油。無理はしないでね。']}};
+function placeCameo(pr){if(G.section<2||G.floor!==3||Math.random()>.6)return;const off=Object.keys(PROF.allies).filter(id=>!PROF.party.includes(id)&&CAMEO[id]);if(!off.length)return;
+  const id=pick(off),others=G.rooms.filter(r=>r!==pr);addNpc(id,innerSpot(pick(others.length?others:G.rooms)),{cameo:true});}
+function cameoTalk(n){const L=CAMEO[n.id][G.section]||CAMEO[n.id][2];talkOpen(NPCS[n.id].n,[...L,{do:()=>{const it=n.id==='mirea'?{id:'oil'}:randItem();if(G.P.inv.length<14){addInv(it);say(`${nameOf(it)}を受け取った`);}}}],()=>npcVanish(n,''),n);}
 
 document.body.classList.add('rl3');
 requestAnimationFrame(frame);
