@@ -352,7 +352,7 @@ body.invon #qTop,body.invon #qBar,body.invon #qMap,body.invon #qMarks,body.invon
 <div class="q qov" id="qSto"><div class="qbox"><div class="qh"><b>篝火のそばの箱</b><button id="qSX" type="button">閉じる<kbd>Esc</kbd></button></div><div id="qSL"></div><p class="em">選んでもう一度押すと、預ける／出す<kbd>Enter</kbd></p></div></div>
 <div class="q qov" id="qSk"><div class="qbox"><div class="qh"><b>技</b><button id="qSkX" type="button">閉じる<kbd>Esc</kbd></button></div><div id="qSL2"></div></div></div>
 <div class="q qov" id="qEnd"><div class="qbox"><h2 id="qET"></h2><p id="qES"></p><button id="qEB" type="button">[ もう一度 ]<kbd>Enter</kbd></button></div></div>
-<div class="q qov on" id="qTitle"><div class="qbox"><h1>残火の塔</h1><p>塔の試作 ─ 3D　<span class="ver">v0.11.0</span></p><p class="pro">空から陽が落ちて、百年が経った。<br>砕けた陽のかけらは、灰の降る塔の頂に<br>今も眠っているという。<br><br>灯をひとつ提げて、あなたは登っていく。</p><p id="qRuns"></p><p>画面をドラッグした方向へ進む（8方向）。<br>指を離さなければ歩き続ける。通路は自動で駆け抜ける。<br>タップでもその方向へ一歩。敵の方向へ進むと攻撃。<br>歩くほど灯（残火）が減る。尽きると闇に蝕まれる。<br>人に向かって進むと話しかける。</p><button id="qGo" type="button">[ 塔へ ]<kbd>Enter</kbd></button><p class="kbh">移動　矢印 / WASD　斜め　Q E Z C（テンキー1〜9も可）<br>矢印2つ同時押しでも斜め　押しっぱなしで歩き続ける<br>話す 相手の方向へ移動　会話 Enter / Space　選択肢 1〜3<br>持ち物 I　技 K（1〜4で直接）　燎原 R<br>足元 G　足踏み Space　登る Enter　地図 M<br>持ち物の中：↑↓で選ぶ　Enterで使う　Tで投げる　Xで置く　Escで閉じる</p></div></div>
+<div class="q qov on" id="qTitle"><div class="qbox"><h1>残火の塔</h1><p>塔の試作 ─ 3D　<span class="ver">v0.12.0</span></p><p class="pro">空から陽が落ちて、百年が経った。<br>砕けた陽のかけらは、灰の降る塔の頂に<br>今も眠っているという。<br><br>灯をひとつ提げて、あなたは登っていく。</p><p id="qRuns"></p><p>画面をドラッグした方向へ進む（8方向）。<br>指を離さなければ歩き続ける。通路は自動で駆け抜ける。<br>タップでもその方向へ一歩。敵の方向へ進むと攻撃。<br>歩くほど灯（残火）が減る。尽きると闇に蝕まれる。<br>人に向かって進むと話しかける。</p><button id="qGo" type="button">[ 塔へ ]<kbd>Enter</kbd></button><p class="kbh">移動　矢印 / WASD　斜め　Q E Z C（テンキー1〜9も可）<br>矢印2つ同時押しでも斜め　押しっぱなしで歩き続ける<br>話す 相手の方向へ移動　会話 Enter / Space　選択肢 1〜3<br>持ち物 I　技 K（1〜4で直接）　燎原 R<br>足元 G　足踏み Space　登る Enter　地図 M<br>持ち物の中：↑↓で選ぶ　Enterで使う　Tで投げる　Xで置く　Escで閉じる</p></div></div>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -2860,7 +2860,7 @@ function newGame(){if(G)wipe();
     P:{x:0,y:0,hp:PROF.max,max:PROF.max,str:PROF.str,lv:PROF.lv,xp:PROF.xp,ember:100,emax:100,sleepT:0,dir:[0,1],sword:0,shield:0,inv:[],conf:0}};
   shuffleLooks();goBase();}
 function startClimb(sec){const P=G.P;wipe();Object.assign(G,{mode:'tower',section:sec,floor:0,turn:0,story:{},npcs:[],objs:[],over:false});shuffleLooks();
-  Object.assign(P,{hp:P.max,ember:P.emax,conf:0,sleepT:0,sword:0,shield:0,ult:0,guardT:0,silT:0,armor:PROF.wear||'wander',inv:[{id:'heal'},{id:'oil'}]});rebuildHero();PROF.runs++;saveProf();clearAllies();G.gain=0;G.settled=false;G.allies=PROF.party.filter(id=>ALLY[id]&&PROF.allies[id]).map(id=>makeAlly(id));nextFloor();}
+  Object.assign(P,{hp:P.max,ember:P.emax,conf:0,sleepT:0,sword:0,shield:0,ult:0,guardT:0,silT:0,tStr:0,armor:PROF.wear||'wander',inv:[{id:'heal'},{id:'oil'}]});rebuildHero();PROF.runs++;saveProf();clearAllies();G.gain=0;G.settled=false;G.allies=PROF.party.filter(id=>ALLY[id]&&PROF.allies[id]).map(id=>makeAlly(id));nextFloor();}
 const nameOf=it=>{const b=G.known[it.id]?ITEM[it.id].n:G.look[it.id];return it.id==='stone'||it.id==='arrow'?`${b} ${it.n}${it.id==='stone'?'個':'本'}`:ITEM[it.id].k==='w'?`${b}［${it.c}］`:ITEM[it.id].k==='e'?`${b}+${it.p}`:b;};
 // ---------- the level ----------
 function genFloor(){const m=Array.from({length:DH},()=>Array(DW).fill(0)),rooms=[];
@@ -2905,7 +2905,7 @@ function build3D(){objScene.remove(floorG);floorG=new THREE.Group();objScene.add
   buildWalls();
   for(const r of G.rooms){const c=r.x+Math.floor(r.w/2),xs=[c,c-1,c+1,c-2,c+2,r.x,r.x+r.w-1];const x=xs.find(x=>x>=r.x&&x<r.x+r.w&&G.m[r.y-1]&&!G.m[r.y-1][x]);if(x!==undefined)torch(tw(x),Z0+r.y*TS+.15);}
   if(G.sx>=0)stairs3D(tw(G.sx),tz(G.sy));
-  for(const o of G.objs||[]){if(o.t==='fire')bonfire(tw(o.x),tz(o.y));if(o.t==='chest'){const c=chest(tw(o.x),tz(o.y));c.g.scale.setScalar(.62);c.g.rotation.y=.2;}if(o.t==='remains')remains3D(o);if(o.t==='rack')rack3D(o);if(o.t==='box')box3D(o);}
+  for(const o of G.objs||[]){if(o.t==='fire')bonfire(tw(o.x),tz(o.y));if(o.t==='chest'){const c=chest(tw(o.x),tz(o.y));c.g.scale.setScalar(.62);c.g.rotation.y=.2;}if(o.t==='remains')remains3D(o);if(o.t==='rack')rack3D(o);if(o.t==='box')box3D(o);if(o.t==='booth')booth3D(o);}
   for(const it of G.items)itemModel(it);
   for(const n of G.npcs||[])if(NPCS[n.id].lamp&&!n.gone)LIGHTS.push({p:new THREE.Vector3(tw(n.x),1.3,tz(n.y)),col:NPCS[n.id].lamp,rad:4.2,fl:Math.random()*9});
   {const L2=G.mode==='tower'&&SECTIONS[G.section].light;if(L2)for(const L of LIGHTS)if(L.col[0]===1.5)L.col=L2.slice();}
@@ -2931,7 +2931,7 @@ function animStrike(u,c,dt){if(!(u.atkT>0)){return;}u.atkT-=dt;const k=1-Math.ma
   else{const T=ETYPES[u.T];if(T&&T.pose){const e={c,atk:T.atk,from:SK_REST,pt:0};T.pose(e,k<.5?'wind':'act',k<.5?k/.5:(k-.5)/.5);}}
   if(u.atkT<=0){c.poseW=0;c.slashing=false;if(c.rear!==undefined){c.rear=0;c.slam=0;}}}
 // ---------- combat ----------
-const atkP=()=>G.P.str+G.P.sword+2*((PROF.forge||{}).sword||0),defP=()=>G.P.shield+((PROF.forge||{}).shield||0)+ARMS[G.P.armor||'wander'].def+Math.floor(G.P.lv/4),need=()=>Math.round(8*Math.pow(G.P.lv,1.75))+4;
+const atkP=()=>G.P.str+(G.P.tStr||0)+G.P.sword+2*((PROF.forge||{}).sword||0),defP=()=>G.P.shield+((PROF.forge||{}).shield||0)+ARMS[G.P.armor||'wander'].def+Math.floor(G.P.lv/4),need=()=>Math.round(8*Math.pow(G.P.lv,1.75))+4;
 const posOf=u=>u===G.P?{x:HP.x,z:HP.z}:{x:u.o.x,z:u.o.z};
 function hitFoe(f,dmg,src){if(FOE[f.k].armor&&!HITMAGIC){dmg=Math.max(1,Math.ceil(dmg/2));if(!G.story.stoneSaid){G.story.stoneSaid=1;say('刃が石に弾かれる……');}}f.hp-=dmg;ultGain(dmg*.5);say(`${src?src+'の攻撃！ ':''}${FOE[f.k].n}に${dmg}のダメージ`);f.c.flash=.25;f.sleep=false;const p=posOf(f);shock(new THREE.Vector3(p.x,1,p.z),[1,.75,.4],f.c.splat,dmg>=15);
   if(f.hp<=0){say(`${FOE[f.k].n}を倒した`);f.dieT=0;if(FOE[f.k].thief&&f.stole){G.items.push({...f.stole,x:f.x,y:f.y});itemModel(G.items[G.items.length-1]);}
@@ -3260,9 +3260,10 @@ function askDir(cb){dirCb=cb;Q('qDir').classList.add('on');}
 Q('qDG').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;const d=b.dataset.d.split(',').map(Number);Q('qDir').classList.remove('on');if(d[0]||d[1])dirCb&&dirCb(d);};
 Q('qDX').onclick=()=>Q('qDir').classList.remove('on');
 function end(won){G.over=true;const P=G.P,sec=SECTIONS[G.section];
+  if(won&&G.section===2&&(G.story.rize||0)>=3)G.endExtra='<br>どこかで、鈴の音が止んだ。';else G.endExtra='';
   if(won){const iron=PROF.lit[G.section]?3:5;PROF.iron=(PROF.iron||0)+iron;G.ironGot=iron;PROF.lit[G.section]=1;PROF.wins++;if(G.story.serv==='saved'&&!PROF.allies.servan)PROF.allies.servan={lv:Math.max(3,G.P.lv-1),xp:0};}else{PROF.deaths++;P.inv=[];P.sword=0;P.shield=0;}settleAllies();syncProf();
   Q('qET').textContent=won?'篝火が灯った':'倒れた';
-  Q('qES').innerHTML=(won?`${FOE[sec.keeper].n}を討ち、${sec.name}の頂に火が灯った。<br>熾鉄を${G.ironGot}つ手に入れた。`
+  Q('qES').innerHTML=(won?`${FOE[sec.keeper].n}を討ち、${sec.name}の頂に火が灯った。<br>熾鉄を${G.ironGot}つ手に入れた。${G.endExtra||''}`
     :(P.ember<=0?'灯は、塔の中で静かに消えた。':`あなたの灯は、${sec.floors[G.floor-1][0]}で途絶えた。`)+'<br><small>持ち物は失われた。レベルは引き継がれる。</small>')
     +`<br><br><small>${sec.name} ${absFloor()}階 ・ Lv${P.lv} ・ ${G.turn}手</small>`;
   Q('qEB').firstChild.textContent='[ 野営地へ戻る ]';Q('qEnd').classList.add('on');}
@@ -3300,7 +3301,7 @@ function goBase(msg){const P=G.P;wipe();if(G.mode==='tower')settleAllies();clear
 function useObj(o){const P=G.P;
   if(o.t==='fire'){const lit=Object.keys(PROF.lit).length;
     talkOpen('篝火',[`篝火が静かに燃えている。`,`Lv${P.lv}　次のレベルまで ${need()-P.xp}　灯った篝火 ${lit}`,`挑んだ回数 ${PROF.runs}　倒れた回数 ${PROF.deaths}`]);}
-  if(o.t==='chest')openStore();if(o.t==='remains')readRemains(o);if(o.t==='rack')chooseArmor();if(o.t==='box')openBox(o);}
+  if(o.t==='chest')openStore();if(o.t==='remains')readRemains(o);if(o.t==='rack')chooseArmor();if(o.t==='box')openBox(o);if(o.t==='booth')useBooth(o);}
 function chooseSection(){const ch=[];
   for(let i=1;i<SECTIONS.length;i++){const S=SECTIONS[i];if(i>1&&!PROF.lit[i-1])break;ch.push([`${S.name}（${S.base+1}〜${S.base+S.floors.length}階）`,()=>{startClimb(i);return[];}]);}
   if(PROF.lit[SECTIONS.length-1])ch.push(['その先へ',()=>['……この先は、まだ闇に閉ざされている。']]);
@@ -3330,7 +3331,7 @@ function innerSpot(r){for(let t=0;t<60;t++){const[x,y]=spot(r);if(![[1,0],[-1,0]
 function addNpc(id,[x,y],o={}){const n={id,x,y,face:Math.random()*6.28,...o};npc3D(n);G.npcs.push(n);return n;}
 function npcVanish(n,msg){n.gone=true;n.fadeT=0;if(msg)say(msg);
   for(let i=0;i<26;i++)addB({x:n.o.x+rnd(-.3,.3),y:rnd(.2,1.8),z:n.o.z+rnd(-.3,.3),vx:rnd(-.3,.3),vy:rnd(.5,1.6),vz:rnd(-.3,.3),grav:-.3,max:rnd(.8,1.5),glyph:FXI[pick(['.',"'",':','*'])],col:[.75,.7,.65]});}
-function placeStory(pr){const S=G.story,fl=G.floor;G.npcs=[];if(G.section!==1)return;const sv=!PROF.allies.servan,mi=!PROF.allies.mirea;
+function placeStory(pr){const S=G.story,fl=G.floor;G.npcs=[];if(G.section===2){placeStory2(pr);return;}if(G.section!==1)return;const sv=!PROF.allies.servan,mi=!PROF.allies.mirea;
   const sroom=G.sx>=0?inRoom(G.sx,G.sy):null,others=G.rooms.filter(r=>r!==pr&&r!==sroom),any=()=>pick(others.length?others:G.rooms);
   if(fl===1&&sv)addNpc('servan',innerSpot(pr),{stage:'meet'});
   if(fl===3&&mi)addNpc('mirea',innerSpot(any()),{trades:0});
@@ -3361,7 +3362,7 @@ const canGive=it=>giveMode&&(giveMode.filter==='*'||ITEM[it.id].k===giveMode.fil
 function invCancel(){if(giveMode){const g=giveMode;giveMode=null;closeInv();g.cb(-1);}else closeInv();}
 function giveNow(){if(!giveMode)return;const it=G.P.inv[sel];if(!it||!canGive(it))return;const g=giveMode;giveMode=null;closeInv();g.cb(sel);}
 // ---------- what each of them says ----------
-function giveResult(n,i){const P=G.P,S=G.story;if(i<0)return['……そうか。'];
+function giveResult(n,i){if(n.id==='orin')return giveResult2(n,i);const P=G.P,S=G.story;if(i<0)return['……そうか。'];
   const it=P.inv.splice(i,1)[0],id=it.id,known=G.known[id];
   if(n.id==='servan'){const vanish={do:()=>{npcVanish(n,'セルヴァンは立ち上がり、先へ進んでいった');}};learn(id);
     if(id==='heal'||id==='big'){S.serv='saved';return['……効く。ああ、生き返った。','借りができたな。この先で、必ず返す。',vanish];}
@@ -3370,7 +3371,7 @@ function giveResult(n,i){const P=G.P,S=G.story;if(i<0)return['……そうか。
     return[id==='sight'?'……目が冴えるだけだ。傷は、塞がらん。':id==='confz'?'……ぐ、世界が回る……これでは、立てん。':'……何も、変わらんな。','……他に、ないか。'];}
   if(n.id==='mirea'){n.trades++;const join=n.trades>=2&&!PROF.allies.mirea;
     return[known?'……ふうん。悪くないわ。':`これは……${ITEM[id].n}ね。匂いで分かるの。`,{do:()=>{if(!known)learn(id);addInv({id:'oil'});say('灯油を受け取った');}},'はい、灯油。……絶やさないでね。',...(join?['……ねえ。あなたの火、もう少し見ていたいの。','塔の麓に野営地があるのよね？ 先に行って、待ってる。',{do:()=>{PROF.allies.mirea={lv:Math.max(1,G.P.lv-2),xp:0};saveProf();npcVanish(n,'ミレアは鈴の音と共に去っていった');}}]:[])];}}
-function talkTo(n){if(n.id==='smith'){smithTalk(n);return;}if(n.camp){campTalk(n);return;}const S=G.story,P=G.P,r2=META.runs>1,nm=NPCS[n.id].n;n.face=Math.atan2(P.x-n.x,P.y-n.y);n.o.face=n.face;
+function talkTo(n){if(n.id==='smith'){smithTalk(n);return;}if(n.id==='rize'||n.id==='orin'){n.face=Math.atan2(G.P.x-n.x,G.P.y-n.y);n.o.face=n.face;talk2(n);return;}if(n.camp){campTalk(n);return;}const S=G.story,P=G.P,r2=META.runs>1,nm=NPCS[n.id].n;n.face=Math.atan2(P.x-n.x,P.y-n.y);n.o.face=n.face;
   if(n.id==='servan'){
     if(n.stage==='meet'){talkOpen(nm,[r2?'……灯持ちか。妙だな、お前の顔は初めて見る気がしない。':'……灯持ちか。こんな所まで、まだ登ってくる者がいるとはな。',
       '俺はセルヴァン。麓の砦で、騎士をしていた。','この上に、陽を喰らった化け物がいる。あれを斬らん限り、空は戻らん。','先に行く。……お前は、灯を絶やすなよ。'],()=>{S.met=1;npcVanish(n,'セルヴァンは闇の奥へ歩いていった');},n);return;}
@@ -3501,7 +3502,7 @@ function remains3D(o){const{g,M}=prop(tw(o.x),tz(o.y),(o.x*7+o.y*3)%6);const bon
 function readRemains(o){if(o.used){talkOpen('朽ちた亡骸',['……安らかに。']);return;}o.used=1;
   const L=['誰かの亡骸だ。手に、紙切れを握っている。',`「${o.note}」`];
   if(o.gift)L.push({do:()=>{const it=randItem();if(G.P.inv.length<14){addInv(it);say(`${nameOf(it)}を受け取った`);}}},'亡骸のそばに、まだ使えそうな物が残っていた。');
-  talkOpen('朽ちた亡骸',L,o.luca?()=>{PROF.lucaNote=1;saveProf();talkOpen('従者ルカ',['……これ、師匠の字だ。','もう登るな、って……。','……ごめんなさい、師匠。僕は、登ります。あなたが見たものを、見たいから。']);}:null);}
+  talkOpen(o.orin?'地図描きの亡骸':'朽ちた亡骸',L,o.luca?()=>{PROF.lucaNote=1;saveProf();talkOpen('従者ルカ',['……これ、師匠の字だ。','もう登るな、って……。','……ごめんなさい、師匠。僕は、登ります。あなたが見たものを、見たいから。']);}:null);}
 
 // ================= armour (one whole set) and the smith who tempers your first sword and shield =================
 const ARMS={
@@ -3653,6 +3654,47 @@ function openBox(o){if(o.opened){say('空っぽだ');return;}o.opened=1;if(o.lid
   say(got.length?`箱の中に${got.join('と')}があった`:'持ち物がいっぱいで、何も取れなかった');endTurn();}
 const NOTES2=['鐘を止めてはいけない。止めたら、あれが目を覚ます。','修道女たちは、もう誰のためにも祈っていない。','宝箱を開ける前に、耳を当ててみろ。息をしている箱がある。',
   '石像は、刃では砕けない。炎か、雷を使え。','聖女さまは、声を捧げて、音を失ったのだという。'];
+
+// ================= people of the cold cathedral: a girl with a bell, a man drawing maps =================
+NPCS.rize={n:'鈴の少女リゼ',make:()=>{const c=buildHero({weapon:mkW('dagger'),head:mkA('pilgrim','head'),body:mkA('pilgrim','body'),legs:mkA('rags','legs')});c.g.scale.setScalar(.78);c.mats.forEach(m=>{m.userData.e+=.35;});return c;}};
+NPCS.orin={n:'地図描きのオーリン',make:()=>buildHero({weapon:mkW('stiletto'),head:mkA('hunter','head'),body:mkA('hunter','body'),legs:mkA('thief','legs')})};
+function placeStory2(pr){const S=G.story,fl=G.floor,others=G.rooms.filter(r=>r!==pr&&!(G.sx>=0&&inRoom(G.sx,G.sy)===r)),any=()=>pick(others.length?others:G.rooms);
+  if(fl===1)addNpc('rize',innerSpot(any()),{meet:1});
+  if(fl===2)addNpc('orin',innerSpot(any()),{stage:'ask'});
+  if(fl===4)addNpc('rize',innerSpot(any()),{meet:2});
+  if(fl===5){if(S.orin==='lit')addNpc('orin',innerSpot(any()),{stage:'thanks'});
+    else if(S.orin){const[x,y]=innerSpot(any());if(!itemAt(x,y))G.objs.push({t:'remains',x,y,note:'この先の地図は、描けなかった。灯が、もう――',gift:true,orin:true});}}
+  if(fl===6){const[x,y]=innerSpot(any());if(!itemAt(x,y)&&!(x===G.sx&&y===G.sy))G.objs.push({t:'booth',x,y});}
+  if(fl===7)addNpc('rize',innerSpot(any()),{meet:3});}
+function talk2(n){const S=G.story,P=G.P,nm=NPCS[n.id].n,again=PROF.runs>1&&PROF.met2&&PROF.met2[n.id];PROF.met2=PROF.met2||{};PROF.met2[n.id]=1;saveProf();
+  const mirea=liveAllies().some(a=>a.id==='mirea');
+  if(n.id==='rize'){S.rize=Math.max(S.rize||0,n.meet);const bye=()=>npcVanish(n,'鈴の音を残して、リゼの姿は消えた');
+    if(n.meet===1){talkOpen(nm,[again?'……あ。また、来たんだ。……ううん、なんでもない。':'……だれ？ 灯を持ってる。めずらしいね。','わたし、リゼ。鐘のお世話をしてるの。','ここではね、大きな音を立てちゃだめ。聖女さまが起きちゃうから。'],bye,n);return;}
+    if(n.meet===2){talkOpen(nm,['また会ったね。','鐘を鳴らす人たち、いたでしょ。あの人たち、聖女さまを起こしたいんだって。……わたしは、寝かせてあげたい。',
+      ...(mirea?[{do:()=>{TK.name='灯売りのミレア';}},'……この鈴の音。下の階で、ずっと聞こえてたのは、あなただったのね。',{do:()=>{TK.name=nm;}},'……おねえさん、目が見えないのに、わかるんだ。うれしい。']:[])],bye,n);return;}
+    if(n.meet===3){talkOpen(nm,['この上に、聖女さまがいる。','聖女さまはね、みんなの声を集めて、ひとつの祈りにしようとしたの。そしたら、音がぜんぶ、なくなっちゃった。',
+      'お願い。聖女さまを、眠らせてあげて。','……これ、あげる。灯がちょっとだけ、元気になるよ。',{do:()=>{P.ember=Math.min(P.emax,P.ember+30);say('鈴の音が灯を揺らした（灯+30）');}}],bye,n);return;}}
+  if(n.id==='orin'){
+    if(n.stage==='ask'){const fuel=()=>P.inv.some(i=>ITEM[i.id].k==='f');
+      talkOpen(nm,[again?'おっと、人か。……前にも会ったかな。いや、こんな所で会う奴なんて、そういない。':'おっと、人か。驚かせたな。俺はオーリン。この塔の地図を描いてる。',
+        '下から順に、全部の階を写してきた。だが、灯がもう心許なくてな。',
+        {t:'もし灯油か火種があったら、分けてくれないか。',ch:[['分ける',()=>fuel()?[{give:'f'}]:['（渡せる燃料がない）','……そうか。いや、いい。なんとかするさ。',{do:()=>{S.orin='dark';}}]],['断る',()=>{S.orin='dark';return['……そうだよな。灯は、誰にとっても命だ。'];}]]}],null,n);n.stage='asked';return;}
+    if(n.stage==='asked'){talkOpen(nm,[S.orin==='lit'?'ありがとう。これで、もう少し先まで写せる。':'……地図の続きは、灯があるうちに描かないとな。']);return;}
+    if(n.stage==='thanks'){talkOpen(nm,['よう、生きてたか。あんたの灯のおかげで、ここまで描けた。','礼だ。この階の写しをやる。',{do:()=>{G.sight=1;say('オーリンの地図で、この階の様子が分かった');}},
+      'それと、ひとつ。上にいる聖女は、一度だけ傷を癒やす。半分まで削ったら、そこからが本番だ。','俺は、もう少しここを写していく。……また、どこかでな。'],()=>{n.stage='done';},n);return;}
+    if(n.stage==='done'){talkOpen(nm,['……ここの柱、数が合わないんだ。描くたびに一本増えてる。']);return;}}}
+function giveResult2(n,i){const P=G.P,S=G.story;if(i<0){S.orin='dark';return['……そうか。'];}
+  const it=P.inv.splice(i,1)[0];S.orin='lit';return[`${ITEM[it.id].n}か。助かる、本当に。`,'借りは返す。……灯持ちは、律儀な奴が多いからな。'];}
+// the confessional: a voice that takes some light and gives something back
+function booth3D(o){const{g,M}=prop(tw(o.x),tz(o.y),.0);const w=M('wood',0x4a3020),d=M('wood',0x2a1a10),c=M('cloth',0x3a1a20,.03);
+  part(g,B(.8,1.6,.7),w,0,.8);part(g,B(.86,.08,.76),d,0,1.62);part(g,B(.5,.9,.02),c,0,.75,.36);part(g,B(.3,.3,.02),d,0,1.25,.36);}
+function useBooth(o){if(o.used){talkOpen('告解室',['……仕切り板の向こうは、もう静かだ。']);return;}const P=G.P;
+  talkOpen('告解室',['仕切り板の向こうから、かすれた声がする。',{t:'「……罪を、置いていきなさい。灯と一緒に」',ch:[
+    ['告白する（灯 -15）',()=>{if(P.ember<20)return['「……その灯では、何も置いていけない」'];o.used=1;P.ember-=15;const r=Math.random();
+      if(r<.45){P.tStr=(P.tStr||0)+3;return['「……行きなさい」','体の奥が、熱くなった。（この登頂の間、力+3）'];}
+      if(r<.85){P.hp=P.max;P.conf=0;P.silT=0;for(const a of liveAllies())a.hp=a.max;return['「……休みなさい」','傷が、すべて塞がった。'];}
+      return['「…………」','声は、それきり何も言わなかった。'];}],
+    ['立ち去る',()=>['……背中に、視線を感じた。']]]}]);}
 
 document.body.classList.add('rl3');
 requestAnimationFrame(frame);
