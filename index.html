@@ -355,7 +355,7 @@ body.invon #qTop,body.invon #qBar,body.invon #qMap,body.invon #qMarks,body.invon
 <div class="q qov" id="qSto"><div class="qbox"><div class="qh"><b>篝火のそばの箱</b><button id="qSX" type="button">閉じる<kbd>Esc</kbd></button></div><div id="qSL"></div><p class="em">選んでもう一度押すと、預ける／出す<kbd>Enter</kbd></p></div></div>
 <div class="q qov" id="qSk"><div class="qbox"><div class="qh"><b>技</b></div><div id="qSL2"></div><div class="ifoot"><span style="flex:1"></span><button id="qSkX" type="button" style="flex:0 0 88px;padding:13px 4px">閉じる<kbd>Esc</kbd></button></div></div></div>
 <div class="q qov" id="qEnd"><div class="qbox"><h2 id="qET"></h2><p id="qES"></p><button id="qEB" type="button">[ もう一度 ]<kbd>Enter</kbd></button></div></div>
-<div class="q qov on" id="qTitle"><div class="qbox"><h1>残火の塔</h1><p>塔の試作 ─ 3D　<span class="ver">v0.18.0</span></p><p class="pro">空から陽が落ちて、百年が経った。<br>砕けた陽のかけらは、灰の降る塔の頂に<br>今も眠っているという。<br><br>灯をひとつ提げて、あなたは登っていく。</p><p id="qRuns"></p><p>画面をドラッグした方向へ進む（8方向）。<br>指を離さなければ歩き続ける。通路は自動で駆け抜ける。<br>タップでもその方向へ一歩。敵の方向へ進むと攻撃。<br>歩くほど灯（残火）が減る。尽きると闇に蝕まれる。<br>人に向かって進むと話しかける。</p><button id="qGo" type="button">[ 塔へ ]<kbd>Enter</kbd></button><p class="kbh">移動　矢印 / WASD　斜め　Q E Z C（テンキー1〜9も可）<br>矢印2つ同時押しでも斜め　押しっぱなしで歩き続ける<br>話す 相手の方向へ移動　会話 Enter / Space　選択肢 1〜3<br>持ち物 I　技 K（1〜4で直接）　燎原 R<br>足元 G　足踏み Space　登る Enter　地図 M<br>持ち物の中：↑↓で選ぶ　Enterで使う　Tで投げる　Xで置く　Escで閉じる</p></div></div>
+<div class="q qov on" id="qTitle"><div class="qbox"><h1>残火の塔</h1><p>塔の試作 ─ 3D　<span class="ver">v0.19.0</span></p><p class="pro">空から陽が落ちて、百年が経った。<br>砕けた陽のかけらは、灰の降る塔の頂に<br>今も眠っているという。<br><br>灯をひとつ提げて、あなたは登っていく。</p><p id="qRuns"></p><p>画面をドラッグした方向へ進む（8方向）。<br>指を離さなければ歩き続ける。通路は自動で駆け抜ける。<br>タップでもその方向へ一歩。敵の方向へ進むと攻撃。<br>歩くほど灯（残火）が減る。尽きると闇に蝕まれる。<br>人に向かって進むと話しかける。</p><button id="qGo" type="button">[ 塔へ ]<kbd>Enter</kbd></button><p class="kbh">移動　矢印 / WASD　斜め　Q E Z C（テンキー1〜9も可）<br>矢印2つ同時押しでも斜め　押しっぱなしで歩き続ける<br>話す 相手の方向へ移動　会話 Enter / Space　選択肢 1〜3<br>持ち物 I　技 K（1〜4で直接）　燎原 R<br>足元 G　足踏み Space　登る Enter　地図 M<br>持ち物の中：↑↓で選ぶ　Enterで使う　Tで投げる　Xで置く　Escで閉じる</p></div></div>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -2924,7 +2924,7 @@ function nextFloor(){if(G.story.serv==='wait')G.story.serv='left';G.floor++;wipe
   for(let i=0;i<ri(4,7);i++){const[x,y]=spot();G.items.push({...randItem(),x,y});}
   placeRemains();placeBoxes();placeNest(pr);G.traps=[];placeTraps();
   build3D();HP.x=tw(px);HP.z=tz(py);camPos.set(HP.x,0,HP.z);
-  if(PROF.orinShown&&G.floor===1)G.sight=Math.max(G.sight||0,1);const FN=SECTIONS[G.section].floors[G.floor-1];showBanner(`${absFloor()}階`,FN[0]);say(FN[1]);if(keeperFloor())chat('keeper');else if(Math.random()<.5)chat('floor');G.hurtSaid=0;updUI();save();}
+  if(PROF.orinShown&&G.floor===1)G.sight=Math.max(G.sight||0,1);const FN=SECTIONS[G.section].floors[G.floor-1];showBanner(`${absFloor()}階`,FN[0]);say(FN[1]);if(keeperFloor()){if(G.section===7)summitVoices();else chat('keeper');}else if(Math.random()<.5)chat('floor');G.hurtSaid=0;updUI();save();}
 const HP=player;// the knight's 3D body (the old player object): only its position, facing and model are used
 // ---------- messages ----------
 function say(t){G.log.push(t);if(G.log.length>4)G.log.shift();Q('qLog').innerHTML=G.log.map(s=>`<div>${s}</div>`).join('');}
@@ -2944,7 +2944,7 @@ function hitFoe(f,dmg,src){if(FOE[f.k].blink&&f.hp>dmg&&Math.random()<.25){f.hp-
     const XP=Math.round(FOE[f.k].xp*(f.xpm||1));G.gain=(G.gain||0)+XP;for(const a of liveAllies())allyXp(a,XP);G.P.xp+=XP;while(G.P.xp>=need()){G.P.xp-=need();G.P.lv++;G.P.max+=5;G.P.hp=Math.min(G.P.max,G.P.hp+5);G.P.str++;say(`レベルが${G.P.lv}に上がった`);}
     if(FOE[f.k].spore)sporeBurst(f);
     if(f.k==='fallen'){const d={id:'sword',p:3,x:f.x,y:f.y};if(!itemAt(f.x,f.y)){G.items.push(d);itemModel(d);}say('……すまない、と、どこかで声がした');G.story.serv='fallen';}
-    if(FOE[f.k].boss){G.over=true;setTimeout(()=>end(true),1200);}}
+    if(FOE[f.k].boss){G.over=true;setTimeout(()=>{if(f.k==='ashking'){end(true,true);}else end(true);},1200);}}
   else if(FOE[f.k].split&&f.hp>3&&Math.random()<.5){const n=[[1,0],[-1,0],[0,1],[0,-1]].map(([a,b])=>[f.x+a,f.y+b]).find(([x,y])=>G.m[y]&&G.m[y][x]&&!unitAt(x,y));
     if(n){const h=Math.ceil(f.hp/2);f.hp-=h;const s=spawnFoe(n,'ooze');s.hp=h;s.max=f.max;s.atk=f.atk;s.sleep=false;say('粘体が分かれた');}}}
 function hitP(dmg,by){{const sv=liveAllies().find(a=>a.id==='servan'&&Math.max(Math.abs(a.x-G.P.x),Math.abs(a.y-G.P.y))===1);if(sv&&by!=='棘'&&by!=='矢'&&Math.random()<.3){say('セルヴァンが攻撃を受け止めた');hitAlly(sv,dmg,by);return;}}const d=Math.max(1,Math.round((dmg-defP())*(armFx('fury')?1.2:1)*(G.P.guardT>0?.5:1)));ultGain(d*1.0);G.P.hp-=d;say(`${by}から${d}のダメージを受けた`);if(G.P.hp>0&&G.P.hp<G.P.max*.3&&!G.hurtSaid){G.hurtSaid=1;chat('hurt');}HP.c.flash=.25;shake=Math.max(shake,.18);shock(new THREE.Vector3(HP.x,1,HP.z),[1,.25,.15],null,false);
@@ -3020,6 +3020,7 @@ function foeTurn(f){const D=FOE[f.k],P=G.P;
    if(D.bell&&!f.rung&&(cheb<=3||same&&cheb<=7)){bellRing(f);return;}
    if(D.healer){f.cd=(f.cd||0)-1;const t=G.foes.filter(o=>o!==f&&o.hp>0&&o.hp<o.max*.7&&Math.max(Math.abs(o.x-f.x),Math.abs(o.y-f.y))<=4).sort((a,b)=>a.hp/a.max-b.hp/b.max)[0];
      if(t&&f.cd<=0){f.cd=4;nunHeal(f,t);return;}if(cheb===1&&Math.random()<.5){step(f,-Math.sign(ddx),-Math.sign(ddy));return;}}
+   if(D.king2&&kingTurn(f,cheb,line,ddx,ddy))return;
    if(D.flame){f.cd=(f.cd||0)-1;if(!f.blaze&&f.hp<f.max*.5){flameBlaze(f);return;}if(cheb>=2&&cheb<=7&&line&&clearLine(f,ddx,ddy)&&f.cd<=0){f.cd=4;flameBeam(f);return;}}
    if(D.storm){f.cd=(f.cd||0)-1;if(!f.echo&&f.hp<f.max*.5){stormEcho(f);return;}if(cheb<=3&&f.cd<=0){f.cd=4;stormGust(f);return;}}
    if(D.wind&&cheb>=2&&cheb<=4&&line&&clearLine(f,ddx,ddy)&&Math.random()<.5){windBlast(f);return;}
@@ -3277,7 +3278,7 @@ Q('qDG').innerHTML=[[-1,-1,'↖'],[0,-1,'↑'],[1,-1,'↗'],[-1,0,'←'],[0,0,'�
 function askDir(cb){dirCb=cb;Q('qDir').classList.add('on');}
 Q('qDG').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;const d=b.dataset.d.split(',').map(Number);Q('qDir').classList.remove('on');if(d[0]||d[1])dirCb&&dirCb(d);};
 Q('qDX').onclick=()=>Q('qDir').classList.remove('on');
-function end(won){G.over=true;const P=G.P,sec=SECTIONS[G.section];
+function end(won,chapter){G.over=true;const P=G.P,sec=SECTIONS[G.section];
   if(won&&G.section===2&&(G.story.rize||0)>=3)PROF.rizeDone=1;
   if(won&&G.section===2&&(G.story.rize||0)>=3)G.endExtra='<br>どこかで、鈴の音が止んだ。';else G.endExtra='';
   if(won){const iron=PROF.lit[G.section]?3:5;PROF.iron=(PROF.iron||0)+iron;G.ironGot=iron;PROF.lit[G.section]=1;PROF.wins++;if(G.story.serv==='saved'&&!PROF.allies.servan)PROF.allies.servan={lv:Math.max(3,G.P.lv-1),xp:0};}else{PROF.deaths++;P.inv=[];P.sword=0;P.shield=0;}settleAllies();syncProf();
@@ -3285,7 +3286,7 @@ function end(won){G.over=true;const P=G.P,sec=SECTIONS[G.section];
   Q('qES').innerHTML=(won?`${FOE[sec.keeper].n}を討ち、${sec.name}の頂に火が灯った。<br>熾鉄を${G.ironGot}つ手に入れた。${G.endExtra||''}`
     :(P.ember<=0?'灯は、塔の中で静かに消えた。':`あなたの灯は、${sec.floors[G.floor-1][0]}で途絶えた。`)+'<br><small>持ち物は失われた。レベルは引き継がれる。</small>')
     +`<br><br><small>${sec.name} ${absFloor()}階 ・ Lv${P.lv} ・ ${G.turn}手</small>`;
-  Q('qEB').firstChild.textContent='[ 野営地へ戻る ]';Q('qEnd').classList.add('on');}
+  Q('qEB').firstChild.textContent='[ 野営地へ戻る ]';if(chapter){unlockSkin('a','ashking');unlockSkin('w','stiletto');unlockSkin('s','ember');G.over=false;chapterEnd();G.over=true;return;}Q('qEnd').classList.add('on');}
 Q('qEB').onclick=()=>{Q('qEnd').classList.remove('on');HP.c.g.rotation.x=0;HP.c.g.position.y=0;HP.dieT=undefined;HP.c.poseW=0;goBase(G.P.hp>0?'篝火の温もりの中で、ひと息ついた。':'……野営地で目を覚ました。');};
 // ---------- keep the run between visits (only the rules; models are rebuilt) ----------
 function save(){try{if(G.over)return;syncProf();const s={...G,foes:G.foes.filter(f=>f.hp>0).map(({c,o,...f})=>f),items:G.items.map(({g,...i})=>i),npcs:(G.npcs||[]).map(({c,o,...n})=>n),allies:(G.allies||[]).filter(a=>a.hp>0).map(({c,o,...a})=>a),traps:(G.traps||[]).map(({g,...t})=>t),objs:(G.objs||[]).map(({lid,...o})=>o)};localStorage.setItem('ashveil_rl3',JSON.stringify(s));}catch(e){}}
@@ -3323,7 +3324,7 @@ function useObj(o){const P=G.P;
   if(o.t==='chest')openStore();if(o.t==='remains')readRemains(o);if(o.t==='rack')chooseLook();if(o.t==='box')openBox(o);if(o.t==='booth')useBooth(o);if(o.t==='spear')useSpear(o);if(o.t==='anvil')useAnvil(o);}
 function chooseSection(){const ch=[];
   for(let i=1;i<SECTIONS.length;i++){const S=SECTIONS[i];if(i>1&&!PROF.lit[i-1])break;ch.push([`${S.name}（${S.base+1}〜${S.base+S.floors.length}階）`,()=>{startClimb(i);return[];}]);}
-  if(PROF.lit[SECTIONS.length-1])ch.push(['その先へ',()=>['……この先は、まだ闇に閉ざされている。']]);
+  if(PROF.lit[SECTIONS.length-1])ch.push(['西の地平へ（第二章）',()=>['……黄昏色の都は、まだ遠い。（第二章は準備中）']]);
   ch.push(['やめておく',()=>[]]);
   talkOpen('塔の入口',[{t:'塔を見上げる。どこから登る？',ch}]);}
 // ---------- the storehouse: one list, Enter moves the chosen thing across ----------
@@ -3350,7 +3351,7 @@ function innerSpot(r){for(let t=0;t<60;t++){const[x,y]=spot(r);if(![[1,0],[-1,0]
 function addNpc(id,[x,y],o={}){const n={id,x,y,face:Math.random()*6.28,...o};npc3D(n);G.npcs.push(n);return n;}
 function npcVanish(n,msg){n.gone=true;n.fadeT=0;if(msg)say(msg);
   for(let i=0;i<26;i++)addB({x:n.o.x+rnd(-.3,.3),y:rnd(.2,1.8),z:n.o.z+rnd(-.3,.3),vx:rnd(-.3,.3),vy:rnd(.5,1.6),vz:rnd(-.3,.3),grav:-.3,max:rnd(.8,1.5),glyph:FXI[pick(['.',"'",':','*'])],col:[.75,.7,.65]});}
-function placeStory(pr){const S=G.story,fl=G.floor;G.npcs=[];if(G.section===6){placeStory6(pr);return;}if(G.section===5){placeStory5(pr);return;}if(G.section===4){placeStory4(pr);return;}if(G.section===3){placeStory3(pr);return;}if(G.section===2){placeStory2(pr);return;}if(G.section!==1)return;const sv=!PROF.allies.servan,mi=!PROF.allies.mirea;
+function placeStory(pr){const S=G.story,fl=G.floor;G.npcs=[];if(G.section===7){placeStory7(pr);return;}if(G.section===6){placeStory6(pr);return;}if(G.section===5){placeStory5(pr);return;}if(G.section===4){placeStory4(pr);return;}if(G.section===3){placeStory3(pr);return;}if(G.section===2){placeStory2(pr);return;}if(G.section!==1)return;const sv=!PROF.allies.servan,mi=!PROF.allies.mirea;
   const sroom=G.sx>=0?inRoom(G.sx,G.sy):null,others=G.rooms.filter(r=>r!==pr&&r!==sroom),any=()=>pick(others.length?others:G.rooms);
   if(fl===1&&sv)addNpc('servan',innerSpot(pr),{stage:'meet'});
   if(fl===3&&mi)addNpc('mirea',innerSpot(any()),{trades:0});
@@ -3392,7 +3393,7 @@ function giveResult(n,i){if(n.id==='orin')return giveResult2(n,i);const P=G.P,S=
     return[known?'……ふうん。悪くないわ。':`これは……${ITEM[id].n}ね。匂いで分かるの。`,{do:()=>{if(!known)learn(id);addInv({id:'oil'});say('灯油を受け取った');}},'はい、灯油。……絶やさないでね。',...(join?['……ねえ。あなたの火、もう少し見ていたいの。','塔の麓に野営地があるのよね？ 先に行って、待ってる。',{do:()=>{PROF.allies.mirea={lv:Math.max(1,G.P.lv-2),xp:0};saveProf();npcVanish(n,'ミレアは鈴の音と共に去っていった');}}]:[])];}}
 function talkTo(n){if(n.resident){n.face=Math.atan2(G.P.x-n.x,G.P.y-n.y);n.o.face=n.face;talkOpen(NPCS.orin.n,PROF.orinShown?[pick(['登る前に、最初の階の写しを持っていけ。……いや、もう渡してあるか。','地図ってのは、誰かが歩いた跡なんだ。','頂の上は、白紙のままだ。あんたが埋めてくれ。'])]:
     ['よう、来たか。……見てくれ。','（広げられた地図には、塔の最初の階から白亜の聖骸殿まで、すべての階が描き込まれている）','すごいだろ。……いや、すごいのは、ここまで登ったあんたらだ。','これからは、登るときに最初の階の写しを渡すよ。せめてもの礼だ。',{do:()=>{PROF.orinShown=1;saveProf();}}]);return;}
-  if(n.cameo){n.face=Math.atan2(G.P.x-n.x,G.P.y-n.y);n.o.face=n.face;cameoTalk(n);return;}if(n.id==='smith'){smithTalk(n);return;}if(n.id==='garan'){talkGaran(n);return;}if(n.id==='mord'){talkMord(n);return;}if(n.id==='teo'){talkTeo(n);return;}if(n.id==='rize'||n.id==='orin'){n.face=Math.atan2(G.P.x-n.x,G.P.y-n.y);n.o.face=n.face;talk2(n);return;}if(n.camp){campTalk(n);return;}const S=G.story,P=G.P,r2=META.runs>1,nm=NPCS[n.id].n;n.face=Math.atan2(P.x-n.x,P.y-n.y);n.o.face=n.face;
+  if(n.cameo){n.face=Math.atan2(G.P.x-n.x,G.P.y-n.y);n.o.face=n.face;cameoTalk(n);return;}if(n.id==='smith'){smithTalk(n);return;}if(n.id==='garan'){talkGaran(n);return;}if(n.id==='mord'){talkMord(n);return;}if(n.id==='teo'){talkTeo(n);return;}if(n.id==='rize'&&n.meet===9){n.face=Math.atan2(G.P.x-n.x,G.P.y-n.y);n.o.face=n.face;rizeFarewell(n);return;}if(n.id==='rize'||n.id==='orin'){n.face=Math.atan2(G.P.x-n.x,G.P.y-n.y);n.o.face=n.face;talk2(n);return;}if(n.camp){campTalk(n);return;}const S=G.story,P=G.P,r2=META.runs>1,nm=NPCS[n.id].n;n.face=Math.atan2(P.x-n.x,P.y-n.y);n.o.face=n.face;
   if(n.id==='servan'){
     if(n.stage==='meet'){talkOpen(nm,[r2?'……灯持ちか。妙だな、お前の顔は初めて見る気がしない。':'……灯持ちか。こんな所まで、まだ登ってくる者がいるとはな。',
       '俺はセルヴァン。麓の砦で、騎士をしていた。','この上に、陽を喰らった化け物がいる。あれを斬らん限り、空は戻らん。','先に行く。……お前は、灯を絶やすなよ。'],()=>{S.met=1;npcVanish(n,'セルヴァンは闇の奥へ歩いていった');},n);return;}
@@ -3485,7 +3486,7 @@ function allyTick(dt,t){for(const a of G.allies||[]){if(!a.c)continue;const mv=g
   animStrike(a,a.c,dt);place(a.o,mv,dt,t);emitSlash(a.c,[.7,.9,1]);}}
 // ---------- at the camp: who comes along ----------
 const CAMPPOS={luca:[17,16],servan:[23,12],mirea:[24,16]};
-function campNpcs(){addNpc('smith',[24,11],{camp:true,face:Math.PI*.8});if(PROF.orinCamp)addNpc('orin',[15,15],{resident:true,face:Math.PI*.6});for(const id in PROF.allies){const[x,y]=CAMPPOS[id]||[22,15];addNpc(id,[x,y],{camp:true,face:Math.PI*.75});}}
+function campNpcs(){if(PROF.ch1&&!PROF.ch1Told){PROF.ch1Told=1;saveProf();setTimeout(()=>{if(!TK)talkOpen('',['野営地に、灰はもう降っていない。','見上げると、塔の頂が、空と地平の境に溶けて見えた。']);},600);}addNpc('smith',[24,11],{camp:true,face:Math.PI*.8});if(PROF.orinCamp)addNpc('orin',[15,15],{resident:true,face:Math.PI*.6});for(const id in PROF.allies){const[x,y]=CAMPPOS[id]||[22,15];addNpc(id,[x,y],{camp:true,face:Math.PI*.75});}}
 const CAMPLINES={
   luca:{first:['あ、起きたんですね！ 僕はルカ。……騎士見習いです、一応。','塔に登るなら、僕も連れていってください。槍なら、少しは使えます。'],
     idle:['師匠は、塔に登ったきり戻ってきませんでした。……いつか、追いつきたいんです。','灯って、近くで見るとけっこう綺麗ですよね。','次は、もっと上まで行きましょう！']},
@@ -3515,7 +3516,7 @@ const NOTES=['三日目。灯油が尽きた。ここから先は、壁を伝っ
   '仲間が先に行った。追いつけない。追いつけない。追いつけない。','この塔の階段は、登るたびに一段ずつ増えている気がする。','誰か、私の名前を覚えていてくれ。私の名前は――（ここで途切れている）',
   '上から、歌が聞こえる。子守唄のような。あれを聴いてはいけない。','灯を分けてくれた女の子に、まだお礼を言っていない。'];
 const LUCANOTE='ルカへ。もしこれを読んだら、もう登るな。お前は、麓で生きろ。';
-function placeRemains(){if(keeperFloor()||G.floor<2)return;if(G.section>=2){if(Math.random()<.45){const[x,y]=innerSpot(pick(G.rooms));if(!itemAt(x,y)&&!(x===G.sx&&y===G.sy))G.objs.push({t:'remains',x,y,note:pick(G.section===6?NOTES6:G.section===5?NOTES5:G.section===4?NOTES4:G.section===3?NOTES3:NOTES2),gift:Math.random()<.7});}return;}if(G.section!==1)return;const luca=liveAllies().some(a=>a.id==='luca');
+function placeRemains(){if(keeperFloor()||G.floor<2)return;if(G.section>=2){if(Math.random()<.45){const[x,y]=innerSpot(pick(G.rooms));if(!itemAt(x,y)&&!(x===G.sx&&y===G.sy))G.objs.push({t:'remains',x,y,note:pick(G.section===7?NOTES7:G.section===6?NOTES6:G.section===5?NOTES5:G.section===4?NOTES4:G.section===3?NOTES3:NOTES2),gift:Math.random()<.7});}return;}if(G.section!==1)return;const luca=liveAllies().some(a=>a.id==='luca');
   const special=luca&&!PROF.lucaNote&&G.floor>=4&&Math.random()<.4;if(!special&&Math.random()>.45)return;
   const[x,y]=innerSpot(pick(G.rooms));if(itemAt(x,y)||(x===G.sx&&y===G.sy))return;G.objs.push({t:'remains',x,y,note:special?LUCANOTE:pick(NOTES),luca:special,gift:Math.random()<.7});}
 function remains3D(o){const{g,M}=prop(tw(o.x),tz(o.y),(o.x*7+o.y*3)%6);const bone=M('bone',0xd8d0b8,.05),cl=M('cloth',0x4a3a2a);
@@ -3642,13 +3643,14 @@ let HITMAGIC=false;
 const magic=fn=>{HITMAGIC=true;try{fn();}finally{HITMAGIC=false;}};
 // who walks a floor of this section
 function sectionPool(){const t=1+Math.floor((G.floor-1)/3);
+  if(G.section===7){const nw=Object.keys(FOE).filter(q=>FOE[q].sec===7&&!FOE[q].boss);return[...nw,...nw,'gilded','scorched','ashknight','lampthief','bonepile'];}
   if(G.section===6){const nw=Object.keys(FOE).filter(q=>FOE[q].sec===6&&!FOE[q].boss&&FOE[q].fl<=t);return[...nw,...nw,...nw,'ashknight','windcaller','sentinel','wraith'];}
   if(G.section===5){const nw=Object.keys(FOE).filter(q=>FOE[q].sec===5&&!FOE[q].boss&&FOE[q].fl<=t);return[...nw,...nw,...nw,'sentinel','hound','caster','thorn'];}
   if(G.section===4){const nw=Object.keys(FOE).filter(q=>FOE[q].sec===4&&!FOE[q].boss&&FOE[q].fl<=t);return[...nw,...nw,...nw,'thorn','giant','wraith','reaper'];}
   if(G.section===3){const nw=Object.keys(FOE).filter(q=>FOE[q].sec===3&&!FOE[q].boss&&FOE[q].fl<=t);return[...nw,...nw,'nun',...Object.keys(FOE).filter(q=>!FOE[q].boss&&!FOE[q].sec&&FOE[q].fl>=4&&FOE[q].fl<9)];}
   if(G.section===2){const nw=Object.keys(FOE).filter(q=>FOE[q].sec===2&&!FOE[q].boss&&!FOE[q].mimic&&FOE[q].fl<=t);return[...nw,...nw,...Object.keys(FOE).filter(q=>!FOE[q].boss&&!FOE[q].sec&&FOE[q].fl>=3&&FOE[q].fl<9)];}
   return Object.keys(FOE).filter(q=>!FOE[q].boss&&!FOE[q].sec&&FOE[q].fl<=tierOf(G.floor));}
-const lvBase=()=>(G.section===6?2.4:G.section===5?2.2:G.section===4?1.7:G.section===3?1.45:G.section===2?1.35:1);
+const lvBase=()=>(G.section===7?2.7:G.section===6?2.4:G.section===5?2.2:G.section===4?1.7:G.section===3?1.45:G.section===2?1.35:1);
 // ---------- the cathedral's own tricks ----------
 function bellRing(f){const D=FOE[f.k];f.rung=1;
   push(()=>{if(!alive(f))return 0;strike(f,f.c,'heavy',G.P.x,G.P.y,f.x,f.y);f.o.face=f.face;shake=.3;say(`${D.n}が鐘を打ち鳴らした！`);
@@ -3823,6 +3825,7 @@ function shieldMesh(parent,id,M){const g=new THREE.Group();parent.add(g);const w
   else if(id==='rim'){part(g,B(.32,.4,.035),M('metal',0x7a7470,.08));part(g,new THREE.TorusGeometry(.19,.016,4,4),gold,0,0,.02,0,0,Math.PI/4);part(g,sph(.045,8,6),gold,0,0,.03);}
   else if(id==='crest'){part(g,B(.32,.42,.035),M('metal',0xd0d4dc,.1));part(g,new THREE.ConeGeometry(.16,.18,4),M('metal',0xd0d4dc,.1),0,-.29,0,Math.PI,Math.PI/4,0);part(g,B(.05,.32,.02),M('cloth',0x2a3a8a,.15),0,0,.03);part(g,B(.22,.05,.02),M('cloth',0x2a3a8a,.15),0,.06,.03);}
   else if(id==='wicker'){disc(.21,M('wood',0x7a6a3a));for(let i=-2;i<=2;i++){part(g,B(.03,.36,.02),M('wood',0x4a5a2a),i*.08,0,.03);part(g,B(.36,.03,.02),M('wood',0x4a5a2a),0,i*.08,.03);}part(g,new THREE.TorusGeometry(.21,.02,6,20),M('wood',0x4a5a2a));}
+  else if(id==='ember'){disc(.21,M('metal',0x2a2420,.05));part(g,new THREE.TorusGeometry(.21,.02,6,22),M('metal',0x8a2a10,.2));part(g,sph(.08,10,8),M('metal',0xffa040,1.6),0,0,.04);for(let i=0;i<6;i++)part(g,B(.02,.14,.02),M('metal',0xd06020,.6),Math.sin(i/6*6.283)*.12,Math.cos(i/6*6.283)*.12,.03,0,0,-i/6*6.283);}
   else if(id==='sun'){disc(.21,M('metal',0xd8b060,.25));for(let i=0;i<8;i++)part(g,B(.03,.12,.02),M('metal',0xf0e0a0,.4),Math.sin(i/8*6.283)*.13,Math.cos(i/8*6.283)*.13,.03,0,0,-i/8*6.283);part(g,sph(.06,10,8),M('metal',0xfff0c0,.6),0,0,.03);}
   else if(id==='storm'){part(g,B(.3,.46,.035),M('metal',0x5a5868,.08));part(g,new THREE.ConeGeometry(.15,.22,4),M('metal',0x5a5868,.08),0,-.33,0,Math.PI,Math.PI/4,0);part(g,B(.26,.03,.02),M('cloth',0x9a90b0,.1),0,.12,.03);part(g,B(.2,.03,.02),M('cloth',0x9a90b0,.1),0,0,.03);part(g,B(.14,.03,.02),M('cloth',0x9a90b0,.1),0,-.12,.03);}
   else{part(g,B(.38,.62,.05),M('metal',0x3a3836,.06));for(let i=0;i<6;i++)part(g,sph(.025,6,5),M('metal',0xa05a2a,.3),(i%2?.14:-.14),.25-Math.floor(i/2)*.25,.03);part(g,B(.3,.04,.02),M('metal',0xa05a2a,.3),0,0,.03);}
@@ -3973,6 +3976,60 @@ function talkTeo(n){const nm=NPCS.teo.n,P=G.P;n.face=Math.atan2(P.x-n.x,P.y-n.y)
       {do:()=>{P.emax+=25;P.ember=P.emax;say('テオの灯を受け取った（この登頂の間、灯の上限+25）');}},'頂で何を見たか、いつか、じいちゃんに教えてあげて。'];}],['黙っておく',()=>['……そう。じゃあ、気をつけて。上は、まぶしいよ。']]]});
   else L.push('……気をつけて。上は、まぶしいよ。');
   talkOpen(nm,L,null,n);}
+
+// ================= the summit: the king who holds the last of the sun =================
+Object.assign(FOE,{
+  cinder:{n:'燃え残りの影',hp:50,atk:15,xp:40,fl:1,sec:7,make:()=>{const c=buildHero({weapon:mkW('knightsword'),head:mkA('blackiron','head'),body:mkA('sunlit','body'),legs:mkA('blackiron','legs')});c.mats.forEach(m=>{m.userData.e+=.3;});return c;},pose:'hero'},
+  sunmoth:{n:'陽を見つめる眼',hp:34,atk:0,xp:40,fl:1,sec:7,still:true,gaze:true,make:()=>{const c=gazer();c.mats.forEach(m=>{m.userData.e+=.5;});return c;},pose:'fn',T:'eye'},
+  ashking:{n:'残火の王アシュヴェイル',hp:2000,atk:34,xp:1200,fl:99,boss:true,king2:true,make:()=>{const c=buildHero({weapon:mkW('greatsword'),head:mkA('ashking','head'),body:mkA('ashking','body'),legs:mkA('ashking','legs')});c.mats.forEach(m=>{m.userData.e+=.55;});return c;},pose:'heavy',scale:1.8}});
+ARMOR.ashking={name:'残火の王',cls:'plate',a:0x2a2420,b:0x8a2a10,c:0xffa040,fx:{},d:''};
+ARMOR.cinder={name:'燃え残り',cls:'chain',a:0x4a4038,b:0x6a2a14,c:0xd08040,fx:{},d:''};
+Object.assign(ARMS,{cinder:{n:'燃え残りの鎖帷子',def:6,fx:'noburn',d:'燃えない。'},ashking:{n:'残火の王の鎧',def:8,fx:'',d:'頂で燃え続けた王の鎧。'}});
+for(const id of['cinder'])ITEM['arm_'+id]={k:'a',n:ARMS[id].n,d:`守り+${ARMS[id].def}　${ARMS[id].d}`,set:id};
+SKW.stiletto={n:'残火の細剣'};SKS.ember={n:'残火の盾'};
+SECGEAR[7]={w:['stiletto'],s:['ember'],a:['cinder','gilded']};
+SECTIONS[7]={name:'残火の頂',keeper:'ashking',base:48,light:[1.8,1.45,.9],floors:[
+  ['頂への階段','階段は、もう灰に埋もれていない。'],['陽の回廊','壁も床も、内側から光っている。'],['最後の踊り場','振り返ると、塔の内側が遥か下まで見える。'],['残火の玉座','玉座の上で、陽のかけらが燃えている。']]};
+const NOTES7=['ここまで来た者は、みな同じことを考える。……これを、どうすればいいのか。','王は、陽を守っているのではない。陽に、焼かれ続けているのだ。'];
+// the king: three moods as he burns down
+function kingRain(f){const D=FOE[f.k];push(()=>{if(!alive(f))return 0;strike(f,f.c,'heavy',G.P.x,G.P.y,f.x,f.y);f.o.face=f.face;shake=.45;say(`${D.n}の灰の雨`);
+    for(let i=0;i<40;i++)addB({x:f.o.x+rnd(-4,4),y:3.5,z:f.o.z+rnd(-4,4),vx:0,vy:-6,vz:0,max:.6,glyph:FXI[pick(['.','*',"'"])],col:[.9,.85,.8]});return .3;});
+  push(()=>{if(!alive(f))return 0;const P=G.P;if(Math.max(Math.abs(P.x-f.x),Math.abs(P.y-f.y))<=4)hitP(Math.round(f.atk*.6),D.n);
+    for(const a of liveAllies())if(Math.max(Math.abs(a.x-f.x),Math.abs(a.y-f.y))<=4)hitAlly(a,Math.round(f.atk*.6),D.n);updUI();return .3;});}
+function kingSpear(f){const D=FOE[f.k],dx=Math.sign(G.P.x-f.x),dy=Math.sign(G.P.y-f.y);
+  push(()=>{if(!alive(f))return 0;f.face=Math.atan2(dx,dy);f.o.face=f.face;strike(f,f.c,'heavy',f.x+dx,f.y+dy,f.x,f.y);shake=.4;streak(f.o.x,f.o.z,f.o.x+dx*9,f.o.z+dy*9,'|',[1,.8,.4]);say(`${D.n}の陽の槍`);return .3;});
+  push(()=>{if(!alive(f))return 0;for(let i=1;i<=9;i++){const x=f.x+dx*i,y=f.y+dy*i;if(!G.m[y]||!G.m[y][x])break;
+      if(G.P.x===x&&G.P.y===y){hitP(f.atk,D.n);if(!G.over&&!armFx('noburn'))G.P.burnT=3;}const a=allyAt(x,y);if(a)hitAlly(a,f.atk,D.n);}updUI();return .3;});}
+function kingCall(f){f.called=1;push(()=>{if(!alive(f))return 0;say(`${FOE[f.k].n}の足元から、燃え残りの影が立ち上がった`);let n=0;
+  for(const[u,v]of MIR8){if(n>=2)break;const x=f.x+2*u,y=f.y+2*v;if(G.m[y]&&G.m[y][x]&&!unitAt(x,y)){const s=spawnFoe([x,y],'cinder');s.sleep=false;s.aware=true;n++;}}return .4;});}
+function kingLast(f){f.last=1;f.atk=Math.round(f.atk*1.3);push(()=>{if(!alive(f))return 0;const v=Math.round(f.max*.2);f.hp=Math.min(f.max,f.hp+v);shake=.6;
+  shock(new THREE.Vector3(f.o.x,2,f.o.z),[1,.7,.3],null,true);shock(new THREE.Vector3(f.o.x,1,f.o.z),[1,.5,.2],null,true);say(`${FOE[f.k].n}が、陽のかけらを抱きしめた。炎が膨れ上がる（傷が${v}癒えた）`);return .5;});}
+function kingTurn(f,cheb,line,ddx,ddy){const r=f.hp/f.max;f.cd=(f.cd||0)-1;f.cd2=(f.cd2||0)-1;
+  if(r<.33){if(!f.last){kingLast(f);return true;}if(G.P.ember>0&&inRoom(G.P.x,G.P.y)===inRoom(f.x,f.y)){G.P.ember=Math.max(0,G.P.ember-2);}}
+  if(r<.66&&!f.called){kingCall(f);return true;}
+  if(r<.66&&cheb>=2&&cheb<=8&&line&&clearLine(f,ddx,ddy)&&f.cd2<=0){f.cd2=4;kingSpear(f);return true;}
+  if(cheb<=4&&f.cd<=0){f.cd=5;kingRain(f);return true;}return false;}
+// ---------- at the top: one last bell, and the voices of those who came along ----------
+function placeStory7(pr){const fl=G.floor,others=G.rooms.filter(r=>r!==pr&&!(G.sx>=0&&inRoom(G.sx,G.sy)===r)),any=()=>pick(others.length?others:G.rooms);
+  if(fl===1&&PROF.rizeDone)addNpc('rize',innerSpot(any()),{meet:9});}
+function rizeFarewell(n){talkOpen(NPCS.rize.n,['……あ。来てくれた。','聖女さま、ちゃんと眠れたよ。だからわたしも、もう鐘のお世話はおしまい。','最後に、あなたの灯を見たかったの。……きれいだね。','ばいばい。'],()=>npcVanish(n,'鈴の音が、ひとつ鳴って、消えた'),n);}
+const SUMMIT_LINES={luca:'……師匠。見てますか。ここが、頂です。',servan:'ここまで来たか。……行くぞ。今度こそ、終わらせる。',mirea:'……すごい。まぶしくて、何も見えないのに、わかる。ここに、大きな火がある。'};
+function summitVoices(){for(const a of liveAllies())if(SUMMIT_LINES[a.id])say(`${ALLY[a.id].sn}「${SUMMIT_LINES[a.id]}」`);}
+// ---------- the end of the first chapter ----------
+function chapterEnd(){const al=liveAllies(),P=G.P;
+  const L=['王の体が崩れ、灰になって散っていく。','玉座の上に、陽のかけらだけが残った。手のひらほどの大きさで、静かに燃えている。',
+    ...al.filter(a=>a.id==='luca').map(()=>({do:()=>{TK.name='従者ルカ';}})),...(al.some(a=>a.id==='luca')?['……師匠が見たかったのは、これなんですね。',{do:()=>{TK.name='';}}]:[]),
+    ...(al.some(a=>a.id==='mirea')?[{do:()=>{TK.name='灯売りのミレア';}},'……あったかい。ねえ、あなたは、これをどうするの？',{do:()=>{TK.name='';}}]:[]),
+    ...(al.some(a=>a.id==='servan')?[{do:()=>{TK.name='騎士セルヴァン';}},'決めるのは、お前だ。ここまで灯を運んだのは、お前なのだから。',{do:()=>{TK.name='';}}]:[]),
+    {t:'陽のかけらに、手を伸ばす。',ch:[['自分の灯に、陽のかけらを重ねる',()=>{PROF.ch1='kindle';saveProf();return['灯が、陽のかけらを呑み込んだ。','提げた灯が、見たこともないほど明るく燃え上がる。','塔の外で、何かが変わった気配がした。'];}],
+      ['陽のかけらを、眠らせる',()=>{PROF.ch1='sleep';saveProf();return['そっと、陽のかけらを両手で包む。','炎は、ひとつ息をつくように揺れて、静かに消えた。','塔の外で、何かが変わった気配がした。'];}]]}];
+  talkOpen('',L,()=>{const k=PROF.ch1==='kindle';
+    Q('qET').textContent='第一章　完';
+    Q('qES').innerHTML=(k?'灰が、止んだ。<br>百年ぶりに雲が裂け、空に、小さな陽が昇った。<br>まだ弱く、頼りない光だった。それでも、確かに陽だった。'
+      :'灰が、止んだ。<br>百年ぶりに雲が裂け、本当の夜が訪れた。<br>見上げた空には、数えきれないほどの星があった。')
+      +(PROF.teoKnows?'<br><br>外回廊のどこかで、灰を掃く音が止んだ。':'')
+      +'<br><br>頂から見下ろす世界は、まだ灰に覆われていた。<br>遥か西の地平に、黄昏色に光る都が見えた。<br><br><small>― 第二章へ続く ―</small>';
+    Q('qEB').firstChild.textContent='[ 野営地へ戻る ]';Q('qEnd').classList.add('on');});}
 
 document.body.classList.add('rl3');
 requestAnimationFrame(frame);
