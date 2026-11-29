@@ -285,7 +285,15 @@ body.rl3>*:not(#c):not(.q):not(script):not(style){display:none!important}
 #qStat{white-space:pre;font-size:12px;line-height:1.35;margin:0}
 #qStat .h{color:#e05a4a;font-weight:300}#qStat .x{color:#c8a050;font-weight:300}
 #qLog{font-size:12px;line-height:1.4;margin-top:6px;color:#c8bfae}#qLog div:last-child{color:#f0e6d0}
-#qBar{position:fixed;right:0;bottom:0;display:grid;grid-template-columns:repeat(2,76px);grid-auto-rows:50px;gap:6px;padding:8px calc(env(safe-area-inset-right) + 10px) calc(env(safe-area-inset-bottom) + 12px) 8px;z-index:5;direction:rtl}
+#qBar{position:fixed;right:0;bottom:calc(env(safe-area-inset-bottom) + 206px);display:grid;grid-template-columns:repeat(3,58px);grid-auto-rows:42px;gap:5px;padding:0 calc(env(safe-area-inset-right) + 10px) 0 0;z-index:5;direction:rtl}
+#qBar button{direction:ltr;background:#0d0c0bdd!important}
+#qPadB{position:fixed;right:calc(env(safe-area-inset-right) + 10px);bottom:calc(env(safe-area-inset-bottom) + 12px);display:grid;grid-template-columns:repeat(3,58px);grid-auto-rows:58px;gap:5px;z-index:5;touch-action:none;user-select:none;-webkit-user-select:none}
+#qPadB button{font:inherit;font-size:22px;color:#e8dcc0;background:#0d0c0bcc;border:1px solid #5a5040;border-radius:6px;padding:0;touch-action:none}
+#qPadB button.mid{font-size:13px;color:#a89a80}#qPadB button.on{background:#3a2a14;border-color:#c8a050}
+#qGfxB{position:fixed;left:calc(env(safe-area-inset-left) + 10px);bottom:calc(env(safe-area-inset-bottom) + 12px);font:inherit;font-size:12px;color:#a89a80;background:#0d0c0bcc;border:1px solid #4a443c;border-radius:2px;padding:9px 10px;z-index:5}
+#qGL{display:flex;flex-direction:column;gap:10px;overflow:auto;max-height:55vh;padding-right:4px}#qGL label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:#c8bfae}
+#qGL label span{display:flex;justify-content:space-between}#qGL b{font-weight:300;color:#e0b060}#qGL input[type=range]{width:100%;accent-color:#c8a050}#qGL .tg{flex-direction:row;justify-content:space-between;align-items:center}
+body.invon #qPadB,body.invon #qGfxB{visibility:hidden}
 #qBar button{direction:ltr;background:#0d0c0bdd!important}
 #qBar button,.qov button{font:inherit;font-size:13px;color:#d8d0c0;background:#0d0c0b;border:1px solid #4a443c;padding:11px 4px;flex:1;border-radius:2px}
 #qBar button:disabled{opacity:.35}#qBar button.hot{border-color:#8ab0ff;color:#cfe0ff}
@@ -342,7 +350,9 @@ body.invon #qTop,body.invon #qBar,body.invon #qMap,body.invon #qMarks,body.invon
 <div class="q" id="qMarks"></div>
 <canvas class="q" id="qMap"></canvas>
 <div class="q" id="qPad"><b></b></div>
-<div class="q" id="qBar"><button id="qStair" type="button">登る<kbd>Enter</kbd></button><button id="qMapB" type="button">地図<kbd>M</kbd></button><button id="qInvB" type="button">持ち物<kbd>I</kbd></button><button id="qFoot" type="button">足元<kbd>G</kbd></button><button id="qSkB" type="button">技<kbd>K</kbd></button><button id="qWait" type="button">足踏み<kbd>Space</kbd></button></div>
+<div class="q" id="qBar"><button id="qStair" type="button">登る<kbd>Enter</kbd></button><button id="qFoot" type="button">足元<kbd>G</kbd></button><button id="qMapB" type="button">地図<kbd>M</kbd></button><button id="qSkB" type="button">技<kbd>K</kbd></button><button id="qInvB" type="button">持ち物<kbd>I</kbd></button><button id="qWait" type="button" style="display:none">足踏み<kbd>Space</kbd></button></div>
+<div class="q" id="qPadB"></div>
+<button class="q" id="qGfxB" type="button">調整</button>
 <div class="q qov" id="qInv"><div class="inv2">
  <div class="itop2"><div class="stage2" id="qStage"><span id="qCap"></span></div><div class="side2"><div id="qSD"></div></div></div>
  <div class="ibot2"><div class="qh"><b id="qIT"></b></div><div id="qIL" class="grid2"></div><div class="ifoot"><div id="qIA"></div><button id="qIX" type="button">閉じる<kbd>Esc</kbd></button></div></div>
@@ -354,8 +364,9 @@ body.invon #qTop,body.invon #qBar,body.invon #qMap,body.invon #qMarks,body.invon
 <div class="q qov" id="qTalk"><div id="qTB"><div id="qTN"></div><div id="qTT"></div><div id="qTC"></div><div id="qTM">▼</div></div></div>
 <div class="q qov" id="qSto"><div class="qbox"><div class="qh"><b>篝火のそばの箱</b><button id="qSX" type="button">閉じる<kbd>Esc</kbd></button></div><div id="qSL"></div><p class="em">選んでもう一度押すと、預ける／出す<kbd>Enter</kbd></p></div></div>
 <div class="q qov" id="qSk"><div class="qbox"><div class="qh"><b>技</b></div><div id="qSL2"></div><div class="ifoot"><span style="flex:1"></span><button id="qSkX" type="button" style="flex:0 0 88px;padding:13px 4px">閉じる<kbd>Esc</kbd></button></div></div></div>
+<div class="q qov" id="qGfx"><div class="qbox"><div class="qh"><b>画面の調整</b></div><div id="qGL"></div><div class="ifoot"><button id="qGR" type="button" style="flex:0 0 auto;padding:12px 10px">初期値に戻す</button><span style="flex:1"></span><button id="qGX" type="button" style="flex:0 0 88px;padding:13px 4px">閉じる<kbd>Esc</kbd></button></div></div></div>
 <div class="q qov" id="qEnd"><div class="qbox"><h2 id="qET"></h2><p id="qES"></p><button id="qEB" type="button">[ もう一度 ]<kbd>Enter</kbd></button></div></div>
-<div class="q qov on" id="qTitle"><div class="qbox"><h1>残火の塔</h1><p>塔の試作 ─ 3D　<span class="ver">v0.20.0</span></p><p class="pro">空から陽が落ちて、百年が経った。<br>砕けた陽のかけらは、灰の降る塔の頂に<br>今も眠っているという。<br><br>灯をひとつ提げて、あなたは登っていく。</p><p id="qRuns"></p><p>画面をドラッグした方向へ進む（8方向）。<br>指を離さなければ歩き続ける。通路は自動で駆け抜ける。<br>タップでもその方向へ一歩。敵の方向へ進むと攻撃。<br>歩くほど灯（残火）が減る。尽きると闇に蝕まれる。<br>人に向かって進むと話しかける。</p><button id="qGo" type="button">[ 塔へ ]<kbd>Enter</kbd></button><p class="kbh">移動　矢印 / WASD　斜め　Q E Z C（テンキー1〜9も可）<br>矢印2つ同時押しでも斜め　押しっぱなしで歩き続ける<br>話す 相手の方向へ移動　会話 Enter / Space　選択肢 1〜3<br>持ち物 I　技 K（1〜4で直接）　燎原 R<br>足元 G　足踏み Space　登る Enter　地図 M<br>持ち物の中：↑↓で選ぶ　Enterで使う　Tで投げる　Xで置く　Escで閉じる</p></div></div>
+<div class="q qov on" id="qTitle"><div class="qbox"><h1>残火の塔</h1><p>塔の試作 ─ 3D　<span class="ver">v0.21.0</span></p><p class="pro">空から陽が落ちて、百年が経った。<br>砕けた陽のかけらは、灰の降る塔の頂に<br>今も眠っているという。<br><br>灯をひとつ提げて、あなたは登っていく。</p><p id="qRuns"></p><p>右下の矢印ボタンで進む（8方向）。<br>押したままなら歩き続ける。通路は自動で駆け抜ける。<br>真ん中の・で足踏み。敵の方向へ進むと攻撃。<br>歩くほど灯（残火）が減る。尽きると闇に蝕まれる。<br>人に向かって進むと話しかける。</p><button id="qGo" type="button">[ 塔へ ]<kbd>Enter</kbd></button><p class="kbh">移動　矢印 / WASD　斜め　Q E Z C（テンキー1〜9も可）<br>矢印2つ同時押しでも斜め　押しっぱなしで歩き続ける<br>話す 相手の方向へ移動　会話 Enter / Space　選択肢 1〜3<br>持ち物 I　技 K（1〜4で直接）　燎原 R<br>足元 G　足踏み Space　登る Enter　地図 M<br>持ち物の中：↑↓で選ぶ　Enterで使う　Tで投げる　Xで置く　Escで閉じる</p></div></div>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -3110,7 +3121,7 @@ function tick(dt,t){anim=Math.max(0,anim-dt);runSeq(dt);if(pendAct&&!busy()){con
   camPos.lerp(tmp.set(HP.x,0,HP.z),Math.min(1,dt*6));shake=Math.max(0,shake-dt);const sx=(Math.random()-.5)*shake*.6,sz=(Math.random()-.5)*shake*.6;
   updCell();cam.position.set(camPos.x+sx,20,camPos.z+15+sz);cam.lookAt(camPos.x+sx,0,camPos.z+sz);
   {const k=Math.max(0,G.P.ember/G.P.emax),fl=.94+.06*Math.sin(t*9)*Math.sin(t*5.3);SH.pPos.value[0].set(HP.x,1.8,HP.z+.2);
-  SH.pCol.value[0].set(1.25*fl,(.55+.45*k)*fl,(.32+.38*k)*fl);SH.pRad.value[0]=(G.P.ember>0?3.6+5.4*Math.pow(k,.7):2.2)*fl;}
+  SH.pCol.value[0].set(1.25*fl,(.55+.45*k)*fl,(.32+.38*k)*fl);SH.pRad.value[0]=(G.P.ember>0?3.6+5.4*Math.pow(k,.7):2.2)*fl*(typeof LAMPK==='number'?LAMPK:1);}
   const near=LIGHTS.map(l=>[l,(l.p.x-camPos.x)**2+(l.p.z-camPos.z)**2]).sort((a,b)=>a[1]-b[1]);
   for(let i=1;i<NP;i++){const L=near[i-1]&&near[i-1][0];if(!L){SH.pPos.value[i].set(0,-99,0);SH.pCol.value[i].set(0,0,0);continue;}
     const f=L.fl?(.85+.12*Math.sin(t*11+L.fl)*Math.sin(t*6.7+L.fl*2)+.05*Math.sin(t*29+L.fl)):(.9+.1*Math.sin(t*2));
@@ -3142,7 +3153,7 @@ const anyOv=()=>document.querySelector('.qov.on');
 const pad=Q('qPad');
 function padShow(x,y,o){pad.style.left=x+'px';pad.style.top=y+'px';pad.classList.add('on');pad.querySelector('b').textContent=o>=0?ARW[o]:'';
   pad.querySelector('b').style.transform=o>=0?`translate(${Math.cos(o*Math.PI/4)*26}px,${Math.sin(o*Math.PI/4)*26}px)`:'';}
-canvas.addEventListener('pointerdown',e=>{if(!G||G.over||anyOv())return;e.stopImmediatePropagation();dash=null;touch={x:e.clientX,y:e.clientY,o:-1};padShow(e.clientX,e.clientY,-1);},true);
+canvas.addEventListener('pointerdown',e=>{if(!G||G.over||anyOv()||!PROF.dragMove)return;e.stopImmediatePropagation();dash=null;touch={x:e.clientX,y:e.clientY,o:-1};padShow(e.clientX,e.clientY,-1);},true);
 addEventListener('pointermove',e=>{if(!touch||!G)return;const dx=e.clientX-touch.x,dy=e.clientY-touch.y;if(Math.hypot(dx,dy)<16)return;
   const o=octant(dx,dy);if(o!==touch.o){touch.o=o;padShow(touch.x,touch.y,o);if(hold&&hold.n)hold.d=DIRS[o];else hold={d:DIRS[o],t:0,n:0};}},true);
 ['pointerup','pointercancel'].forEach(ev=>addEventListener(ev,e=>{if(touch&&touch.o<0&&ev==='pointerup'&&G&&!G.over&&!anyOv()){act(...dirFrom(e));}
@@ -3193,6 +3204,7 @@ addEventListener('keydown',e=>{const k=e.code;if(e.ctrlKey||e.metaKey||e.altKey)
   if(isOn('qTitle')){if(k==='Enter'||k==='Space'){stop();Q('qGo').click();}return;}
   stop();if(!G)return;
   if(isOn('qEnd')){if(k==='Enter'||k==='Space')Q('qEB').click();return;}
+  if(isOn('qGfx')){if(k==='Escape')Q('qGfx').classList.remove('on');return;}
   if(isOn('qSto')){const d=KD[k],n=stoList().length;if(d&&d[0]===0&&n){stoSel=(stoSel+d[1]+n)%n;renderStore();return;}if(e.repeat)return;
     if(k==='Enter'||k==='Space')stoMove(stoSel);else if(k==='Escape'||k==='Backspace'||k==='KeyI')Q('qSto').classList.remove('on');return;}
   if(isOn('qSk')){const n=SKIDS.length+1,d=KD[k];if(d&&d[0]===0){skSel=(skSel+d[1]+n)%n;renderSk();return;}if(e.repeat)return;
@@ -4035,6 +4047,31 @@ function chapterEnd(){const al=liveAllies(),P=G.P;
       +(PROF.teoKnows?'<br><br>外回廊のどこかで、灰を掃く音が止んだ。':'')
       +'<br><br>頂から見下ろす世界は、まだ灰に覆われていた。<br>遥か西の地平に、黄昏色に光る都が見えた。<br><br><small>― 第二章へ続く ―</small>';
     Q('qEB').firstChild.textContent='[ 野営地へ戻る ]';Q('qEnd').classList.add('on');});}
+
+// ================= the movement pad (right thumb) =================
+(function(){const PD=[[-1,-1,'↖'],[0,-1,'↑'],[1,-1,'↗'],[-1,0,'←'],[0,0,'・'],[1,0,'→'],[-1,1,'↙'],[0,1,'↓'],[1,1,'↘']];
+  Q('qPadB').innerHTML=PD.map(([a,b,c])=>`<button data-d="${a},${b}" type="button" class="${a||b?'':'mid'}">${c}</button>`).join('');
+  const stop=()=>{hold=null;};
+  Q('qPadB').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-d]');if(!b||!G||G.over||anyOv())return;e.preventDefault();e.stopPropagation();
+    const d=b.dataset.d.split(',').map(Number);dash=null;b.classList.add('on');
+    if(!d[0]&&!d[1]){Q('qWait').click();return;}
+    act(...d);hold={d,t:-.26,n:1,pad:true};
+    try{b.setPointerCapture(e.pointerId);}catch(_){}});
+  ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>Q('qPadB').addEventListener(ev,e=>{Q('qPadB').querySelectorAll('.on').forEach(x=>x.classList.remove('on'));if(hold&&hold.pad)stop();}));})();
+// ================= picture settings =================
+const GFX0={amb:1,lamp:1,zoom:4.8,bg:.2,ch:.09,dens:1.25,ink:2.2,fill:.34,edge:.6,ascii:1};
+PROF.gfx=Object.assign({},GFX0,PROF.gfx||{});
+let LAMPK=1;
+function applyGfx(){const g=PROF.gfx;SH.hemiSky.value.set(.38*g.amb,.37*g.amb,.45*g.amb);SH.hemiGround.value.set(.12*g.amb,.11*g.amb,.09*g.amb);SH.dirCol.value.set(.32*g.amb,.33*g.amb,.4*g.amb);
+  LAMPK=g.lamp;VIEW=g.zoom;SH.uCell.value.set(g.bg*.6,g.bg);PS=g.bg*.6;CS=g.ch;SH.uDens.value=g.dens;SH.uInk.value=g.ink;SH.uFill.value=g.fill;SH.uEdge.value=g.edge;SH.uAscii.value=g.ascii;resize();}
+const GFXUI=[['amb','明るさ',.4,2.2,.05],['lamp','灯りの広さ',.6,1.8,.05],['zoom','ズーム（小さいほど寄る）',3.2,7.5,.1],['bg','背景の文字の大きさ',.12,.4,.01],['ch','キャラの文字の大きさ',.04,.18,.005],
+  ['dens','文字の濃さ',.6,2,.05],['ink','文字の明るさ',.6,3.2,.1],['fill','下地の塗り',0,1,.02],['edge','輪郭の線（低いほど多い）',.2,1.2,.02]];
+function openGfx(){const g=PROF.gfx;Q('qGL').innerHTML=GFXUI.map(([k,n,a,b,st])=>`<label><span>${n}<b id="gv_${k}">${(+g[k]).toFixed(2)}</b></span><input type="range" min="${a}" max="${b}" step="${st}" value="${g[k]}" data-k="${k}"></label>`).join('')
+    +`<label class="tg"><span>文字で描く</span><input type="checkbox" data-k="ascii" ${g.ascii?'checked':''}></label>`;Q('qGfx').classList.add('on');}
+Q('qGL').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;PROF.gfx[k]=k==='ascii'?(e.target.checked?1:0):+e.target.value;const v=Q('gv_'+k);if(v)v.textContent=(+PROF.gfx[k]).toFixed(2);applyGfx();saveProf();});
+Q('qGR').onclick=()=>{PROF.gfx=Object.assign({},GFX0);saveProf();applyGfx();openGfx();};
+Q('qGX').onclick=()=>Q('qGfx').classList.remove('on');Q('qGfxB').onclick=openGfx;
+applyGfx();
 
 document.body.classList.add('rl3');
 requestAnimationFrame(frame);
