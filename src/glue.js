@@ -34,11 +34,11 @@ const nearOz=()=>CAMP&&Math.hypot(player.x-CAMP.oz.x,player.z-CAMP.oz.z)<2.4;
 const nearDoor=()=>CAMP&&Math.abs(player.x-CAMP.door.x)<1.8&&player.z<CAMP.door.z+2.2;
 function campTick(dt,t){if(!CAMP)return;const o=CAMP.oz;const near=nearOz();if(near)o.face=Math.atan2(player.x-o.x,player.z-o.z);place(o,false,dt,t);
   if(Math.random()<dt*3)addB({x:o.x+.8,y:.7,z:o.z-.4,vx:rnd(-.5,.5),vy:rnd(1,2),vz:rnd(-.5,.5),grav:5,max:.35,glyph:FXI['*'],col:[1,.6,.25]});
-  const b=$('campAct'),txt=near?'オズと話す':nearDoor()?'出撃する ─ 灰の回廊':'';b.classList.toggle('on',!!txt&&!paused);if(txt&&b.dataset.t!==txt){b.dataset.t=txt;b.textContent=txt;}}
+  const b=$('campAct'),txt=near?'オズと話す':nearDoor()?'出撃する':'';b.classList.toggle('on',!!txt&&!paused);if(txt&&b.dataset.t!==txt){b.dataset.t=txt;b.textContent=txt;}}
 const kingBeaten=()=>(__hs.HS.clears||0)>0;
 $('campAct').addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();if(paused)return;
   if(nearOz()){paused=true;joy=null;toast(pick(['「灰でも熾火でも、持ってきな」','「要らん物は溶かしてやる」','「その剣、まだ伸びるぞ」']),'#ffc488');__hs.openInv(()=>{paused=false;},true);}
-  else if(nearDoor())startRun(SECS[0]);});
+  else if(nearDoor())__openSortie();});
 // once the king has fallen, the camp door also opens straight onto his hall
 {const b2=document.createElement('button');b2.id='campAct2';b2.type='button';b2.textContent='王の前へ';document.body.appendChild(b2);
   b2.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();if(paused||!nearDoor())return;startRun(SECS[0],true);});

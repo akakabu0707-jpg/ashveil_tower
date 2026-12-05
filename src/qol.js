@@ -39,6 +39,9 @@ const css=`
 #bCont{display:block;width:100%;margin:0 0 10px;min-height:56px;font-size:16px;color:#ffd9a0;border:1px solid #c89a50;background:rgba(40,24,10,.92);border-radius:3px;font-family:inherit}#bCont small{display:block;font-size:12px;color:#a89070}
 `;
 {const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);}
+// ---- the version, small under the title ----
+window.VERSION='v0.1.2';
+{const v=document.createElement('p');v.id='bVer';v.textContent='残火の塔 討伐 '+VERSION;v.style.cssText='margin:14px 0 0;text-align:center;font-size:11px;letter-spacing:.2em;color:#6a5e4e';$('bTitle').querySelector('.bx').appendChild(v);}
 // ---- the run, kept in this browser so a closed app picks up where it was ----
 const KEY='ashveil_hunt_run';
 const atRun=()=>SEC&&!CAMP&&!__party.over&&!player.dead&&level>=1;

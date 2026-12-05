@@ -133,7 +133,7 @@ const api={
   trail(){const t=S.fire+S.cold+S.light;if(!t)return[.85,.95,1];return S.fire>=S.cold&&S.fire>=S.light?[1,.6,.25]:S.cold>=S.light?[.6,.9,1]:[1,.95,.5];},
   maxHp:()=>Math.round(120+(player.lv-1)*7+HS.st.vig*14+S.life),
   maxSt:()=>Math.round(100+(player.lv-1)*1.5+HS.st.end*8+S.st),
-  strMul:()=>1+(player.lv-1)*.025+HS.st.str*.05,
+  strMul:()=>(1+(player.lv-1)*.025+HS.st.str*.05)*(1+((HS.x&&HS.x.dmgB)||0)),
   levelUp(){HS.lv=player.lv;HS.xp=player.xp;save();},
   xpGained(){clearTimeout(api._xs);api._xs=setTimeout(()=>{HS.lv=player.lv;HS.xp=player.xp;save();},400);},
   lifeFlat:()=>S.life,stFlat:()=>S.st,ultK:()=>1+S.ult/100,msK:()=>1+S.ms/100,

@@ -27,7 +27,7 @@ objScene.add(sun);objScene.add(sun.target);
 const PL=Array.from({length:NP},(_,i)=>{const l=new THREE.PointLight(0xffffff,0,8,1.6);objScene.add(l);return l;});
 function syncLights(){const t=camPos;sun.position.set(t.x-6,14,t.z+7);sun.target.position.set(t.x,0,t.z);
   for(let i=0;i<NP;i++){const p=SH.pPos.value[i],c=SH.pCol.value[i],l=PL[i];l.position.copy(p);const k=Math.max(c.x,c.y,c.z);
-    if(k<.001||p.y<-50){l.intensity=0;continue;}l.color.setRGB(c.x/k,c.y/k,c.z/k);l.intensity=k*(i===0?1.05:1.15);l.distance=SH.pRad.value[i]*(i===0?1.5:1.35);}}
+    if(k<.001||p.y<-50){l.intensity=0;continue;}const L=i>0&&THEME.lt;l.color.setRGB(c.x/k*(L?L[0]:1),c.y/k*(L?L[1]:1),c.z/k*(L?L[2]:1));l.intensity=k*(i===0?1.05:1.15);l.distance=SH.pRad.value[i]*(i===0?1.5:1.35);}}
 // shadows on everything that is drawn
 let shT=0;function flagShadows(){objScene.traverse(o=>{if(o.isMesh&&!o.userData.lps){o.userData.lps=1;if(!o.userData.noCast)o.castShadow=true;o.receiveShadow=true;}});}
 // ---- the floor: one stone per cell, a dark seam around each, a slight tilt; the red of the marked blows painted into it ----
@@ -49,19 +49,24 @@ floorMat.onBeforeCompile=s=>{const G=groundMat.uniforms;Object.assign(s.uniforms
 // stable pseudo-random per cell
 const h2=(i,j,k=0)=>{let n=Math.imul(i*374761393+j*668265263+k*2147483647|0,1274126177);n^=n>>>13;n=Math.imul(n,1274126177);return((n^n>>>16)>>>0)/4294967296;};
 // ================= voxel dungeon: 16-texel blocks from a little painted atlas, nearest-filtered (MC style) =================
-const TX=16,TILES=['floor','floor2','moss','wall','wall2','rug','rugB','cap'],ATL=(()=>{const cv=document.createElement('canvas');cv.width=TX*TILES.length;cv.height=TX;
+const TX=16,TILES=['floor','floor2','moss','wall','wall2','rug','rugB','cap'];
+// a palette P can recolour the whole atlas for a section: tint, marble floors, rug colours
+function mkAtlas(P){const cv=document.createElement('canvas');cv.width=TX*TILES.length;cv.height=TX;
   const g=cv.getContext('2d');const px=(t,x,y,r,gg,b)=>{g.fillStyle=`rgb(${r*255|0},${gg*255|0},${b*255|0})`;g.fillRect(t*TX+x,y,1,1);};
   TILES.forEach((n,t)=>{for(let y=0;y<TX;y++)for(let x=0;x<TX;x++){const r=h2(x,y,t*7+1),r2=h2(x>>1,y>>1,t*7+2);let v,c=[1,1,1];
-    if(n==='floor'||n==='floor2'||n==='moss'){// stone bricks: 4-texel courses, 8-texel bricks, mortar lines, chipped edges
+    if(P&&P.marble&&(n==='floor'||n==='floor2'||n==='moss')){// polished slabs: 8-texel tiles in a soft checker, thin dark joints, a vein here and there
+      const tx=x>>3,ty=y>>3,j8=(x&7)===7||(y&7)===7;const k=(tx+ty)&1;v=j8?.12:(k?P.marble[0]:P.marble[1])+r*.02+h2(tx,ty,t+11)*.025;if(!j8&&Math.abs(((x+y*2)&15)-h2(tx,ty,t)*16)<.6&&r2>.5)v-=.035;if(n==='moss'&&!j8&&r2>.7)c=P.frost||c;}
+    else if(n==='floor'||n==='floor2'||n==='moss'){// stone bricks: 4-texel courses, 8-texel bricks, mortar lines, chipped edges
       const row=y>>2,bx=(x+(row%2?4:0))&7,mort=(y&3)===3||bx===7;const brick=h2((x+(row%2?4:0))>>3,row,t);v=mort?.16:.21+brick*.04+r*.025-(bx===0||(y&3)===0?-.015:0);
       if(n==='floor2'&&h2(x,y,99)>.9)v=.165;if(n==='moss'&&!mort&&r2>.55)c=[.8,1.05,.7];}
     else if(n==='wall'||n==='wall2'){// big rough blocks for the walls
       const row=y>>3,bx=(x+(row%2?8:0))&15,mort=(y&7)===7||bx===15;const st=h2((x+(row%2?8:0))>>4,row,t+5);v=mort?.09:.18+st*.07+r*.06;if((y&7)===0&&!mort)v+=.04;
       if(n==='wall2'&&r2>.8&&!mort)c=[.85,1,.75];}
-    else if(n==='rug'||n==='rugB'){const edge=n==='rugB';v=1;const w=((x+y)&1)?.92:1;c=edge?[.62*w,.45*w,.2*w]:[.42*w*(.9+r*.15),.08*w,.07*w];if(!edge&&(x===2||x===13))c=[.6,.44,.2];}
+    else if(n==='rug'||n==='rugB'){const edge=n==='rugB';v=1;const w=((x+y)&1)?.92:1;const R0=P&&P.rug||[.42,.08,.07],RB=P&&P.rugB||[.62,.45,.2];c=edge?[RB[0]*w,RB[1]*w,RB[2]*w]:[R0[0]*w*(.9+r*.15),R0[1]*w,R0[2]*w];if(!edge&&(x===2||x===13))c=RB.slice();}
     else{v=.12+r*.04;}
-    px(t,x,y,v*c[0]*(n.startsWith('rug')?1:1.04),v*c[1],v*c[2]*(n.startsWith('rug')?1:.9));}});
-  const T=new THREE.CanvasTexture(cv);T.magFilter=T.minFilter=THREE.NearestFilter;T.generateMipmaps=false;return T;})();
+    const T0=n.startsWith('rug')?[1,1,1]:(P&&P.tint)||[1.04,1,.9];px(t,x,y,v*c[0]*T0[0],v*c[1]*T0[1],v*c[2]*T0[2]);}});
+  const T=new THREE.CanvasTexture(cv);T.magFilter=T.minFilter=THREE.NearestFilter;T.generateMipmaps=false;return T;}
+const ATLS={ash:mkAtlas(null)};let ATL=ATLS.ash;const THEME={lt:null,name:'ash'};
 const tileUV=(t,u,v)=>[(t+u)/TILES.length,v];
 floorMat.map=ATL;
 function buildFloor(){const P=[],C=[],U=[];
@@ -239,5 +244,9 @@ place=function(o,mv,dt,t){const c=o.c;if(o===player&&window.__heroPre)__heroPre(
     if(c.hips&&!fast)c.hips.rotation.z+=clampK(-c._av*.025,-.08,.08);}
   if(c&&c.flash>0){const f=Math.min(1,c.flash*8)*.45;c.mats.forEach(m=>{m.uniforms.uEmit.value=m.userData.e+f;});}
   return r;};
-window.__lpr={on:ON,BONES,render,walls:lpWalls,sun,hemi,PL};
+// a section's look: the atlas, the sky and ground fill, the moonlight, and a tint on every torch
+const DEFTH={hemi:[0x6a7088,0x1a1614,.32],sun:0xb0b8e0,lt:null};
+function theme(name,def){def=def||DEFTH;if(THEME.name===name)return;THEME.name=name;if(!ATLS[name])ATLS[name]=mkAtlas(def.pal||null);ATL=ATLS[name];
+  floorMat.map=ATL;wallMat.map=ATL;floorMat.needsUpdate=wallMat.needsUpdate=true;const H=def.hemi||DEFTH.hemi;hemi.color.setHex(H[0]);hemi.groundColor.setHex(H[1]);hemi.intensity=H[2];sun.color.setHex(def.sun||DEFTH.sun);THEME.lt=def.lt||null;}
+window.__lpr={on:ON,theme,BONES,render,walls:lpWalls,sun,hemi,PL};
 }
