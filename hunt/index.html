@@ -3379,7 +3379,7 @@ const api={
   trail(){const t=S.fire+S.cold+S.light;if(!t)return[.85,.95,1];return S.fire>=S.cold&&S.fire>=S.light?[1,.6,.25]:S.cold>=S.light?[.6,.9,1]:[1,.95,.5];},
   maxHp:()=>Math.round(120+(player.lv-1)*7+HS.st.vig*14+S.life),
   maxSt:()=>Math.round(100+(player.lv-1)*1.5+HS.st.end*8+S.st),
-  strMul:()=>1+(player.lv-1)*.025+HS.st.str*.05,
+  strMul:()=>(1+(player.lv-1)*.025+HS.st.str*.05)*(1+((HS.x&&HS.x.dmgB)||0)),
   levelUp(){HS.lv=player.lv;HS.xp=player.xp;save();},
   xpGained(){clearTimeout(api._xs);api._xs=setTimeout(()=>{HS.lv=player.lv;HS.xp=player.xp;save();},400);},
   lifeFlat:()=>S.life,stFlat:()=>S.st,ultK:()=>1+S.ult/100,msK:()=>1+S.ms/100,
@@ -4259,7 +4259,7 @@ objScene.add(sun);objScene.add(sun.target);
 const PL=Array.from({length:NP},(_,i)=>{const l=new THREE.PointLight(0xffffff,0,8,1.6);objScene.add(l);return l;});
 function syncLights(){const t=camPos;sun.position.set(t.x-6,14,t.z+7);sun.target.position.set(t.x,0,t.z);
   for(let i=0;i<NP;i++){const p=SH.pPos.value[i],c=SH.pCol.value[i],l=PL[i];l.position.copy(p);const k=Math.max(c.x,c.y,c.z);
-    if(k<.001||p.y<-50){l.intensity=0;continue;}l.color.setRGB(c.x/k,c.y/k,c.z/k);l.intensity=k*(i===0?1.05:1.15);l.distance=SH.pRad.value[i]*(i===0?1.5:1.35);}}
+    if(k<.001||p.y<-50){l.intensity=0;continue;}const L=i>0&&THEME.lt;l.color.setRGB(c.x/k*(L?L[0]:1),c.y/k*(L?L[1]:1),c.z/k*(L?L[2]:1));l.intensity=k*(i===0?1.05:1.15);l.distance=SH.pRad.value[i]*(i===0?1.5:1.35);}}
 // shadows on everything that is drawn
 let shT=0;function flagShadows(){objScene.traverse(o=>{if(o.isMesh&&!o.userData.lps){o.userData.lps=1;if(!o.userData.noCast)o.castShadow=true;o.receiveShadow=true;}});}
 // ---- the floor: one stone per cell, a dark seam around each, a slight tilt; the red of the marked blows painted into it ----
@@ -4281,19 +4281,24 @@ floorMat.onBeforeCompile=s=>{const G=groundMat.uniforms;Object.assign(s.uniforms
 // stable pseudo-random per cell
 const h2=(i,j,k=0)=>{let n=Math.imul(i*374761393+j*668265263+k*2147483647|0,1274126177);n^=n>>>13;n=Math.imul(n,1274126177);return((n^n>>>16)>>>0)/4294967296;};
 // ================= voxel dungeon: 16-texel blocks from a little painted atlas, nearest-filtered (MC style) =================
-const TX=16,TILES=['floor','floor2','moss','wall','wall2','rug','rugB','cap'],ATL=(()=>{const cv=document.createElement('canvas');cv.width=TX*TILES.length;cv.height=TX;
+const TX=16,TILES=['floor','floor2','moss','wall','wall2','rug','rugB','cap'];
+// a palette P can recolour the whole atlas for a section: tint, marble floors, rug colours
+function mkAtlas(P){const cv=document.createElement('canvas');cv.width=TX*TILES.length;cv.height=TX;
   const g=cv.getContext('2d');const px=(t,x,y,r,gg,b)=>{g.fillStyle=`rgb(${r*255|0},${gg*255|0},${b*255|0})`;g.fillRect(t*TX+x,y,1,1);};
   TILES.forEach((n,t)=>{for(let y=0;y<TX;y++)for(let x=0;x<TX;x++){const r=h2(x,y,t*7+1),r2=h2(x>>1,y>>1,t*7+2);let v,c=[1,1,1];
-    if(n==='floor'||n==='floor2'||n==='moss'){// stone bricks: 4-texel courses, 8-texel bricks, mortar lines, chipped edges
+    if(P&&P.marble&&(n==='floor'||n==='floor2'||n==='moss')){// polished slabs: 8-texel tiles in a soft checker, thin dark joints, a vein here and there
+      const tx=x>>3,ty=y>>3,j8=(x&7)===7||(y&7)===7;const k=(tx+ty)&1;v=j8?.12:(k?P.marble[0]:P.marble[1])+r*.02+h2(tx,ty,t+11)*.025;if(!j8&&Math.abs(((x+y*2)&15)-h2(tx,ty,t)*16)<.6&&r2>.5)v-=.035;if(n==='moss'&&!j8&&r2>.7)c=P.frost||c;}
+    else if(n==='floor'||n==='floor2'||n==='moss'){// stone bricks: 4-texel courses, 8-texel bricks, mortar lines, chipped edges
       const row=y>>2,bx=(x+(row%2?4:0))&7,mort=(y&3)===3||bx===7;const brick=h2((x+(row%2?4:0))>>3,row,t);v=mort?.16:.21+brick*.04+r*.025-(bx===0||(y&3)===0?-.015:0);
       if(n==='floor2'&&h2(x,y,99)>.9)v=.165;if(n==='moss'&&!mort&&r2>.55)c=[.8,1.05,.7];}
     else if(n==='wall'||n==='wall2'){// big rough blocks for the walls
       const row=y>>3,bx=(x+(row%2?8:0))&15,mort=(y&7)===7||bx===15;const st=h2((x+(row%2?8:0))>>4,row,t+5);v=mort?.09:.18+st*.07+r*.06;if((y&7)===0&&!mort)v+=.04;
       if(n==='wall2'&&r2>.8&&!mort)c=[.85,1,.75];}
-    else if(n==='rug'||n==='rugB'){const edge=n==='rugB';v=1;const w=((x+y)&1)?.92:1;c=edge?[.62*w,.45*w,.2*w]:[.42*w*(.9+r*.15),.08*w,.07*w];if(!edge&&(x===2||x===13))c=[.6,.44,.2];}
+    else if(n==='rug'||n==='rugB'){const edge=n==='rugB';v=1;const w=((x+y)&1)?.92:1;const R0=P&&P.rug||[.42,.08,.07],RB=P&&P.rugB||[.62,.45,.2];c=edge?[RB[0]*w,RB[1]*w,RB[2]*w]:[R0[0]*w*(.9+r*.15),R0[1]*w,R0[2]*w];if(!edge&&(x===2||x===13))c=RB.slice();}
     else{v=.12+r*.04;}
-    px(t,x,y,v*c[0]*(n.startsWith('rug')?1:1.04),v*c[1],v*c[2]*(n.startsWith('rug')?1:.9));}});
-  const T=new THREE.CanvasTexture(cv);T.magFilter=T.minFilter=THREE.NearestFilter;T.generateMipmaps=false;return T;})();
+    const T0=n.startsWith('rug')?[1,1,1]:(P&&P.tint)||[1.04,1,.9];px(t,x,y,v*c[0]*T0[0],v*c[1]*T0[1],v*c[2]*T0[2]);}});
+  const T=new THREE.CanvasTexture(cv);T.magFilter=T.minFilter=THREE.NearestFilter;T.generateMipmaps=false;return T;}
+const ATLS={ash:mkAtlas(null)};let ATL=ATLS.ash;const THEME={lt:null,name:'ash'};
 const tileUV=(t,u,v)=>[(t+u)/TILES.length,v];
 floorMat.map=ATL;
 function buildFloor(){const P=[],C=[],U=[];
@@ -4471,7 +4476,11 @@ place=function(o,mv,dt,t){const c=o.c;if(o===player&&window.__heroPre)__heroPre(
     if(c.hips&&!fast)c.hips.rotation.z+=clampK(-c._av*.025,-.08,.08);}
   if(c&&c.flash>0){const f=Math.min(1,c.flash*8)*.45;c.mats.forEach(m=>{m.uniforms.uEmit.value=m.userData.e+f;});}
   return r;};
-window.__lpr={on:ON,BONES,render,walls:lpWalls,sun,hemi,PL};
+// a section's look: the atlas, the sky and ground fill, the moonlight, and a tint on every torch
+const DEFTH={hemi:[0x6a7088,0x1a1614,.32],sun:0xb0b8e0,lt:null};
+function theme(name,def){def=def||DEFTH;if(THEME.name===name)return;THEME.name=name;if(!ATLS[name])ATLS[name]=mkAtlas(def.pal||null);ATL=ATLS[name];
+  floorMat.map=ATL;wallMat.map=ATL;floorMat.needsUpdate=wallMat.needsUpdate=true;const H=def.hemi||DEFTH.hemi;hemi.color.setHex(H[0]);hemi.groundColor.setHex(H[1]);hemi.intensity=H[2];sun.color.setHex(def.sun||DEFTH.sun);THEME.lt=def.lt||null;}
+window.__lpr={on:ON,theme,BONES,render,walls:lpWalls,sun,hemi,PL};
 }
 
 // ================= keyed animation: hand targets solved by IK, body keys eased, sampled over the attack's wind/act/rec =================
@@ -5071,11 +5080,11 @@ const nearOz=()=>CAMP&&Math.hypot(player.x-CAMP.oz.x,player.z-CAMP.oz.z)<2.4;
 const nearDoor=()=>CAMP&&Math.abs(player.x-CAMP.door.x)<1.8&&player.z<CAMP.door.z+2.2;
 function campTick(dt,t){if(!CAMP)return;const o=CAMP.oz;const near=nearOz();if(near)o.face=Math.atan2(player.x-o.x,player.z-o.z);place(o,false,dt,t);
   if(Math.random()<dt*3)addB({x:o.x+.8,y:.7,z:o.z-.4,vx:rnd(-.5,.5),vy:rnd(1,2),vz:rnd(-.5,.5),grav:5,max:.35,glyph:FXI['*'],col:[1,.6,.25]});
-  const b=$('campAct'),txt=near?'オズと話す':nearDoor()?'出撃する ─ 灰の回廊':'';b.classList.toggle('on',!!txt&&!paused);if(txt&&b.dataset.t!==txt){b.dataset.t=txt;b.textContent=txt;}}
+  const b=$('campAct'),txt=near?'オズと話す':nearDoor()?'出撃する':'';b.classList.toggle('on',!!txt&&!paused);if(txt&&b.dataset.t!==txt){b.dataset.t=txt;b.textContent=txt;}}
 const kingBeaten=()=>(__hs.HS.clears||0)>0;
 $('campAct').addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();if(paused)return;
   if(nearOz()){paused=true;joy=null;toast(pick(['「灰でも熾火でも、持ってきな」','「要らん物は溶かしてやる」','「その剣、まだ伸びるぞ」']),'#ffc488');__hs.openInv(()=>{paused=false;},true);}
-  else if(nearDoor())startRun(SECS[0]);});
+  else if(nearDoor())__openSortie();});
 // once the king has fallen, the camp door also opens straight onto his hall
 {const b2=document.createElement('button');b2.id='campAct2';b2.type='button';b2.textContent='王の前へ';document.body.appendChild(b2);
   b2.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();if(paused||!nearDoor())return;startRun(SECS[0],true);});
@@ -5128,105 +5137,127 @@ setInterval(()=>{if(SEC&&!paused)drawMini();},200);
      if(avg>24&&cool<=0){const nx=steps.find(s=>s<cur-.01);if(nx){renderer.setPixelRatio(nx);resize();cool=3000;}}}
    requestAnimationFrame(watch);};requestAnimationFrame(watch);}
 
-// ================= 灰の回廊: a fixed dungeon =================
-// rooms, props and traps are the same every run (seeded per floor); who waits in each room is rolled fresh.
+// ================= the sections of the tower: fixed dungeons, one table each =================
+// Rooms, props and traps are the same every run (seeded per floor); who waits in each room is rolled fresh.
+// A section is a table (SECDEF): floors, waypoints, strength per floor, who lives on each floor, its look, its keeper, its boon.
 {
-const SEED=0x51A5E1D7;
-const S1=SECS[0];
-S1.floors=5;
+const DEF={};
+const cur=()=>SEC&&DEF[SEC.id];
+window.__secDef=(id,d)=>{DEF[id]=d;return d;};
+window.__secCur=cur;
 // who reels from a plain blow: the small ones. Everyone else only from the third swing or an art; the sturdy not mid-swing
-ETYPES.crawler.small=ETYPES.imp.small=ETYPES.rust.small=true;ETYPES.shield.sturdy=ETYPES.ooze.sturdy=true;S1.alvl=[3,4,5,6,8,9];S1.wp=[3,5];
-S1.d='塔の最初の区間。5つの階と、最奥の王の間。';
-// the deeper, the harder: enemy health and damage per floor (6 = the keeper's hall)
-const LVK=[1,1,1.4,1.85,2.35,2.9,2.8];
-window.__sec.lvK=lv=>LVK[Math.max(0,Math.min(LVK.length-1,lv))];
-// the keeper: about 4200 health in his hall, and 90 seconds to take it
-const BOSSHP=4200,LIMIT=90;
+ETYPES.crawler.small=ETYPES.imp.small=ETYPES.rust.small=true;ETYPES.shield.sturdy=ETYPES.ooze.sturdy=true;
+// the deeper, the harder: enemy health and damage per floor (floors+1 = the keeper's hall)
+window.__sec.lvK=lv=>{const D=cur();if(!D)return 1;const L=D.lvk;return L[Math.max(0,Math.min(L.length-1,lv))];};
+// ---- 灰の回廊 ----
+const S1=SECS[0];
+Object.assign(S1,{floors:5,alvl:[3,4,5,6,8,9],wp:[3,5],d:'塔の最初の区間。5つの階と、最奥の王の間。'});
+window.__secDef(1,{seed:0x51A5E1D7,lvk:[1,1,1.4,1.85,2.35,2.9,2.8],bossHp:4200,deep:lv=>lv>=4,theme:'ash',
+  roles:{
+    1:{pool:[['skel',30],['crawler',22],['ashskel',12],['ooze',6]],n:[3,5],el:0,noElite:true},
+    2:{pool:[['skel',22],['crawler',14],['ashskel',14],['archer',12],['shield',10],['ooze',8],['imp',6]],n:[4,6],el:.1,chests:2,treasure:true},
+    3:{pool:[['skel',20],['crawler',14],['ashskel',14],['archer',12],['shield',12],['shaman',9],['ooze',6]],n:[4,6],el:.25,elite:'lancerE'},
+    4:{pool:[['skel',20],['crawler',20],['shield',18],['ashskel',12],['rust',10],['ooze',6]],n:[5,7],el:.25,traps:true},
+    5:{pool:[['skel',18],['crawler',12],['ashskel',12],['archer',12],['shield',14],['shaman',12],['rust',6],['imp',4]],n:[6,8],el:.45,elite:true,wave:true,extraElite:'lancerE'}},
+  elites:['shield','ashskel','skel','crawler'],cap:{archer:2,shaman:1,imp:1},capUp:{shaman:2},
+  boon:{n:'残り火の瓶',d:'回復の瓶の最大数 +1',run:x=>{x.flaskB=(x.flaskB||0)+1;}}});
+// ---- the keeper's clock: 90 seconds once the hall wakes ----
+const LIMIT=90;
 {const t=document.createElement('div');t.id='bTimer';document.body.appendChild(t);
  const st=document.createElement('style');st.textContent='#bTimer{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 100px);transform:translateX(-50%);z-index:6;display:none;font:700 30px/1 serif;letter-spacing:.06em;color:#ffd9a0;text-shadow:0 0 10px #ff7a2a,0 2px 0 #000}#bTimer.low{color:#ff6a50;animation:btp .5s infinite alternate}@keyframes btp{to{transform:translateX(-50%) scale(1.12)}}';document.head.appendChild(st);
- let left=LIMIT,on=false,lastT=performance.now();
+ let left=LIMIT,lastT=performance.now();
  const loop=t=>{const dt=Math.min(.1,(t-lastT)/1000);lastT=t;requestAnimationFrame(loop);
    const rm=SEC&&level===SEC.floors+1&&ROOMS.find(r=>r.boss);
-   if(!rm||!rm.active||rm.cleared||__party.over){if(!rm||!rm.active){left=LIMIT;}on=false;if(!(rm&&rm.cleared&&left<LIMIT))t2(false);return;}
-   on=true;if(!paused&&!player.dead)left-=dt;t2(true);
+   if(!rm||!rm.active||rm.cleared||__party.over){if(!rm||!rm.active){left=LIMIT;}if(!(rm&&rm.cleared&&left<LIMIT))t2(false);return;}
+   if(!paused&&!player.dead)left-=dt;t2(true);
    if(left<=0){left=0;window.__tOut=true;banner('— 時間切れ —');endRun(false);}};
  const t2=v=>{t.style.display=v?'block':'none';if(!v)return;const s=Math.max(0,left);t.textContent=`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;t.classList.toggle('low',s<15);};
  requestAnimationFrame(loop);}
-// what each floor is for
-const ROLE={
-  1:{pool:[['skel',30],['crawler',22],['ashskel',12],['ooze',6]],n:[3,5],el:0},
-  2:{pool:[['skel',22],['crawler',14],['ashskel',14],['archer',12],['shield',10],['ooze',8],['imp',6]],n:[4,6],el:.1,chests:2},
-  3:{pool:[['skel',20],['crawler',14],['ashskel',14],['archer',12],['shield',12],['shaman',9],['ooze',6]],n:[4,6],el:.25,elite:true},
-  4:{pool:[['skel',20],['crawler',20],['shield',18],['ashskel',12],['rust',10],['ooze',6]],n:[5,7],el:.25,traps:true},
-  5:{pool:[['skel',18],['crawler',12],['ashskel',12],['archer',12],['shield',14],['shaman',12],['rust',6],['imp',4]],n:[6,8],el:.45,elite:true,wave:true}};
+// ---- who waits in the rooms ----
 const wpick=w=>{let t=w.reduce((a,b)=>a+b[1],0)*Math.random();for(const[k,v]of w){t-=v;if(t<=0)return k;}return w[0][0];};
-const CAP={archer:2,shaman:1,imp:1};
-function roll(r,R,lv,n){const out=[],cnt={};
-  for(let i=0;i<n;i++){const s=freeSpot(r,2.2);if(!s)continue;let k=wpick(R.pool);
-    if(cnt[k]>=(k==='shaman'&&lv>=5?2:CAP[k]||99))k='skel';cnt[k]=(cnt[k]||0)+1;out.push([k,s[0],s[1]]);}
+function roll(D,r,R,lv,n){const out=[],cnt={},base=R.pool[0][0];
+  for(let i=0;i<n;i++){const s=freeSpot(r,2.2);if(!s)continue;let k=wpick(R.pool);const cap=(D.cap||{})[k];
+    if(cap!==undefined&&cnt[k]>=(lv>=5&&D.capUp&&D.capUp[k]?D.capUp[k]:cap))k=base;cnt[k]=(cnt[k]||0)+1;out.push([k,s[0],s[1]]);}
   return out;}
-function eliteOf(r){const s=freeSpot(r,2.2)||[r.cx+.5,r.cz+.5];return[pick(['shield','ashskel','skel','crawler']),s[0],s[1],{elite:true}];}
-function lancerOf(r){const s=freeSpot(r,2.5)||[r.cx+.5,r.cz+.5];return['lancerE',s[0],s[1],{elite:true}];}
-function respawn(lv){const R=ROLE[lv];if(!R)return;
+const at=(r,k,o)=>{const s=freeSpot(r,2.4)||[r.cx+.5,r.cz+.5];return[k,s[0],s[1],o];};
+const eliteOf=(D,r)=>at(r,pick(D.elites),{elite:true});
+function respawn(D,lv){const R=D.roles[lv];if(!R)return;
   const fights=ROOMS.filter(r=>r.type==='combat'||r.type==='elite');
   for(const r of fights){r.waves=[];
-    if(r.type==='elite'){r.spawns=[eliteOf(r),...roll(r,R,lv,2+(lv>=5?1:0))];continue;}
-    r.spawns=roll(r,R,lv,ri(R.n[0],R.n[1]));if(Math.random()<R.el)r.spawns.push(eliteOf(r));}
-  // the floor's centrepiece: the biggest fighting room always has an elite (3F, 5F), and on 5F a second wave
+    if(r.type==='elite'){r.spawns=[eliteOf(D,r),...roll(D,r,R,lv,2+(lv>=5?1:0))];continue;}
+    r.spawns=roll(D,r,R,lv,ri(R.n[0],R.n[1]));if(Math.random()<R.el)r.spawns.push(eliteOf(D,r));}
+  // the floor's centrepiece: the biggest fighting room
   const big=fights.slice().sort((a,b)=>(b.x1-b.x0)*(b.z1-b.z0)-(a.x1-a.x0)*(a.z1-a.z0))[0];
-  if(big&&R.elite)big.spawns.push(lv===3?lancerOf(big):eliteOf(big));if(lv===5&&fights.length>2){const r2=fights.filter(r=>r!==big)[0];r2.spawns.push(lancerOf(r2));}
-  if(big&&R.wave)big.waves=[roll(big,R,lv,4)];}
-// fixed extras, laid down with the floor's own seed
+  if(big&&R.elite)big.spawns.push(typeof R.elite==='string'?at(big,R.elite,{elite:true}):eliteOf(D,big));
+  if(R.extraElite&&fights.length>2){const r2=fights.filter(r=>r!==big)[0];r2.spawns.push(at(r2,R.extraElite,{elite:true}));}
+  if(big&&R.wave)big.waves=[roll(D,big,R,lv,4)];
+  if(D.respawn)D.respawn(lv,fights,big);}
+// ---- fixed extras, laid down with the floor's own seed ----
 function plates(r){for(let t=0;t<12;t++){const s=freeSpot(r,2.5);if(!s)break;const z=Math.floor(s[1])+.5,x=Math.floor(s[0])+.5;const side=Math.random()<.5?-1:1;
   let cx=x,n=0;while(!solidAt(cx+side,z)&&n<20){cx+=side;n++;}
   if(PLATES.some(p=>Math.hypot(p.x-x,p.z-z)<3))continue;if(n<2||!solidAt(cx+side,z-1)||!solidAt(cx+side,z+1)||Math.abs(z-r.cz)<1.5)continue;plate(x,z,side,cx+side*.4);return true;}return false;}
-function extras(lv){const R=ROLE[lv];if(!R)return;
+function extras(D,lv){const R=D.roles[lv];if(!R)return;
   const fights=ROOMS.filter(r=>r.type==='combat');
   if(R.chests){let k=R.chests;for(const r of fights.filter(r=>!r.main).concat(fights.filter(r=>r.main))){if(!k)break;const s=freeSpot(r,2.2);if(s){chest(s[0],s[1],null);k--;}}}
-  if(R.traps)for(const r of fights){plates(r);if(r.x1-r.x0>=11)plates(r);}}
-// 2F: one dead end always holds a treasure room
+  if(R.traps)for(const r of fights){plates(r);if(r.x1-r.x0>=11)plates(r);}
+  if(D.extras)D.extras(lv,fights);}
 const _layout=layout;
-layout=function(lv){const o=_layout(lv);if(!SEC||!o||!o.rooms)return o;if(S1.wp.includes(lv)){const st=o.rooms.find(r=>r.type==='start');if(st)st.fire=true;}if(lv===1)o.rooms.forEach(r=>{if(r.type==='elite')r.type='combat';});if(lv!==2)return o;
-  if(!o.rooms.some(r=>r.type==='treasure')){const ends=o.rooms.filter(r=>!r.main&&!o.edges.some(e=>e.a===r));if(ends.length)ends[0].type='treasure';}return o;};
-// floors: fixed seed, fixed bonfires (3F and 5F), fresh enemies
+layout=function(lv){const o=_layout(lv);const D=cur();if(!D||!o||!o.rooms)return o;const R=D.roles[lv]||{};
+  if(SEC.wp.includes(lv)){const st=o.rooms.find(r=>r.type==='start');if(st)st.fire=true;}
+  if(R.noElite)o.rooms.forEach(r=>{if(r.type==='elite')r.type='combat';});
+  if(R.treasure&&!o.rooms.some(r=>r.type==='treasure')){const ends=o.rooms.filter(r=>!r.main&&!o.edges.some(e=>e.a===r));if(ends.length)ends[0].type='treasure';}
+  if(D.layout)D.layout(o,lv);return o;};
+// ---- waypoints, one list per section ----
+const wpOf=id=>{const x=__hs.HS.x;if(!x.wps)x.wps={};if(x.wp&&!x.wps[1]){x.wps[1]=x.wp;}return x.wps[id]||0;};
+const wpSet=(id,lv)=>{const x=__hs.HS.x;if(!x.wps)x.wps={};if((x.wps[id]||0)<lv){x.wps[id]=lv;if(id===1)x.wp=lv;__hs.save();return true;}return false;};
+window.__wpOf=wpOf;
+// ---- floors: fixed seed, fixed bonfires, fresh enemies, the section's look ----
 const _ef=enterFloor;
-enterFloor=function(lv,...a){window.__tOut=false;
-  if(SEC===S1&&lv>=1){RUNSEED=SEED;lastFire=lv;window.__dropDeep=lv>=4;}
+enterFloor=function(lv,...a){window.__tOut=false;const D=cur();
+  if(window.__lpr&&__lpr.theme)__lpr.theme(D?D.theme:'ash',D&&D.look);
+  if(D&&lv>=1){RUNSEED=D.seed;lastFire=lv;window.__dropDeep=D.deep?D.deep(lv):true;}
   _ef(lv,...a);
-  if(SEC===S1&&lv===S1.floors+1){const rm=ROOMS.find(r=>r.boss);if(rm&&rm.spawns[0])rm.spawns[0][3]=Object.assign({},rm.spawns[0][3]||{},{hpTo:BOSSHP});}
-  if(SEC!==S1||lv<1||lv>S1.floors)return;
-  seeded((SEED^Math.imul(lv,0x27d4eb2d))>>>0,()=>extras(lv));
-  respawn(lv);
-  if(S1.wp.includes(lv)){const H=__hs.HS;if((H.x.wp||0)<lv){H.x.wp=lv;__hs.save();setTimeout(()=>toast(`転送点：${lv}階から出撃できるようになった`,'#ffc488'),1400);}}};
-// starting a run at a chosen floor
+  if(!D)return;
+  if(lv===SEC.floors+1){const rm=ROOMS.find(r=>r.boss);if(rm&&rm.spawns[0])rm.spawns[0][3]=Object.assign({},rm.spawns[0][3]||{},{hpTo:D.bossHp});if(D.hall)D.hall(rm);return;}
+  if(lv<1||lv>SEC.floors)return;
+  seeded((D.seed^Math.imul(lv,0x27d4eb2d))>>>0,()=>extras(D,lv));
+  respawn(D,lv);
+  if(SEC.wp.includes(lv)&&wpSet(SEC.id,lv))setTimeout(()=>toast(`転送点：${lv}階から出撃できるようになった`,'#ffc488'),1400);};
+// ---- starting a run at a chosen floor ----
 startRun=function(sec,at){clearOz();SEC=sec;
   TITLE=true;reset();TITLE=false;$('over').classList.remove('on');TOWER=null;CURNODE=null;lastFire=0;
   const H=__hs.HS;const fl=3+((H.x&&H.x.flaskB)||0);Object.assign(player,{lv:H.lv,xp:H.xp,flasks:fl,maxFl:fl});__hs.apply();player.hp=player.max;player.st=player.stMax;
   __hs.resetGot();__party.over=false;__party.spawnParty([],1);__party.ult=0;
   RUN={t0:performance.now(),lv0:H.lv};
   enterFloor(at===true?sec.floors+1:typeof at==='number'?at:1);paused=false;document.body.classList.remove('bt');};
-// camp: waypoint buttons replace the old "straight to the king"
-const st=document.createElement('style');
-st.textContent='#campAct3{position:fixed;z-index:5;left:50%;transform:translateX(-50%);bottom:calc(max(18px,env(safe-area-inset-bottom)) + 306px);display:none;min-height:46px;padding:0 20px;color:#e8c8a0;border-color:#7a5a30;background:rgba(24,16,8,.92);letter-spacing:.12em}#campAct3.on{display:block}';
-document.head.appendChild(st);
-const old=$('campAct2'),b2=old.cloneNode(true);old.replaceWith(b2);b2.textContent='3階から';
-const b3=document.createElement('button');b3.id='campAct3';b3.type='button';b3.className=b2.className;b3.textContent='5階から';document.body.appendChild(b3);
-[[b2,3],[b3,5]].forEach(([b,f])=>b.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();if(paused||!nearDoor())return;startRun(S1,f);}));
-setInterval(()=>{const ok=!!(CAMP&&nearDoor()&&!paused),w=__hs.HS.x.wp||0;b2.classList.toggle('on',ok&&w>=3);b3.classList.toggle('on',ok&&w>=5);},200);
-// the waypoint fires lead home too
+// ---- the door at camp: a sheet that lists every section you may enter, and its waypoints ----
+const unlocked=()=>SECS.filter(s=>DEF[s.id]&&(s.id===1||(DEF[s.id].ready&&(__hs.HS.x.boons||[]).includes(s.id-1))||window.__devSec));
+{const st=document.createElement('style');st.textContent=`#sortie{position:fixed;z-index:45;left:0;right:0;bottom:0;display:none;flex-direction:column;background:#0c0b09;border-top:2px solid #5a4a30;box-shadow:0 -10px 30px rgba(0,0,0,.7);padding:14px 12px calc(env(safe-area-inset-bottom) + 12px)}
+#sortie.on{display:flex}#sortie h4{margin:0 0 8px;font-weight:400;font-size:15px;letter-spacing:.2em;color:#c8b898}#sortie .sec{margin:6px 0 2px;font-size:13px;color:#a89070;letter-spacing:.15em}
+#sortie .row{display:flex;gap:6px;margin-bottom:6px}#sortie .row button{flex:1;min-height:56px;font:inherit;font-size:15px;background:rgba(40,24,10,.92);color:#ffd9a0;border:1px solid #8a6a38;border-radius:3px}
+#sortie .row button small{display:block;font-size:11px;color:#a89070}#sortie .cl{min-height:52px;font:inherit;font-size:15px;background:rgba(30,22,16,.95);color:#eadcc4;border:1px solid #6a5238;border-radius:3px;margin-top:6px}`;document.head.appendChild(st);}
+const so=document.createElement('div');so.id='sortie';document.body.appendChild(so);
+function openSortie(){const L=unlocked();
+  so.innerHTML='<h4>出撃先</h4>'+L.map(s=>{const w=wpOf(s.id),opts=[1,...s.wp.filter(f=>w>=f)];
+    return`<div class="sec">${esc(s.n)}</div><div class="row">${opts.map(f=>`<button type="button" data-s="${s.id}" data-f="${f}">${f===1?'入口から':f+'階から'}<small>${f===1?'1階':'転送点'}</small></button>`).join('')}</div>`;}).join('')+'<button type="button" class="cl">やめる</button>';
+  so.classList.add('on');paused=true;}
+so.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;so.classList.remove('on');paused=false;if(b.classList.contains('cl'))return;
+  const s=SECS.find(x=>x.id===+b.dataset.s);if(s)startRun(s,+b.dataset.f);});
+window.__openSortie=openSortie;
+{const b2=$('campAct2');if(b2)b2.remove();}
+// ---- the waypoint fires lead home too ----
 {const fb=document.createElement('button');fb.className='btn';fb.id='fHome';fb.type='button';fb.innerHTML='<b>拠点へ戻る</b><br><span>持ち物を抱えたまま野営地へ。ここからまた出撃できる</span>';
   $('fLeave').before(fb);fb.onclick=()=>{fireMenu(false);goHome();};
   const _fm=fireMenu;fireMenu=function(open){_fm(open);fb.hidden=!(SEC&&open);};}
 function goHome(){if(transit)return;transit=true;$('fade').classList.add('on');
   setTimeout(()=>{if(window.VOXFX)VOXFX.flush();__hs.clearDrops();__hs.save();__party.over=true;enterCamp();$('fade').classList.remove('on');transit=false;toast('野営地へ戻った','#ffc488');},450);}
 window.__goHome=goHome;
-// the first time a keeper falls, something stays with you for good (one per section; not gear)
-const BOONS={1:{n:'残り火の瓶',d:'回復の瓶の最大数 +1',run:x=>{x.flaskB=(x.flaskB||0)+1;}}};
-const _er=endRun;endRun=function(won,...a){const r=_er(won,...a);const H=__hs.HS,B=SEC&&BOONS[SEC.id];
+// ---- the first time a keeper falls, something stays with you for good (one per section; not gear) ----
+const _er=endRun;endRun=function(won,...a){const r=_er(won,...a);const H=__hs.HS,D=cur(),B=D&&D.boon;
   if(won&&B&&!H.x.boons.includes(SEC.id)){H.x.boons.push(SEC.id);B.run(H.x);__hs.save();
     setTimeout(()=>{$('brD').insertAdjacentHTML('afterbegin',`<p class="r3">守り手の遺したもの ─ ${B.n}：${B.d}</p><p class="em">野営地のオズに頼めば、鞄か倉庫を一度だけ広げられるようになった</p>`);},3700);}
   return r;};
-const _ec=enterCamp;enterCamp=function(...a){window.__dropDeep=undefined;return _ec(...a);};
+const _ec=enterCamp;enterCamp=function(...a){window.__dropDeep=undefined;if(window.__lpr&&__lpr.theme)__lpr.theme('ash');return _ec(...a);};
 }
 
 // ================= voxel bits: small cubes for hits, kills, experience and loot =================
@@ -5659,6 +5690,9 @@ const css=`
 #bCont{display:block;width:100%;margin:0 0 10px;min-height:56px;font-size:16px;color:#ffd9a0;border:1px solid #c89a50;background:rgba(40,24,10,.92);border-radius:3px;font-family:inherit}#bCont small{display:block;font-size:12px;color:#a89070}
 `;
 {const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);}
+// ---- the version, small under the title ----
+window.VERSION='v0.1.2';
+{const v=document.createElement('p');v.id='bVer';v.textContent='残火の塔 討伐 '+VERSION;v.style.cssText='margin:14px 0 0;text-align:center;font-size:11px;letter-spacing:.2em;color:#6a5e4e';$('bTitle').querySelector('.bx').appendChild(v);}
 // ---- the run, kept in this browser so a closed app picks up where it was ----
 const KEY='ashveil_hunt_run';
 const atRun=()=>SEC&&!CAMP&&!__party.over&&!player.dead&&level>=1;
@@ -5683,6 +5717,38 @@ const _rp=renderPick;renderPick=function(...a){const r=_rp(...a);titleBtn();retu
 const sh=document.createElement('div');sh.id='gemSheet';sh.innerHTML='<h4></h4><div class="hint"></div><div class="ls"></div><button type="button" class="cl">やめる</button>';document.body.appendChild(sh);
 sh.querySelector('.cl').onclick=()=>window.__gemSheetClose&&__gemSheetClose();
 window.__gemSheet={el:sh,open(t,h,html,onpick){sh.querySelector('h4').textContent=t;sh.querySelector('.hint').textContent=h;const ls=sh.querySelector('.ls');ls.innerHTML=html;ls.onclick=e=>{const b=e.target.closest('button');if(b)onpick(+b.dataset.k);};sh.classList.add('on');},close(){sh.classList.remove('on');}};
+}
+
+// ================= 沈黙の聖堂層 (section 2) — work in progress, hidden until ready =================
+{
+const S2={id:2,n:'沈黙の聖堂層',floors:5,keeper:'vermina',kn:'無音の聖女ヴェルミナ',alvl:[8,9,10,11,12,14],wp:[3,5],d:'青く冷えた聖堂と鐘楼。'};
+SECS.push(S2);
+// ---- who lives here (first pass: the section-1 dead, gone cold) ----
+const T=(base,o)=>Object.assign({},ETYPES[base],o);
+const cold=(c,k=1)=>{for(const m of c.mats){m.uniforms.uColor.value.multiply(new THREE.Color(.72*k,.86*k,1.08*k));m.userData.e+=.06;}return c;};
+ETYPES.frostskel=T('skel',{name:'霜の骸',make:()=>cold(ETYPES.skel.make()),hp:110});
+ETYPES.frostcrawl=T('crawler',{name:'凍え這う骸',make:()=>cold(ETYPES.crawler.make(),.95),hp:60});
+ETYPES.choir=T('shaman',{name:'聖歌の亡霊',make:()=>cold(ETYPES.shaman.make(),1.1),hp:70});
+ETYPES.wardskel=T('shield',{name:'聖堂の番人',make:()=>cold(ETYPES.shield.make()),hp:120});
+ETYPES.frostarch=T('archer',{name:'霜の射手',make:()=>cold(ETYPES.archer.make()),hp:66});
+ETYPES.choir.small=false;ETYPES.frostcrawl.small=true;ETYPES.wardskel.sturdy=true;
+Object.assign(XPV,{frostskel:12,frostcrawl:8,choir:14,wardskel:16,frostarch:12});
+Object.assign(FOE_N,{frostskel:'霜の骸',frostcrawl:'凍え這う骸',choir:'聖歌の亡霊',wardskel:'聖堂の番人',frostarch:'霜の射手'});
+// placeholder keeper until she is built
+if(!ETYPES.vermina){ETYPES.vermina=Object.assign({},ETYPES.zalvos,{name:'無音の聖女ヴェルミナ'});XPV.vermina=480;FOE_N.vermina='無音の聖女ヴェルミナ';}
+// ---- the look: cold blue stone, polished slabs, blue flames ----
+const LOOK={pal:{tint:[.8,.92,1.14],marble:[.33,.27],rug:[.1,.15,.34],rugB:[.7,.74,.84],frost:[.92,1,1.18]},hemi:[0x8a9ac8,0x10141c,.44],sun:0xc4d4ff,lt:[.5,.72,1.3]};
+window.__secDef(2,{ready:false,seed:0x5E1E7C2B,lvk:[1,2.6,3.0,3.5,4.1,4.7,4.5],bossHp:8000,deep:lv=>lv>=4,theme:'chapel',look:LOOK,
+  roles:{
+    1:{pool:[['frostskel',30],['frostcrawl',22],['wardskel',8]],n:[4,5],el:.1},
+    2:{pool:[['frostskel',22],['frostcrawl',16],['frostarch',14],['wardskel',12],['choir',8]],n:[4,6],el:.15,chests:2,treasure:true},
+    3:{pool:[['frostskel',20],['frostcrawl',14],['frostarch',12],['wardskel',14],['choir',12]],n:[5,6],el:.25,elite:true},
+    4:{pool:[['frostskel',20],['frostcrawl',18],['wardskel',18],['choir',10]],n:[5,7],el:.25,traps:true},
+    5:{pool:[['frostskel',18],['frostcrawl',12],['frostarch',12],['wardskel',14],['choir',14]],n:[6,8],el:.45,elite:true,wave:true}},
+  elites:['wardskel','frostskel','frostcrawl'],cap:{frostarch:2,choir:1},capUp:{choir:2},
+  // rows of pews where you arrive, and in the treasure rooms
+  extras:(lv)=>{for(const r of ROOMS.filter(r=>r.type==='start'||r.type==='treasure'))if(r.x1-r.x0>=9&&r.z1-r.z0>=7)pews(r);},
+  boon:{n:'聖堂の静寂',d:'与えるダメージ +10%',run:x=>{x.dmgB=(x.dmgB||0)+.1;}}});
 }
 
 // ================= item thumbnails (rendered once per item look, cached) + the richer HUD =================
