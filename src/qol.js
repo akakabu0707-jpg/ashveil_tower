@@ -30,6 +30,12 @@ const css=`
 #gemSheet .ls button img{width:34px;height:34px;image-rendering:pixelated;flex:0 0 auto}#gemSheet .ls button b{display:block;font-weight:400;font-size:15px}#gemSheet .ls button small{display:block;font-size:12.5px;color:#a89a80;line-height:1.4}
 #gemSheet .ls .x{border-color:#6a3a2a;color:#f0b0a0;justify-content:center}#gemSheet .ls p{font-size:13.5px;color:#8a7f6c}
 #gemSheet .cl{margin-top:8px;min-height:54px;font-size:15px;background:rgba(30,22,16,.95);color:#eadcc4;border:1px solid #6a5238;border-radius:4px;font-family:inherit}
+/* the action buttons hug the bottom-right edges, leaving the middle of the screen for tapping attacks:
+   the right edge holds (bottom up) the flask, art 1, art 2; the ult sits left of the flask along the bottom */
+#flask{right:max(12px,env(safe-area-inset-right))!important;bottom:max(16px,env(safe-area-inset-bottom))!important}
+#artBtn{right:max(12px,env(safe-area-inset-right))!important;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 90px)!important}
+#art2Btn{right:calc(max(12px,env(safe-area-inset-right)) + 5px)!important;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 180px)!important;width:66px!important;height:66px!important}
+#ultBtn{right:calc(max(12px,env(safe-area-inset-right)) + 92px)!important;bottom:max(16px,env(safe-area-inset-bottom))!important}
 #bCont{display:block;width:100%;margin:0 0 10px;min-height:56px;font-size:16px;color:#ffd9a0;border:1px solid #c89a50;background:rgba(40,24,10,.92);border-radius:3px;font-family:inherit}#bCont small{display:block;font-size:12px;color:#a89070}
 `;
 {const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);}

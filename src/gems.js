@@ -128,7 +128,7 @@ b2.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();A2=
 b1.addEventListener('pointerdown',()=>{A2=false;});
 function hud(){const A=ARTS.gem2;b2.classList.toggle('none',!A||!!CAMP);if(!A)return;
   const cf=cd2>0?Math.min(1,cd2/A.cd):0;$('a2Name').textContent=A.n;$('a2Cd').textContent='';$('a2Cv').style.height=(cf*100).toFixed(1)+'%';
-  const v=cf>0?String(Math.ceil(cd2)):'';const ic=$('a2Ic');if(ic.dataset.v!==v){ic.dataset.v=v;ic.innerHTML=v?`<b class="cdn">${v}</b>`:(typeof bico==='function'?bico('art'):'');}
+  const v=cf>0?String(Math.ceil(cd2)):'';const ic=$('a2Ic');if(ic.dataset.v!==v||(!v&&!ic.querySelector('svg')&&$('aIc').querySelector('svg'))){ic.dataset.v=v;ic.innerHTML=v?`<b class="cdn">${v}</b>`:($('aIc').querySelector('svg')?$('aIc').innerHTML:ic.innerHTML);}
   b2.classList.toggle('cool',cf>0);b2.disabled=cf>0;}
 let last=performance.now();const _vt=window.__vfxTick;
 window.__vfxTick=function(){const t=performance.now(),dt=Math.min(.05,(t-last)/1000);last=t;if(_vt)_vt();
