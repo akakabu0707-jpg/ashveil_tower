@@ -1,4 +1,4 @@
-// ================= 沈黙の聖堂層 (section 2) — work in progress, hidden until ready =================
+// ================= 沈黙の聖堂層 (section 2): opens once the first keeper has fallen =================
 {
 const S2={id:2,n:'沈黙の聖堂層',floors:5,keeper:'vermina',kn:'無音の聖女ヴェルミナ',alvl:[8,9,10,11,12,14],wp:[3,5],d:'青く冷えた聖堂と鐘楼。'};
 SECS.push(S2);
@@ -32,7 +32,7 @@ Object.assign(FOE_N,{frostskel:'凍えた骸',frostcrawl:'凍え這う骸',nun:'
 
 // ---- the look: cold blue stone, polished slabs, blue flames ----
 const LOOK={pal:{tint:[.8,.92,1.14],marble:[.33,.27],rug:[.1,.15,.34],rugB:[.7,.74,.84],frost:[.92,1,1.18]},hemi:[0x8a9ac8,0x10141c,.44],sun:0xc4d4ff,lt:[.5,.72,1.3],flame:[.5,.75,1.3]};
-window.__secDef(2,{ready:false,seed:0x5E1E7C2B,lvk:[1,2.6,3.0,3.5,4.1,4.7,4.5],bossHp:8000,deep:lv=>lv>=4,theme:'chapel',look:LOOK,
+window.__secDef(2,{ready:true,seed:0x5E1E7C2B,lvk:[1,2.6,3.0,3.5,4.1,4.7,4.5],bossHp:8000,deep:lv=>lv>=4,theme:'chapel',look:LOOK,
   roles:{
     1:{pool:[['frostskel',30],['frostcrawl',22],['nun',10]],n:[4,5],el:.1},
     2:{pool:[['frostskel',22],['frostcrawl',16],['nun',14],['choir',10],['bell',6]],n:[4,6],el:.15,chests:2,treasure:true},
