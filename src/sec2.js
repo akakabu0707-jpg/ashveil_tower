@@ -55,3 +55,10 @@ window.__secDef(2,{ready:false,seed:0x5E1E7C2B,lvk:[1,2.6,3.0,3.5,4.1,4.7,4.5],b
 
 // cold air: motes drifting down around you while you are in this section
 setInterval(()=>{if(!SEC||SEC.id!==2||paused||!window.VOXFX)return;for(let i=0;i<2;i++)VOXFX.mote(camPos.x+rnd(-7,7),rnd(3,5),camPos.z+rnd(-7,7),[.75,.85,1.1]);},120);
+
+// the saint's relics at work
+{const has=id=>Object.values(__hs.HS.eq).some(it=>it&&it.uq===id&&!it.unid);
+ const _k=__hs.onKill;__hs.onKill=function(e){_k.call(__hs,e);
+   if(has('silsword'))for(const o of enemies){if(o.dead||o===e)continue;if(Math.hypot(o.x-e.x,o.z-e.z)<2.6){o.chillT=Math.max(o.chillT||0,3);if(window.VOXFX)VOXFX.puff(o.x,1,o.z,[.7,.9,1.2],6);}}
+   if(has('bellring')&&player.artCd>0)player.artCd=Math.max(0,player.artCd-.5);};
+ const _d=__hs.onDodgeMarked;__hs.onDodgeMarked=function(...a){if(_d)_d.apply(__hs,a);if(has('veilhood')&&!player.dead){player.hp=Math.min(player.max,player.hp+player.max*.08);if(window.VOXFX)VOXFX.puff(player.x,1.2,player.z,[.85,.92,1.2],12);}};}

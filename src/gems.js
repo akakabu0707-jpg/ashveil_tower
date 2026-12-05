@@ -8,15 +8,23 @@ const H=__hs.HS;
 const CL=window.__heroClips||{};
 Object.assign(ARTP.spin,{clip:CL.SPIN||CL.GS1});Object.assign(ARTP.slam,{clip:CL.GS3});Object.assign(ARTP.lunge,{clip:CL.FANG});
 Object.assign(ARTP.double,{clip:CL.GS2});Object.assign(ARTP.back,{clip:CL.GS2});
-const ACT={pierce:'穿突',spin:'回転斬り',slam:'叩きつけ',lunge:'突進突き',double:'二段斬り',back:'飛び退き斬り'};
-const COND={roll:{n:'転がる時',d:'ローリングした時',cd:1},hurt:{n:'受けた時',d:'攻撃を受けた時',cd:1.5},kill:{n:'倒した時',d:'敵を倒した時',cd:.3},
+const ACT={pierce:'穿突',spin:'回転斬り',slam:'叩きつけ',lunge:'突進突き',double:'二段斬り',back:'飛び退き斬り',bellstrike:'聖鐘の一打',procession:'白き行列'};
+const ACTSEC={bellstrike:2,procession:2};
+ARTS.bellstrike={n:'聖鐘の一打',d:'大きく振りかぶって床を打ち、鐘の音のような輪が三重に広がる',st:0,cd:12};
+ARTP.bellstrike={...ARTP.slam,wind:.6,rec:.7,mult:2.4,quake:2.6,clip:CL.GS3};
+ARTS.procession={n:'白き行列',d:'前へ振り抜くと、白い斬撃が三列になって進む',st:0,cd:9};
+ARTP.procession={...ARTP.pierce,mult:1.3,clip:CL.GS2,seek:0};
+const COND={hit:{n:'当てた時',d:'通常攻撃を当てた時',cd:.35},roll:{n:'転がる時',d:'ローリングした時',cd:1},hurt:{n:'受けた時',d:'攻撃を受けた時',cd:1.5},kill:{n:'倒した時',d:'敵を倒した時',cd:.3},
   third:{n:'三段目',d:'連撃の三段目で',cd:.6},art:{n:'戦技の時',d:'戦技を放った時',cd:.2},low:{n:'瀕死の時',d:'HPが35%を切った時（40秒に一度）',cd:40}};
 const EFF={ring:{n:'炎の輪',d:'炎の輪が広がる',r:[50,90],c:[1,.55,.15],R:2.2},bone:{n:'骨の突き上げ',d:'周りに骨が突き出す',r:[70,120],c:[.9,.86,.74],R:2.4},
   ash:{n:'灰の爆ぜ',d:'灰が弾ける',r:[50,90],c:[.75,.7,.66],R:1.8},slash:{n:'飛ぶ斬撃',d:'前へ斬撃が飛ぶ',r:[70,120],c:[.85,.9,1]},
   gale:{n:'旋風',d:'周りを風が薙ぐ',r:[40,75],c:[.7,1,.85],R:2.6},ember:{n:'熾火の弾',d:'近くの敵へ熾火が飛ぶ',r:[55,95],c:[1,.45,.1]},
-  heal:{n:'灯の癒し',d:'HPが戻る',r:[3,8],c:[1,.85,.45],heal:true}};
+  heal:{n:'灯の癒し',d:'HPが戻る',r:[3,8],c:[1,.85,.45],heal:true},
+  drain:{n:'吸い取る霜',d:'HPがわずかに戻る',r:[1,3],c:[.7,.9,1.2],heal:true},
+  chill:{n:'凍える吐息',d:'周りの敵が凍えて鈍る',r:[20,45],c:[.7,.88,1.25],R:2.4,chill:true}};
+const EFFSEC={drain:2,chill:2},CONDSEC={hit:2};
 // not every pairing makes sense: what each condition can draw
-const PAIR={roll:['ring','ash','gale','ember'],hurt:['bone','ring','gale','ash'],kill:['ash','bone','ember','heal'],
+const PAIR={hit:['drain','chill'],roll:['ring','ash','gale','ember','chill'],hurt:['bone','ring','gale','ash','chill'],kill:['ash','bone','ember','heal','drain'],
   third:['slash','gale','bone'],art:['gale','slash','ember','ring'],low:['heal','ring','gale']};
 const SUP={amp:{n:'増幅',r:[25,55],d:v=>`威力 +${v}%`},haste:{n:'迅速',r:[20,40],d:v=>`再使用 -${v}%`},wide:{n:'広域',r:[20,50],d:v=>`範囲・届く距離 +${v}%`},
   fire:{n:'炎化',r:[15,35],d:v=>`燃やす、威力 +${v}%`},split:{n:'分裂',r:[40,70],d:v=>`三方向へ衝撃波（${v}%）`},echo:{n:'残響',r:[40,75],d:v=>`少し遅れてもう一度（${v}%）`},
@@ -26,16 +34,17 @@ const kindOf=g=>g.a?'a':g.t?'t':'s';
 const kindName=g=>g.a?'戦技石':g.t?'発動石':'補助石';
 const gTitle=g=>g.a?ACT[g.id]:g.t?`${EFF[g.e].n}／${COND[g.c].n}`:SUP[g.id].n;
 const gName=g=>`${kindName(g)}「${gTitle(g)}」`;
-const effV=g=>EFF[g.e].heal&&g.c==='low'?g.v*4:g.v;
+const effV=g=>g.e==='heal'&&g.c==='low'?g.v*4:g.v;
 const gDesc=g=>g.a?`${ARTS[g.id].d}（威力 ${g.v}%）`:g.t?`${COND[g.c].d}、${EFF[g.e].d}（${EFF[g.e].heal?'HP '+effV(g)+'%':'威力 '+g.v+'%'}）`:SUP[g.id].d(g.v);
 const lines=g=>[['mod',gDesc(g)],['lore',g.a?'装備の穴にはめると、ボタンで使える（装備の左から2つまで）':g.t?'装備の穴にはめると、条件がそろった時に勝手に出る':'つながった穴の石に効く']];
 const ORDER=['weapon','head','body','legs','shield'];
 // ---- making stones ----
 const R=(a,b)=>a+Math.random()*(b-a);
 const uid=()=>Date.now()+Math.random();
+const secNow=()=>typeof SEC!=='undefined'&&SEC?SEC.id:1;const okS=(T,k)=>(T[k]||1)<=secNow();
 function roll(){const r=Math.random(),q=Math.random(),val=rg=>Math.round(rg[0]+(rg[1]-rg[0])*q);let g;
-  if(r<.3)g={a:1,id:pick(Object.keys(ACT)),v:Math.round(85+40*q)};
-  else if(r<.6){const c=pick(Object.keys(PAIR)),e=pick(PAIR[c]);g={t:1,c,e,v:val(EFF[e].r)};}
+  if(r<.3)g={a:1,id:pick(Object.keys(ACT).filter(k=>okS(ACTSEC,k))),v:Math.round(85+40*q)};
+  else if(r<.6){const c=pick(Object.keys(PAIR).filter(k=>okS(CONDSEC,k))),e=pick(PAIR[c].filter(k=>okS(EFFSEC,k)));g={t:1,c,e,v:val(EFF[e].r)};}
   else{const id=pick(Object.keys(SUP));g={id,v:val(SUP[id].r)};}
   return Object.assign(g,{uid:uid(),kind:'gem',rar:q>.85?2:1,ilvl:1,mods:[]});}
 // ---- sockets and links ----
@@ -48,7 +57,7 @@ function groups(it){const G=[];let cur=[];for(let i=0;i<(it.so||0);i++){cur.push
 function gemBack(it){if(!it.gems)return;for(const g of it.gems)if(g)H.inv.push(g);it.gems=Array(it.so||0).fill(null);}
 const sockStr=it=>{if(!it.so)return'';let s='';for(let i=0;i<it.so;i++){const g=it.gems&&it.gems[i];s+=g?'◆':'◇';if(i<it.so-1)s+=it.ln&&it.ln[i]?'─':' ';}return s;};
 // ---- reading the gear ----
-let BTN=[],TRIG=[],ROLE=new Map(),FXS={};
+let BTN=[],TRIG=[],ROLE=new Map(),FXS={},BASEOF={};
 const fxOf=sups=>{const f={};for(const g of sups)f[g.id]=(f[g.id]||0)+g.v;return f;};
 function scan(){BTN=[];const old=TRIG;TRIG=[];ROLE=new Map();
   for(const s of ORDER){const it=H.eq[s];if(!it||!it.gems)continue;
@@ -62,7 +71,7 @@ const cdK=fx=>Math.max(.3,1-(fx.haste||0)/100);
 function mkArt(key,id,fx,pw){const B=ARTP[id],A=ARTS[id],P={...B};
   P.mult=(B.mult||1)*mulOf(fx)*(pw||100)/100;if(fx.haste){P.wind=B.wind*(1-fx.haste/200);P.rec=B.rec*(1-fx.haste/200);}
   if(fx.wide){P.reach=(B.reach||1.3)*W(fx)+.2;P.arc=Math.min(7,(B.arc||1)*W(fx));if(B.quake)P.quake=B.quake*W(fx);if(B.seek)P.seek=B.seek*W(fx);}
-  const n=Object.keys(fx).length;ARTP[key]=P;ARTS[key]={...A,n:A.n+(n?'＋'+n:''),cd:A.cd*cdK(fx)};FXS[key]=fx;}
+  BASEOF[key]=id;const n=Object.keys(fx).length;ARTP[key]=P;ARTS[key]={...A,n:A.n+(n?'＋'+n:''),cd:A.cd*cdK(fx)};FXS[key]=fx;}
 function gemApply(w){scan();const base=w.art;
   if(BTN[0])mkArt('gem1',BTN[0].id,BTN[0].fx,BTN[0].g.v);else if(base&&ARTP[base])mkArt('gem1',base,{},100);
   if(BTN[1])mkArt('gem2',BTN[1].id,BTN[1].fx,BTN[1].g.v);else{delete ARTS.gem2;delete ARTP.gem2;}
@@ -74,7 +83,7 @@ function perHit(e,fx){if(!fx||!e)return;
   if(fx.fire){e.burnT=Math.max(e.burnT||0,4);if(window.VOXFX)for(let i=0;i<6;i++)VOXFX.spark(e.x,R(.3,1.4),e.z,[1,R(.4,.7),.15]);}
   if(fx.leech&&!player.dead)player.hp=Math.min(player.max,player.hp+player.max*fx.leech/1000);
   if(fx.shock&&!fx._sub){const x=e.x,z=e.z,d=BASE()*fx.shock/100;setTimeout(()=>area(x,z,1.5,d,{_sub:1},[1,.9,.4]),120);}}
-const _oh=onHitFx;onHitFx=function(e,isArt){_oh(e,isArt);if(isArt&&CUR)perHit(e,CUR);};
+const _oh=onHitFx;onHitFx=function(e,isArt){_oh(e,isArt);if(isArt&&CUR)perHit(e,CUR);if(!isArt&&e&&TRIG.length)fire('hit',{x:e.x,z:e.z});};
 function burst(x,z,r,col,n){if(!window.VOXFX)return;for(let i=0;i<n;i++){const a=R(0,6.28),d=Math.sqrt(Math.random())*r;VOXFX.spark(x+Math.cos(a)*d,R(.05,.5),z+Math.sin(a)*d,col);}VOXFX.puff(x,.4,z,col,Math.min(20,n/2|0));}
 function area(x,z,r,dmg,fx,col){burst(x,z,r,col,Math.round(14+r*10));
   for(const e of enemies){if(e.dead||e.state==='spawn')continue;const dx=e.x-x,dz=e.z-z,d=Math.hypot(dx,dz)||1;if(d>r+e.r)continue;damageEnemy(e,dmg,true,dx/d,dz/d);_oh(e,true);perHit(e,fx);}}
@@ -91,6 +100,7 @@ const ringSplit=(x,z,fx,col)=>{if(fx.split)for(let i=0;i<3;i++)wave(x,z,R(0,6.28
 const near=(x,z,r)=>{let b=null,bd=r;for(const e of enemies){if(e.dead||e.state==='spawn')continue;const d=Math.hypot(e.x-x,e.z-z);if(d<bd){bd=d;b=e;}}return b;};
 function effect(T,k,at){const g=T.g,E=EFF[g.e],fx=T.fx,p=player,x=at?at.x:p.x,z=at?at.z:p.z,dmg=BASE()*g.v/100*mulOf(fx)*k;
   if(E.heal){if(k===1){p.hp=Math.min(p.max,p.hp+p.max*effV(g)/100);burst(p.x,p.z,1.2,E.c,16);}return;}
+  if(E.chill){const R0=E.R*W(fx);burst(x,z,R0,E.c,30);for(const o of enemies){if(o.dead||o.state==='spawn')continue;if(Math.hypot(o.x-x,o.z-z)<R0+o.r){o.chillT=Math.max(o.chillT||0,2+g.v/15);damageEnemy(o,dmg*.4,false,0,0);}}return;}
   if(E.R){area(x,z,E.R*W(fx),dmg,fx,E.c);if(k===1)ringSplit(x,z,fx,E.c);return;}
   const tg=near(x,z,8*W(fx));if(!tg&&g.e==='ember')return false;
   const a=tg&&g.e==='ember'?Math.atan2(tg.x-x,tg.z-z):at&&tg?Math.atan2(tg.x-x,tg.z-z):p.face;
@@ -112,7 +122,11 @@ const _sa=startArt;startArt=function(){const p=player,two=A2;A2=false;if(window.
   if(p.state==='art'){cd2=p.artCd;inArt2=true;}else p.eq.weapon.art='gem1';p.artCd=c1;};
 const _ua=updArt;updArt=function(dt,vx,vz){const p=player,was=p.phase,st=p.state,key=p.eq.weapon.art;CUR=FXS[key]||null;_ua(dt,vx,vz);
   if(st==='art'&&was==='wind'&&p.phase==='act')release(p,key);if(p.state!=='art')CUR=null;};
-function release(p,key){const P=ARTP[key],fx=FXS[key]||{},base=BASE()*P.mult;
+function release(p,key){const P=ARTP[key],fx=FXS[key]||{},base=BASE()*P.mult;const bid=BASEOF[key];
+  if(bid==='bellstrike'){const x=p.x+Math.sin(p.face)*1,z=p.z+Math.cos(p.face)*1;[0,1,2].forEach(i=>setTimeout(()=>{if(player.dead)return;const r0=2.2+i*1.4;
+      for(let n=0;n<28;n++){const a=n/28*6.283;window.VOXFX&&VOXFX.spark(x+Math.cos(a)*r0,.15,z+Math.sin(a)*r0,[.85,.92,1.25]);}
+      for(const e of enemies){if(e.dead||e.state==='spawn')continue;const d=Math.hypot(e.x-x,e.z-z);if(d>r0-1.2&&d<r0+.4+e.r){window.__stg=2;damageEnemy(e,base*.45,true,(e.x-x)/(d||1),(e.z-z)/(d||1));window.__stg=0;_oh(e,true);perHit(e,fx);}}shake=Math.max(shake,.18);},120+i*180));}
+  if(bid==='procession'){for(const o of[-.35,0,.35])wave(p.x+Math.sin(p.face)*.6,p.z+Math.cos(p.face)*.6,p.face+o,base*.7,fx,[.92,.95,1.15],10,.85);}
   if(fx.fire&&window.VOXFX)for(let i=0;i<24;i++){const a=p.face+R(-1.2,1.2),d=R(.6,(P.reach||1.3)+.6);VOXFX.spark(p.x+Math.sin(a)*d,R(.2,1.2),p.z+Math.cos(a)*d,[1,R(.45,.75),.15]);}
   if(fx.split)for(const o of[-.45,0,.45])wave(p.x+Math.sin(p.face)*.8,p.z+Math.cos(p.face)*.8,p.face+o,base*fx.split/100,fx,[.82,.66,1]);
   if(fx.echo){const x=p.x,z=p.z,f=p.face,reach=(P.reach||1.3)+.4,arc=P.arc||1,q=P.quake,m=fx.echo/100;
@@ -151,7 +165,7 @@ function pixIcon(it,size){const key=(it.kind==='gem'?kindOf(it):'ring:'+(it.base
     c.globalAlpha=.25;px(7,7,'#ffffff');c.globalAlpha=1;}
   else{// a gold band, a stone set on top
     for(let y=0;y<N;y++)for(let x=0;x<N;x++){const dx=x-7.5,dy=(y-9)*1.25,r=Math.hypot(dx,dy);if(r>6.6||r<4.2)continue;const f=1+(-dx-dy)/16*.6;px(x,y,sh('#d8a848',r>5.9||r<4.8?f*.7:f));}
-    const sc=it.base==='bone'?'#2a1e1c':'#e04848';for(let y=1;y<5;y++)for(let x=6;x<10;x++){if((y===1||y===4)&&(x===6||x===9))continue;px(x,y,(it.base==='bone'&&(y===1||y===4||x===6||x===9))?'#ff8a30':sh(sc,1+(8-x-y)*.08));}px(7,2,it.base==='bone'?'#ffc060':'#ffd0d0');}
+    const sc=it.base==='bone'?'#2a1e1c':it.base==='bellr'?'#c89a48':it.base==='sapph'?'#4878e0':it.base==='topaz'?'#e0c040':it.base==='iron'?'#8a8a90':'#e04848';for(let y=1;y<5;y++)for(let x=6;x<10;x++){if((y===1||y===4)&&(x===6||x===9))continue;px(x,y,(it.base==='bone'&&(y===1||y===4||x===6||x===9))?'#ff8a30':sh(sc,1+(8-x-y)*.08));}px(7,2,it.base==='bone'?'#ffc060':'#ffd0d0');}
   return PIX[key]=cv.toDataURL();}
 setTimeout(()=>{const _th=window.__thumb;window.__thumb=function(it,size=128){if(it&&(it.kind==='gem'||it.kind==='ring'))return pixIcon(it,size);return _th?_th(it,size):'';};},0);
 // ---- sockets in the equipment screen ----

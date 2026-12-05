@@ -4,7 +4,7 @@
 for(const k of['mercA','mercB','mercC'])ARMOR[k]={...ARMOR.merc,name:'傭兵'+k.slice(-1)};
 ARMOR.rusted={name:'朽ちた鎧',cls:'plate',a:0x7a5030,b:0x2a241e,c:0x4a3a2a,fx:{},d:'錆に食われた板金とぼろ布'};
 WEAPONS.rustgs={name:'錆びた大剣',cat:'great',m:.9,d:'刃こぼれだらけの大剣'};
-ARMOR.frostmonk={name:'霜の修道騎士',cls:'plate',a:0xc8d0dc,b:0x2a3a5a,c:0x8ab8ff,fx:{},d:'凍えた聖堂を見回る修道騎士の鎧'};ARMOR.belfry={name:'鐘楼の聖騎士',cls:'plate',a:0xc8ccd4,b:0x6a4a20,c:0x9ac8ff,fx:{},d:'鐘楼を守った聖騎士の鎧。兜の上で小さな鐘が鳴らない'};WEAPONS.frostgs={name:'霜刃の大剣',cat:'great',m:1.15,d:'刃の芯まで凍りついた大剣'};WEAPONS.bellgs={name:'鐘鳴りの大剣',cat:'great',m:1.3,d:'鍔が鐘になった大剣。振っても音はしない'};ARMOR.ashwarden={name:'灰守の騎士',cls:'plate',a:0x9aa0a8,b:0x2a2a2e,c:0xff7a30,fx:{},d:'灰の回廊を守る騎士の鎧'};
+ARMOR.vermveil={name:'聖女の白い帳',cls:'plate',a:0xe0e6f0,b:0x2a4680,c:0x9ac8ff,fx:{},d:'無音の聖女の帳'};WEAPONS.silgs={name:'沈黙の聖剣',cat:'great',m:1.35,d:'聖女の帳を巻いた白い大剣'};ARMOR.frostmonk={name:'霜の修道騎士',cls:'plate',a:0xc8d0dc,b:0x2a3a5a,c:0x8ab8ff,fx:{},d:'凍えた聖堂を見回る修道騎士の鎧'};ARMOR.belfry={name:'鐘楼の聖騎士',cls:'plate',a:0xc8ccd4,b:0x6a4a20,c:0x9ac8ff,fx:{},d:'鐘楼を守った聖騎士の鎧。兜の上で小さな鐘が鳴らない'};WEAPONS.frostgs={name:'霜刃の大剣',cat:'great',m:1.15,d:'刃の芯まで凍りついた大剣'};WEAPONS.bellgs={name:'鐘鳴りの大剣',cat:'great',m:1.3,d:'鍔が鐘になった大剣。振っても音はしない'};ARMOR.ashwarden={name:'灰守の騎士',cls:'plate',a:0x9aa0a8,b:0x2a2a2e,c:0xff7a30,fx:{},d:'灰の回廊を守る騎士の鎧'};
 WEAPONS.sunclv={name:'陽喰らいの大剣',cat:'great',m:1.25,d:'ザルヴォスの黒い大剣。刃の芯が、まだ溶けている'};WEAPONS.ashgs={name:'灰守の大剣',cat:'great',m:1.1,d:'灰守の騎士が担いだ大剣'};
 ARMOR.gateknight={name:'門の銅騎士',cls:'plate',a:0xb07a40,b:0x8a2010,c:0xf0c050,fx:{},d:'塔の門を守った銅の騎士の鎧'};
 ARMOR.hollow={name:'亡者',cls:'cloth',a:0x6e5e4e,b:0x4a3e34,c:0x7a5a40,fx:{},d:'朽ちかけた布と錆びた鉄片'};

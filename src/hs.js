@@ -7,9 +7,9 @@ const WB={longsword:{n:'長剣',art:'pierce'},knightsword:{n:'騎士剣',art:'pi
   twin:{n:'双曲刀',art:'double'},warhammer:{n:'戦槌',art:'slam'},handaxe:{n:'手斧',art:'back'},greatmaul:{n:'金属の大槌',art:'slam'}};
 const AC={plate:{sets:['wander','knight','blackiron','grave'],imp:'arm',v:[22,40,28],n:['兜','鎧','脚甲']},chain:{sets:['merc','guard','exec'],imp:'arm',v:[12,24,16],imp2:'life',v2:[6,10,8],n:['鎖頭巾','鎖帷子','鎖の脚絆']},
   leather:{sets:['hunter','thief','emberp'],imp:'eva',v:[30,55,40],n:['革帽子','革鎧','革の長靴']},cloth:{sets:['pilgrim','ashpriest','rags'],imp:'st',v:[6,12,8],imp2:'ult',v2:[3,6,4],n:['頭巾','法衣','脚絆']}};
-const RINGB={iron:{n:'鉄の指輪',imp:'life',v:[8,14]},ruby:{n:'紅玉の指輪',imp:'fire',v:[2,4]},sapph:{n:'青玉の指輪',imp:'cold',v:[2,4]},topaz:{n:'黄玉の指輪',imp:'light',v:[1,6]},bone:{n:'骨の指輪',imp:'crit',v:[1,1.5]}};
+const RINGB={iron:{n:'鉄の指輪',imp:'life',v:[8,14]},ruby:{n:'紅玉の指輪',imp:'fire',v:[2,4]},sapph:{n:'青玉の指輪',imp:'cold',v:[2,4]},topaz:{n:'黄玉の指輪',imp:'light',v:[1,6]},bone:{n:'骨の指輪',imp:'crit',v:[1,1.5]},bellr:{n:'鐘の指輪',imp:'cold',v:[3,5]}};
 window.__hsBases={WB,AC};AC.plate.v=[22,40,28,18];AC.plate.n=['兜','鎧','脚甲','盾'];AC.plate.sets=['rusted','gateknight','ashwarden'];
-WB.rustgs={n:'錆びた大剣',art:'slam'};WB.frostgs={n:'霜刃の大剣',art:'pierce'};WB.bellgs={n:'鐘鳴りの大剣',art:'slam'};WB.sunclv={n:'黒陽の大剣',art:'slam'};WB.ashgs={n:'灰守の大剣',art:'slam'};WB.embersword={n:'残火の大剣',art:'slam'};
+WB.rustgs={n:'錆びた大剣',art:'slam'};WB.silgs={n:'帳の大剣',art:'pierce'};WB.frostgs={n:'霜刃の大剣',art:'pierce'};WB.bellgs={n:'鐘鳴りの大剣',art:'slam'};WB.sunclv={n:'黒陽の大剣',art:'slam'};WB.ashgs={n:'灰守の大剣',art:'slam'};WB.embersword={n:'残火の大剣',art:'slam'};
 var DROPW=['rustgs','embersword','ashgs','greatsword'];WB.rustsword={n:'錆びた直剣',art:'pierce'};AC.cloth.sets.push('hollow');
 const SLOTN={weapon:'武器',head:'頭',body:'胴',legs:'脚',shield:'盾',ring:'指輪'};
 // ---------- modifiers: [item level needed, min, max] per tier, best last ----------
@@ -42,6 +42,9 @@ const okOn=(m,it)=>{const o=MOD[m].on;return it.kind==='weapon'?o.includes('w'):
 const UNIQ={
   sunbone:{n:'陽喰らいの大剣',kind:'weapon',base:'sunclv',mods:[['pinc',60,80],['aspd',-5,-5]],sp:'kill_spikes',spt:'敵を倒すと、その場に灼けた骨の杭が生える（武器ダメージの80%）',lore:'落ちてきた陽を、ザルヴォスはこの剣で割り、喰らった。'},
   bonecrown:{n:'黒陽の冠',kind:'armor',slot:'head',set:'ashwarden',cls:'plate',mods:[['life',40,60],['mred',15,15]],sp:'dodge_ult',spt:'予告のある大技をローリングでかわすと、ウルトが10%溜まる',lore:'まだ温かい。かぶった者の頭の奥で、何かが燃え続けている。'},
+  silsword:{sec:2,n:'沈黙の聖剣',kind:'weapon',base:'silgs',mods:[['pinc',55,75],['crit',3,4]],sp:'kill_freeze',spt:'敵を倒すと、周りの敵が凍えて鈍る',lore:'鞘の代わりに、聖女の帳が巻かれている。抜いても、音はしない。'},
+  veilhood:{sec:2,n:'聖女の白い帳',kind:'armor',slot:'head',set:'vermveil',cls:'plate',mods:[['life',50,70],['ured',10,15]],sp:'dodge_heal',spt:'予告のある大技をローリングでかわすと、HPが8%戻る',lore:'かぶると、自分の足音まで聞こえなくなる。'},
+  bellring:{sec:2,n:'鳴らずの鐘の指輪',kind:'ring',base:'bellr',mods:[['artd',15,25],['cold',4,6]],sp:'kill_art',spt:'敵を倒すと、戦技の待ち時間が0.5秒縮む',lore:'振っても鳴らない。それでも、指に嵌めた者だけには聞こえるという。'},
   gravering:{n:'蝕の指輪',kind:'ring',base:'bone',mods:[['crit',3,3],['cmult',20,30]],sp:'crit_heal',spt:'クリティカルを与えるとHPを2%回復',lore:'覗きこむと、黒い円の縁だけが光っている。'}};
 // ---------- rolling ----------
 const r1=(a,b,dec)=>dec?Math.round(rnd(a,b)*10)/10:Math.round(rnd(a,b));
@@ -67,6 +70,7 @@ function rollAs(it,rar){it.rar=rar;it.mods=[];if(rar===0){delete it.name;return 
 function nameIt(it){if(it.rar===1){const p=it.mods.find(m=>MOD[m.k].p),s=it.mods.find(m=>!MOD[m.k].p);it.name=(p?MOD[p.k].pre[p.t]:'')+baseName(it)+(s?'《'+MOD[s.k].suf[s.t].replace(/^の/,'')+'》':'');}
   else if(it.rar===2&&!it.name)it.name=rareName(it);}
 function makeItem(ilvl,rar,kind){kind=kind||pick(['weapon','weapon','armor','armor','armor','ring']);const it=baseItem(kind,ilvl);return rollAs(it,rar);}
+const uqPool=()=>{const sid=typeof SEC!=='undefined'&&SEC?SEC.id:1;const L=Object.keys(UNIQ).filter(k=>(UNIQ[k].sec||1)===sid);return L.length?L:Object.keys(UNIQ);};
 function makeUnique(id,ilvl){const U=UNIQ[id];const it={uid:UID++,kind:U.kind,ilvl,rar:3,uq:id,name:U.n,mods:U.mods.map(([k,a,b])=>({k,t:9,v:r1(a,b,MOD[k].dec)}))};
   if(U.kind==='weapon'){it.base=U.base;it.art=WB[U.base].art;}else if(U.kind==='ring'){it.base=U.base;const B=RINGB[U.base];it.imp={k:B.imp,v:B.v[1]};}
   else{it.slot=U.slot;it.cls=U.cls;it.set=U.set;const A=AC[U.cls],si=ASL.indexOf(U.slot);it.imp={k:A.imp,v:Math.round(A.v[si]*(1+ilvl/40))};}
@@ -154,9 +158,9 @@ function okiDrop(x,z,n){return;for(let i=0;i<n;i++)setTimeout(()=>{HS.mat.oki++;
 let DROPS=[],GOT=[];
 function dropFrom(e){const lv=HS.alvl,items=[];
   if(e.T.boss){okiDrop(e.x,e.z,3);items.push(makeItem(lv+1,rollRarity([0,70,28,2])));for(let i=0;i<2;i++){const r=rollRarity(DROPT.boss.w);items.push(makeItem(lv+1,r));}
-    if(Math.random()<.08){const ks=Object.keys(UNIQ);items.push(makeUnique(pick(ks),lv));}}
+    if(Math.random()<.08){items.push(makeUnique(pick(uqPool()),lv));}}
   else{if(e.elite||Math.random()<.07)okiDrop(e.x,e.z,1);}
-  if(!e.T.boss&&Math.random()<DROPT.mob.p*(e.elite?4:1)){const r=rollRarity(DROPT.mob.w);items.push(r===3?makeUnique(pick(Object.keys(UNIQ)),lv):makeItem(lv,r));}
+  if(!e.T.boss&&Math.random()<DROPT.mob.p*(e.elite?4:1)){const r=rollRarity(DROPT.mob.w);items.push(r===3?makeUnique(pick(uqPool()),lv):makeItem(lv,r));}
   items.forEach((it0,i)=>{const it=found(it0);const a=rnd(0,6.28),d=rnd(.4,1.4)+(e.T.boss?1:0);spawnDrop(it,e.x+Math.cos(a)*d,e.z+Math.sin(a)*d,i*.25,e.x,e.z);});}
 function spawnDrop(it,x,z,delay,ox,oz){const el=document.createElement('div');el.className='hsDrop r'+seenRar(it);el.textContent=fullName(it);document.body.appendChild(el);
   const m=window.VOXFX?VOXFX.itemModel(it):new THREE.Group();m.visible=false;objScene.add(m);
@@ -301,7 +305,7 @@ try{if(!localStorage.getItem('ashveil_v3')){localStorage.setItem('ashveil_v3','1
 window.__wipeSave=()=>{try{localStorage.removeItem(KEY);localStorage.removeItem('ashveil_gk');localStorage.removeItem('ashveil_aw');localStorage.removeItem('ashveil_v2');localStorage.removeItem('ashveil_aws');localStorage.removeItem('ashveil_v3');localStorage.removeItem('ashveil_gem1');localStorage.removeItem('ashveil_gem2');}catch(e){}location.reload();};
 giveLoot=function(x,z,mul=1){const lv=HS.alvl;if(!atBase())okiDrop(x,z,mul>=2?2:1);let n=1,w=[45,46,8,1];
   if(mul>=2){n=2;w=[15,62,21,2];}else if(mul<1){w=[0,82,16,2];}
-  for(let i=0;i<n;i++){const r=rollRarity(w);const it=found(r===3?makeUnique(pick(Object.keys(UNIQ)),lv):makeItem(lv+(mul>=1?1:0),r));const a=rnd(0,6.28);spawnDrop(it,x+Math.cos(a)*.8,z+Math.sin(a)*.8,i*.25,x,z);}};
+  for(let i=0;i<n;i++){const r=rollRarity(w);const it=found(r===3?makeUnique(pick(uqPool()),lv):makeItem(lv+(mul>=1?1:0),r));const a=rnd(0,6.28);spawnDrop(it,x+Math.cos(a)*.8,z+Math.sin(a)*.8,i*.25,x,z);}};
 function deathLoss(){const U=HS.inv.filter(it=>it.unid);let n=Math.floor(U.length/2);const out={items:n,oki:0};
   while(n-->0){const i=Math.random()*U.length|0;const it=U.splice(i,1)[0];HS.inv.splice(HS.inv.indexOf(it),1);}HS.mat.oki-=out.oki;save();return out;}
 Object.assign(api,{seek,seenRar,identify,drops:()=>DROPS,deathLoss,apply,openInv,clearDrops,dropFrom,makeItem,makeUnique,statsOf,dpsOf,lines,fullName,RAR,HS,resetGot(){GOT=[];},setArea(l){HS.alvl=l;},save});Object.defineProperty(api,'got',{get:()=>GOT});
