@@ -5532,13 +5532,23 @@ function gemUI(d,it,refresh){if(!it||it.unid||!it.so)return;scan();
   for(let i=0;i<it.so;i++){const g=gs[i],b=document.createElement('button');b.type='button';const role=g&&ROLE.get(g);
     b.className=(g?kindOf(g):'e')+(role&&role.startsWith('使われない')?' dead':'')+(PICK&&PICK.it===it&&PICK.i===i?' on':'');
     b.innerHTML=g?`${esc(gTitle(g))}<small>${esc(role||kindName(g))}</small>`:`空き<small>はめる</small>`;
-    b.onclick=()=>{PICK=PICK&&PICK.it===it&&PICK.i===i?null:{it,i};refresh();};box.appendChild(b);
+    b.onclick=()=>{PICK={it,i};sheet(it,i,refresh);};box.appendChild(b);
     if(i<it.so-1){const l=document.createElement('i');l.className=it.ln[i]?'lk':'gp';box.appendChild(l);}}
-  const btn=d.querySelector('.hsbtn');if(btn)btn.before(box);else d.appendChild(box);
+  const hd=document.createElement('div');hd.className='gskh';hd.textContent='穴をタップして石をはめる（─ はつながり）';
+  const btn=d.querySelector('.hsbtn');if(btn)btn.before(box);else d.appendChild(box);box.before(hd);
   const sm=document.createElement('div');sm.className='gsum';
   sm.innerHTML=`ボタン：${[1,2].map(k=>ARTS['gem'+k]?`<b>${esc(ARTS['gem'+k].n)}</b>`:'─').join('　')}${TRIG.length?`<br>自動：${TRIG.map(T=>`<i>${esc(gTitle(T.g))}${Object.keys(T.fx).length?'＋'+Object.keys(T.fx).length:''}</i>`).join('　')}`:''}`;
-  box.after(sm);
-  if(PICK&&PICK.it===it)picker(sm,it,refresh);}
+  box.after(sm);}
+function sheet(it,i,refresh){const cur=it.gems[i],grp=groups(it).find(g=>g.includes(i))||[i];
+  const mates=grp.filter(j=>j!==i).map(j=>it.gems[j]?gTitle(it.gems[j]):`穴${j+1}（空き）`);
+  const L=k=>H.inv.map((g,j)=>[g,j]).filter(([g])=>g.kind==='gem'&&!g.unid&&kindOf(g)===k);
+  const row=(g,j)=>`<button type="button" data-k="${j}"><img src="${window.__thumb?__thumb(g,64):''}" alt=""><span><b style="color:${GC[kindOf(g)]}">${esc(gName(g))}</b><small>${esc(gDesc(g))}</small></span></button>`;
+  const sec=(k,t)=>{const l=L(k);return l.length?`<h5>${t}</h5>`+l.map(([g,j])=>row(g,j)).join(''):'';};
+  const body=sec('a','戦技石 ─ ボタンで使う（装備の左から2つまで）')+sec('t','発動石 ─ 条件がそろうと勝手に出る')+sec('s','補助石 ─ 同じ線でつながった石に効く');
+  const html=(cur?`<button type="button" class="x" data-k="-1">外す ─ ${esc(gName(cur))}</button>`:'')+(body||'<p>持ち物に石がない。石は未鑑定の包みから出る。</p>');
+  window.__gemSheetClose=()=>{PICK=null;__gemSheet.close();refresh();};
+  __gemSheet.open(`${it.kind==='weapon'?'武器':({head:'頭',body:'胴',legs:'脚',shield:'盾'}[it.slot]||'')}の穴 ${i+1}`,mates.length?`この穴は ${mates.join('・')} とつながっている`:'この穴はどこともつながっていない',html,k=>{
+    const g=k>=0?H.inv[k]:null;if(g)H.inv.splice(k,1);if(cur)H.inv.push(cur);it.gems[i]=g;PICK=null;__gemSheet.close();refresh();});}
 function picker(after,it,refresh){const i=PICK.i,cur=it.gems[i],pk=document.createElement('div');pk.className='gpk';
   const L=k=>H.inv.map((g,j)=>[g,j]).filter(([g])=>g.kind==='gem'&&!g.unid&&kindOf(g)===k);
   const sec=(k,t)=>{const l=L(k);return l.length?`<h4>${t}</h4>`+l.map(([g,j])=>`<button type="button" data-k="${j}" style="color:${GC[k]}">${esc(gName(g))}<small>${esc(gDesc(g))}</small></button>`).join(''):'';};
@@ -5605,6 +5615,67 @@ setInterval(()=>{const ok=N&&!N.talked&&!paused&&!player.dead&&Math.hypot(player
 // he is gone once you leave the floor
 const _ef=enterFloor;enterFloor=function(lv,...a){const r=_ef(lv,...a);try{place(lv);}catch(e){console.error(e);}return r;};
 const _ec=enterCamp;enterCamp=function(...a){if(N){objScene.remove(N.g);N=null;}return _ec(...a);};
+}
+
+// ================= one-handed on a train: bigger type, actions at the bottom under the thumb, and a run that survives closing the app =================
+{
+const css=`
+/* larger type */
+#toast{font-size:14.5px!important}.hsDrop{font-size:13px}#pHud{font-size:13px}
+.pb .nm{font-size:11px!important}.pb small{font-size:10.5px!important}
+.hsdet h3{font-size:16.5px}.hsdet .ty{font-size:11.5px}.hsdet p{font-size:13.5px;line-height:1.5}.l-lore{font-size:12px!important}
+.cmp{font-size:13px}.cmp small{font-size:11px}.hscap{font-size:12px}
+.hsh .lv{font-size:16px}.hsh #hsMat{font-size:12.5px}.hsinvh{font-size:12.5px}.hsinvh button{font-size:12px;min-height:34px}
+.hsc .nm{font-size:12.5px}.hsc small{font-size:10.5px}.sok{font-size:10px!important}
+.hss b{font-size:13.5px}.hss small{font-size:11px}
+.crb b{font-size:14px!important}.crb small{font-size:11.5px!important}
+#hsTabs button{font-size:13px!important;min-height:38px!important}
+/* actions live in a bar at the bottom, under the thumb */
+#hsInv{padding-bottom:calc(max(8px,env(safe-area-inset-bottom)) + 70px)}
+#hsDet .hsbtn{position:fixed;z-index:31;left:8px;right:100px;bottom:calc(max(8px,env(safe-area-inset-bottom)));margin:0;gap:6px}
+#hsDet .hsbtn button{min-height:58px;font-size:15.5px;border-width:2px}#hsDet .hsbtn small{font-size:11px}
+#hsDet .hsbtn .hsem{margin:auto 0;font-size:13px}
+#hsClose{position:fixed;z-index:31;right:8px;bottom:calc(max(8px,env(safe-area-inset-bottom)));width:84px;min-height:58px!important;font-size:15px}
+/* sockets: big, and the links plain to see */
+.gskh{margin:10px 0 2px;font-size:12px;color:#8aa898;letter-spacing:.1em}
+.gsk button{min-height:50px!important;min-width:70px!important;font-size:14px!important;padding:4px 10px!important}.gsk small{font-size:11px!important}
+.gsk .lk{width:16px!important;height:5px!important}.gsk .gp{width:12px!important}
+.gsum{font-size:13px!important;line-height:1.6!important}
+/* the stone picker: a sheet that rises from the bottom */
+#gemSheet{position:fixed;z-index:45;left:0;right:0;bottom:0;max-height:72vh;display:none;flex-direction:column;background:#0c0b09;border-top:2px solid #5a4a30;box-shadow:0 -10px 30px rgba(0,0,0,.7);padding:12px 12px calc(env(safe-area-inset-bottom) + 12px)}
+#gemSheet.on{display:flex}#gemSheet h4{margin:0 0 4px;font-weight:400;font-size:15px;color:#efe4c8}#gemSheet .hint{font-size:12.5px;color:#8a7f6c;margin-bottom:8px;line-height:1.5}
+#gemSheet .ls{overflow:auto;flex:1 1 auto}#gemSheet .ls h5{margin:10px 0 4px;font-weight:400;font-size:12.5px;letter-spacing:.15em;color:#8aa898}
+#gemSheet .ls button{display:flex;gap:10px;align-items:center;width:100%;margin:4px 0;padding:8px 10px;min-height:60px;text-align:left;background:rgba(18,16,12,.95);border:1px solid #3a3226;border-radius:4px;color:#e8dcc4;font:inherit}
+#gemSheet .ls button img{width:34px;height:34px;image-rendering:pixelated;flex:0 0 auto}#gemSheet .ls button b{display:block;font-weight:400;font-size:15px}#gemSheet .ls button small{display:block;font-size:12.5px;color:#a89a80;line-height:1.4}
+#gemSheet .ls .x{border-color:#6a3a2a;color:#f0b0a0;justify-content:center}#gemSheet .ls p{font-size:13.5px;color:#8a7f6c}
+#gemSheet .cl{margin-top:8px;min-height:54px;font-size:15px;background:rgba(30,22,16,.95);color:#eadcc4;border:1px solid #6a5238;border-radius:4px;font-family:inherit}
+#bCont{display:block;width:100%;margin:0 0 10px;min-height:56px;font-size:16px;color:#ffd9a0;border:1px solid #c89a50;background:rgba(40,24,10,.92);border-radius:3px;font-family:inherit}#bCont small{display:block;font-size:12px;color:#a89070}
+`;
+{const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);}
+// ---- the run, kept in this browser so a closed app picks up where it was ----
+const KEY='ashveil_hunt_run';
+const atRun=()=>SEC&&!CAMP&&!__party.over&&!player.dead&&level>=1;
+function snap(){if(!atRun())return;try{localStorage.setItem(KEY,JSON.stringify({sec:SEC.id,level,hp:player.hp,fl:player.flasks,ult:__party.ult||0,lv0:RUN&&RUN.lv0,t:Date.now()}));__hs.save();}catch(e){}}
+const drop=()=>{try{localStorage.removeItem(KEY);}catch(e){}};
+const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){return null;}};
+setInterval(snap,4000);
+addEventListener('visibilitychange',()=>{if(document.hidden)snap();});addEventListener('pagehide',snap);
+const _ef=enterFloor;enterFloor=function(...a){const r=_ef(...a);setTimeout(snap,300);return r;};
+const _er=endRun;endRun=function(...a){drop();return _er(...a);};
+const _ec=enterCamp;enterCamp=function(...a){drop();return _ec(...a);};
+function resume(){const d=read();if(!d)return;const sec=SECS.find(s=>s.id===d.sec);if(!sec){drop();return;}
+  $('bTitle').classList.remove('on');startRun(sec,d.level);
+  setTimeout(()=>{player.hp=Math.min(player.max,Math.max(1,d.hp||player.max));player.flasks=Math.min(player.maxFl,d.fl??player.maxFl);__party.ult=d.ult||0;if(RUN&&d.lv0)RUN.lv0=d.lv0;
+    toast(`${sec.n} ${d.level>sec.floors?'王の間':d.level+'階'}から続ける`,'#ffc488');},120);}
+function titleBtn(){const d=read(),old=$('bCont');if(old)old.remove();if(!d)return;const sec=SECS.find(s=>s.id===d.sec);if(!sec)return;
+  const b=document.createElement('button');b.id='bCont';b.type='button';b.innerHTML=`続きから<small>${sec.n}　${d.level>sec.floors?'王の間':d.level+'階'}　HP ${Math.round(d.hp)}</small>`;
+  b.onclick=resume;$('bGo').before(b);}
+titleBtn();
+const _rp=renderPick;renderPick=function(...a){const r=_rp(...a);titleBtn();return r;};
+// ---- the stone picker as a bottom sheet ----
+const sh=document.createElement('div');sh.id='gemSheet';sh.innerHTML='<h4></h4><div class="hint"></div><div class="ls"></div><button type="button" class="cl">やめる</button>';document.body.appendChild(sh);
+sh.querySelector('.cl').onclick=()=>window.__gemSheetClose&&__gemSheetClose();
+window.__gemSheet={el:sh,open(t,h,html,onpick){sh.querySelector('h4').textContent=t;sh.querySelector('.hint').textContent=h;const ls=sh.querySelector('.ls');ls.innerHTML=html;ls.onclick=e=>{const b=e.target.closest('button');if(b)onpick(+b.dataset.k);};sh.classList.add('on');},close(){sh.classList.remove('on');}};
 }
 
 // ================= item thumbnails (rendered once per item look, cached) + the richer HUD =================
