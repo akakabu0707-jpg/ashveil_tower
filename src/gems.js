@@ -90,7 +90,7 @@ const ringSplit=(x,z,fx,col)=>{if(fx.split)for(let i=0;i<3;i++)wave(x,z,R(0,6.28
 // ---- the 発動石 at work ----
 const near=(x,z,r)=>{let b=null,bd=r;for(const e of enemies){if(e.dead||e.state==='spawn')continue;const d=Math.hypot(e.x-x,e.z-z);if(d<bd){bd=d;b=e;}}return b;};
 function effect(T,k,at){const g=T.g,E=EFF[g.e],fx=T.fx,p=player,x=at?at.x:p.x,z=at?at.z:p.z,dmg=BASE()*g.v/100*mulOf(fx)*k;
-  if(E.heal){if(k===1){p.hp=Math.min(p.max,p.hp+p.max*effV(g)/100);burst(p.x,p.z,1.2,E.c,16);if(g.c==='low')toast('灯の癒し','#ffd080');}return;}
+  if(E.heal){if(k===1){p.hp=Math.min(p.max,p.hp+p.max*effV(g)/100);burst(p.x,p.z,1.2,E.c,16);}return;}
   if(E.R){area(x,z,E.R*W(fx),dmg,fx,E.c);if(k===1)ringSplit(x,z,fx,E.c);return;}
   const tg=near(x,z,8*W(fx));if(!tg&&g.e==='ember')return false;
   const a=tg&&g.e==='ember'?Math.atan2(tg.x-x,tg.z-z):at&&tg?Math.atan2(tg.x-x,tg.z-z):p.face;

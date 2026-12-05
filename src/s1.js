@@ -67,7 +67,7 @@ enterFloor=function(lv,...a){window.__tOut=false;
   if(SEC!==S1||lv<1||lv>S1.floors)return;
   seeded((SEED^Math.imul(lv,0x27d4eb2d))>>>0,()=>extras(lv));
   respawn(lv);
-  if(S1.wp.includes(lv)){const H=__hs.HS;if((H.wp||0)<lv){H.wp=lv;__hs.save();setTimeout(()=>toast(`転送点：${lv}階から出撃できるようになった`,'#ffc488'),1400);}}};
+  if(S1.wp.includes(lv)){const H=__hs.HS;if((H.x.wp||0)<lv){H.x.wp=lv;__hs.save();setTimeout(()=>toast(`転送点：${lv}階から出撃できるようになった`,'#ffc488'),1400);}}};
 // starting a run at a chosen floor
 startRun=function(sec,at){clearOz();SEC=sec;
   TITLE=true;reset();TITLE=false;$('over').classList.remove('on');TOWER=null;CURNODE=null;lastFire=0;
@@ -82,7 +82,7 @@ document.head.appendChild(st);
 const old=$('campAct2'),b2=old.cloneNode(true);old.replaceWith(b2);b2.textContent='3階から';
 const b3=document.createElement('button');b3.id='campAct3';b3.type='button';b3.className=b2.className;b3.textContent='5階から';document.body.appendChild(b3);
 [[b2,3],[b3,5]].forEach(([b,f])=>b.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();if(paused||!nearDoor())return;startRun(S1,f);}));
-setInterval(()=>{const ok=!!(CAMP&&nearDoor()&&!paused),w=__hs.HS.wp||0;b2.classList.toggle('on',ok&&w>=3);b3.classList.toggle('on',ok&&w>=5);},200);
+setInterval(()=>{const ok=!!(CAMP&&nearDoor()&&!paused),w=__hs.HS.x.wp||0;b2.classList.toggle('on',ok&&w>=3);b3.classList.toggle('on',ok&&w>=5);},200);
 // the waypoint fires lead home too
 {const fb=document.createElement('button');fb.className='btn';fb.id='fHome';fb.type='button';fb.innerHTML='<b>拠点へ戻る</b><br><span>持ち物を抱えたまま野営地へ。ここからまた出撃できる</span>';
   $('fLeave').before(fb);fb.onclick=()=>{fireMenu(false);goHome();};

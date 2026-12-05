@@ -103,8 +103,8 @@ function mateUlt(a,e){const M=MATE[a.id];const ATKS=CATS[a.c.cat][0].S;banner(`$
 // ---------- the knight's great blow ----------
 let PULT=0,DMG={};
 function dmgLog(src,d){const k=src===player?'hero':src&&src.ally?src.id:null;if(k)DMG[k]=(DMG[k]||0)+d;}
-function addPUlt(v){if(player.dead)return;const was=PULT;PULT=Math.min(100,PULT+v*(window.__hs?__hs.ultK():1));if(was<100&&PULT>=100)toast('ウルトが使える','#ffb060');}
-function useUlt(){if(PULT<100||player.dead||paused)return;PULT=0;const p=player;banner('燎原');shake=.55;hitstop=.12;
+function addPUlt(v){if(player.dead)return;const was=PULT;PULT=Math.min(100,PULT+v*(window.__hs?__hs.ultK():1));}
+function useUlt(){if(PULT<100||player.dead||paused)return;PULT=0;const p=player;shake=.55;hitstop=.12;
   const R=3.6;for(let i=0;i<60;i++){const an=i/60*6.283;addB({x:p.x,y:.4,z:p.z,vx:Math.cos(an)*7,vy:rnd(.5,2.5),vz:Math.sin(an)*7,drag:2,max:rnd(.6,.9),glyph:FXI[pick(['*','^','%'])],col:[1,rnd(.35,.7),.12]});}
   for(let k=0;k<3;k++)shock(new THREE.Vector3(p.x,.4+k*.5,p.z),[1,.5,.15],null,true);
   for(const e of enemies){if(e.dead||e.state==='spawn')continue;const dx=e.x-p.x,dz=e.z-p.z,d=Math.hypot(dx,dz);if(d-e.r<R){damageEnemy(e,weaponDmg(combos()[0])*5,true,dx/(d||1),dz/(d||1),player);e.burnT=Math.max(e.burnT||0,4);}}}

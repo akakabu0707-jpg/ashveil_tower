@@ -153,21 +153,22 @@ function ultGo(){const p=player;
   p.uLast=0;}
 __party.useUlt=ultStart;useUlt=ultStart;
 const _hv=new THREE.Vector3();
-function ultBlast(p){const x=p.x+Math.sin(p.face)*ULTP.ahead,z=p.z+Math.cos(p.face)*ULTP.ahead,R=ULTP.R;banner('燎原');shake=.5;hitstop=.1;
+function ultBlast(p){const x=p.x+Math.sin(p.face)*ULTP.ahead,z=p.z+Math.cos(p.face)*ULTP.ahead,R=ULTP.R;shake=.5;hitstop=.1;
   if(p.c.armL){p.c.armL.hand.getWorldPosition(_hv);VFX.jet(_hv,{x:Math.sin(p.face),z:Math.cos(p.face)},ULTP.ahead);}
   VFX.fireball(x,z,R);
   for(const e of enemies){if(e.dead||e.state==='spawn')continue;const dx=e.x-x,dz=e.z-z,d=Math.hypot(dx,dz);
     if(d-e.r<R){damageEnemy(e,weaponDmg(combos()[0])*5*(d<R*.5?1:.75),true,dx/(d||1),dz/(d||1),player);e.burnT=Math.max(e.burnT||0,4);onHitFx(e,true);}}}
 const _upU=updPlayer;
 updPlayer=function(dt,t,vx,vz){const p=player;ultTry(dt);
+  if(p.ultGrace>0){p.ultGrace-=dt;p.iframe=p.ultGrace>0||p.state==='roll'&&p.iframe;}
   if(p.state==='ult'&&!p.dead){const c=p.c;p.upt+=dt;const L=ULTP[p.uph],k=Math.min(1,p.upt/L);
     if(p.uph==='wind'){const ek=k*k*(3-2*k),de=ek-p.uLast;p.uLast=ek;if(p.uDash>0&&k<.8){p.x+=Math.sin(p.face)*p.uDash*de/0.9;p.z+=Math.cos(p.face)*p.uDash*de/0.9;collide(p);}
       if(Math.random()<dt*40&&c.armL){c.armL.hand.getWorldPosition(_hv);const a=rnd(0,6.28),r=rnd(.5,.9);
         VFX.P(VFX.ADD,{x:_hv.x+Math.cos(a)*r,y:_hv.y+rnd(-.3,.4),z:_hv.z+Math.sin(a)*r,vx:-Math.cos(a)*r*3.2,vy:0,vz:-Math.sin(a)*r*3.2,life:.3,s0:.22,s1:.08,f:1,c0:[1,.7,.35,.9],c1:[1,.3,.05,.5],fout:.6});
         if(Math.random()<.5)VFX.glow(_hv.x,_hv.y,_hv.z,.35+k*.4,[1,.55,.2],.12);}
       if(k>=1){p.uph='act';p.upt=0;}}
-    else if(p.uph==='act'){if(!p.uBoom&&k>=.35){p.uBoom=1;ultBlast(p);}if(k>=1){p.uph='rec';p.upt=0;p.iframe=false;}}
-    else if(k>=1){p.state='free';p.uBoom=0;p.combo=0;}
+    else if(p.uph==='act'){if(!p.uBoom&&k>=.35){p.uBoom=1;ultBlast(p);}if(k>=1){p.uph='rec';p.upt=0;}}
+    else if(k>=1){p.state='free';p.uBoom=0;p.combo=0;p.ultGrace=.35;}
     place(p,false,dt,t);return;}
   return _upU(dt,t,vx,vz);};
 
