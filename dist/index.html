@@ -5041,7 +5041,7 @@ getRec=()=>({});bumpRec=f=>({});openTower=()=>{};
 const SECS=[{id:1,n:'灰の回廊',floors:3,keeper:'zalvos',kn:'陽喰らいのザルヴォス',alvl:[3,5,7,9],d:'塔の最初の区間。骨と灰の廊下が続く。最奥に陽喰らいのザルヴォス'}];
 let SEC=null,RUN=null;window.__atBase=()=>!SEC;
 window.__sec={isBoss:lv=>!!(SEC&&lv===SEC.floors+1)};
-function renderPick(){const p=__hs.HS;$('bLv').textContent=`Lv ${p.lv}${p.clears?`　踏破 ${p.clears} 回`:''}`;}
+function renderPick(){const p=__hs.HS;$('bLv').textContent=`Lv ${p.lv}`;}
 function showPick(){paused=true;document.body.classList.add('bt');$('bRes').classList.remove('on');renderPick();$('bTitle').classList.add('on');}
 $('bGo').onclick=()=>{$('bTitle').classList.remove('on');enterCamp();};
 {const w=document.createElement('button');w.id='bWipe';w.type='button';w.textContent='記録を消す';$('bGo').after(w);let armed=0;
@@ -5110,7 +5110,7 @@ function endRun(won){if(!SEC||__party.over)return;__party.over=true;over=true;co
   if(won){__hs.HS.clears++;__hs.save();}
   setTimeout(()=>{__hs.clearDrops();const loss=won?null:__hs.deathLoss();const H=__hs.HS;const got=__hs.got.slice().sort((a,b)=>b.rar-a.rar);
     $('bRes').classList.toggle('lose',!won);$('brT').textContent=won?`${SEC.kn}を討った`:window.__tOut?'時間切れ':'力尽きた';
-    $('brS').textContent=`${fmtT(s)}　${won?SEC.n+' 踏破':(level>SEC.floors?SEC.kn+'に敗れた':`${SEC.n} ${level}階で倒れた`)}　Lv ${RUN.lv0}${H.lv>RUN.lv0?' → '+H.lv:''}`;
+    $('brS').textContent=`${fmtT(s)}　${won?SEC.kn+'を討った':(level>SEC.floors?SEC.kn+'に敗れた':`${SEC.n} ${level}階で倒れた`)}　Lv ${RUN.lv0}${H.lv>RUN.lv0?' → '+H.lv:''}`;
     $('brD').innerHTML=got.length?got.map(it=>`<p class="r${__hs.seenRar(it)}">${esc(__hs.fullName(it))}</p>`).join(''):'<p class="em">何も手に入らなかった</p>';if(loss&&(loss.items||loss.oki))$('brD').innerHTML+=`<p class="em">失ったもの：${[loss.items?`未鑑定品 ${loss.items}`:'',loss.oki?`見極めの燠 ${loss.oki}`:''].filter(Boolean).join('・')}</p>`;
     $('brKing').style.display=kingBeaten()?'':'none';paused=true;document.body.classList.add('bt');$('bRes').classList.add('on');},won?3600:2900);}
 keeperFell=rm=>{banner(`— ${SEC?SEC.kn:''}を討った —`);endRun(true);};
