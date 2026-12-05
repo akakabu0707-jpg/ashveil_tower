@@ -132,7 +132,7 @@ function vNun(st){const M=mt(st),sw=sword(st);stripAll(st.g);const S=.04;
   put(st,st.hips,'nuS',()=>{const b=VB(S);for(let y=-26;y<=1;y++){const w=6+Math.floor((1-y)/5),d=4+Math.floor((1-y)/7);for(let x=-w;x<w;x++)for(let z=-d;z<d;z++){if(!(x===-w||x===w-1||z===-d||z===d-1||y===1||y===-26))continue;
     b.set(x,y,z,y<-23?CLDK:(x===-1||x===0)&&z===d-1?BLU:cloth(CLW,5)(0,0,0,0,0,0,x,y,z));}}return b;},M);
   for(const[a,sd]of[[st.armL,-1],[st.armR,1]]){put(st,a.sh,'nuA1'+sd,()=>VB(S).box(-2,-8,-2,5,9,5,cloth(CLW,6)),M);
-    put(st,a.el,'nuA2',()=>{const b=VB(S);for(let y=-8;y<=0;y++){const w=2+Math.floor(-y/3);b.box(-w,y,-w,w*2+1,1,w*2+1,(i,j,k,ww,h,d,x,yy,z)=>(Math.abs(x)===w||Math.abs(z)===w)?(yy===-8?BLU:cloth(CLW,7)(0,0,0,0,0,0,x,yy,z)):null);}return b;},M);
+    put(st,a.el,'nuA2',()=>{const b=VB(S);for(let y=-8;y<=0;y++){const w=2+Math.floor(-y/3);b.box(-w,y,-w,w*2+1,1,w*2+1,(i,j,k,ww,h,d,x,yy,z)=>(Math.abs(x)===w||Math.abs(z)===w)?(yy===-8?BLU:cloth(CLW,7)(0,0,0,0,0,0,x,yy,z)):(yy===-8?BLD:null));}return b;},M);
     put(st,a.hand,'nuA3',()=>VB(S).box(-1,-3,-1,3,3,3,BONEC),M);}
   if(sw)put(st,sw,'nuSw',()=>{const b=VB(S);b.box(0,0,0,1,7,1,BLD);b.box(-1,7,-1,3,1,3,SIL);for(let y=8;y<30;y++){const c=Math.round(Math.sin((y-8)/22*1.4)*4);b.set(c,y,0,y%3?SIL:CLW);b.set(c+1,y,0,ICE);}return b;},M);
   return st;}
@@ -171,6 +171,30 @@ function vFrost(st){const M=mt(st),sw=sword(st);stripAll(st.g);const S=.04;const
   for(const l of[st.legL,st.legR]){put(st,l.hp,'frL1',()=>VB(S).box(-1,-9,-1,2,9,2,BONEC),M);put(st,l.kn,'frL2',()=>VB(S).box(-1,-9,-1,2,9,2,BONED),M);put(st,l.an,'frL3',()=>VB(S).box(-1,-1,-1,3,1,4,BONED),M);}
   if(sw)put(st,sw,'frSw',()=>{const b=VB(S);b.box(0,0,0,1,6,1,BLD);b.box(-2,6,-1,5,1,3,SID);for(let y=7;y<28;y++){const w=y<25?1:0;for(let x=-w;x<=w;x++)b.set(x,y,0,x===0?ICEH:ICE);}return b;},M);
   return st;}
+// 無音の聖女ヴェルミナ: veiled, robed to the floor and floating, a ring of frozen bells behind her head, a staff crowned with a bell that never rings
+function vVermina(st){const M=mt(st),sw=sword(st);stripAll(st.g);const S=.04;const GD=C(0xd8c890),GDD=C(0x9a8850),VW=C(0xc8d0dc),VB2=C(0x2c4680);
+  put(st,st.head,'vmH',()=>{const b=VB(S);
+    b.box(-4,0,-4,8,9,8,(i,j,k,w,h,d,x,y,z)=>z===3?(y===4&&(x===-2||x===1)?EYEB:(y>=1&&y<=6?C(0xdce4f0):VW)):VW);
+    b.box(-5,1,-5,10,10,2,cloth(VW,30));b.box(-5,1,-5,1,10,10,cloth(VW,31));b.box(4,1,-5,1,10,10,cloth(VW,31));b.box(-5,9,-5,10,2,10,cloth(VW,32));   // the veil, over the head and down the back
+    for(let x=-5;x<5;x++)b.set(x,8,5,(x&1)?VB2:GD);                                                                                     // embroidered hem across the brow
+    b.box(-3,11,-3,6,1,6,GD);for(const[x,z]of[[-3,-3],[2,-3],[-3,2],[2,2],[0,3],[-1,-4]])b.box(x,12,z,1,2,1,GD);                          // a thin gold circlet
+    // the halo: a ring of eight small bells, frozen
+    for(let n=0;n<64;n++){const t=n/64*Math.PI*2;for(const rr of[10,11])b.set(Math.round(Math.cos(t)*rr),Math.round(Math.sin(t)*rr)+6,-7,rr===10?SID:SIL);}
+    for(let n=0;n<8;n++){const t=n/8*Math.PI*2,cx=Math.round(Math.cos(t)*10),cy=Math.round(Math.sin(t)*10)+6;const bx=Math.round(Math.cos(t)*10.5),by=Math.round(Math.sin(t)*10.5)+6;b.box(bx-1,by-1,-9,3,3,3,(i,j,k)=>j===0?BRD:(i+k)%2?BR:GD);b.set(bx,by+2,-8,GDD).set(bx,by-2,-8,ICEH);}
+    return b;},M);
+  put(st,st.torso,'vmT',()=>{const b=VB(S);b.box(-6,0,-4,12,13,8,(i,j,k,w,h,d,x,y,z)=>(x===-3||x===2)&&z===3?VB2:(x===-2||x===1)&&z===3?GD:cloth(VW,33)(0,0,0,0,0,0,x,y,z));
+    b.box(-7,11,-5,14,3,10,(i,j,k,w,h,d,x,y,z)=>y===13?GD:cloth(VW,34)(0,0,0,0,0,0,x,y,z));b.box(-1,5,4,2,4,1,GDD);b.set(-1,9,4,ICE).set(0,9,4,ICE);return b;},M);
+  put(st,st.hips,'vmS',()=>{const b=VB(S);for(let y=-30;y<=1;y++){const w=6+Math.floor((1-y)/4),d=4+Math.floor((1-y)/6);for(let x=-w;x<w;x++)for(let z=-d;z<d;z++){if(!(x===-w||x===w-1||z===-d||z===d-1||y===1))continue;
+      if(y<-24&&hsh(x,y,z,35)<(-24-y)/7)continue;b.set(x,y,z,(x===-3||x===2)&&z===d-1?VB2:(x===-2||x===1)&&z===d-1?GD:y<-26?C(0xb8c8e0):cloth(VW,36)(0,0,0,0,0,0,x,y,z));}}return b;},M);
+  for(const[a,sd]of[[st.armL,-1],[st.armR,1]]){put(st,a.sh,'vmA1'+sd,()=>VB(S).box(-2,-8,-2,5,9,5,cloth(VW,37)).box(-3,-1,-3,7,2,7,GD),M);
+    put(st,a.el,'vmA2',()=>{const b=VB(S);for(let y=-9;y<=0;y++){const w=2+Math.floor(-y/3);b.box(-w,y,-w,w*2+1,1,w*2+1,(i,j,k,ww,h,d,x,yy,z)=>(Math.abs(x)===w||Math.abs(z)===w)?(yy===-9?VB2:cloth(VW,38)(0,0,0,0,0,0,x,yy,z)):(yy===-9?VB2:null));}return b;},M);
+    put(st,a.hand,'vmA3',()=>VB(S).box(-1,-3,-1,3,3,3,C(0xe8ecf4)),M);}
+  // the staff: silver, a hand-bell at the top with an ice clapper that does not move
+  if(sw)put(st,sw,'vmSw',()=>{const b=VB(S);b.box(0,-8,0,1,44,1,SIL);b.box(-1,-9,-1,3,2,3,GD);for(let y=10;y<34;y+=8)b.box(-1,y,-1,3,1,3,GD);
+    for(let y=36;y<46;y++){const r=y<37?4.6:y<39?4:y<42?3.4:y<44?2.6:1.8;for(let x=-5;x<=5;x++)for(let z=-5;z<=5;z++){if(x*x+z*z>r*r)continue;b.set(x,y,z,y===36?GDD:(x+y+z)%4?SIL:C(0xe0e6f0));}}
+    b.box(-1,37,-1,2,3,2,ICEH);b.box(-1,46,-1,2,2,2,GD);return b;},M);
+  return st;}
+window.__vVermina=vVermina;
 Object.assign(window,{__vNun:vNun,__vBell:vBell,__vChoir:vChoir,__vFrost:vFrost});
 
 window.__vc={vOoze,vMimic,vImp,vKing};

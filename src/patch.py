@@ -48,6 +48,7 @@ rep("  if(heavy||(e.state!=='wind'&&e.state!=='act')){e.state='stag';","  const 
 rep("damageEnemy(e,dm,A.heavy||WP.cat==='great'||hasAff('heavy'),dx/d,dz/d);onHitFx(e,false);","window.__stg=A.heavy?2:1;damageEnemy(e,dm,A.heavy||WP.cat==='great'||hasAff('heavy'),dx/d,dz/d);window.__stg=0;onHitFx(e,false);")
 rep("p.hits.add(e);damageEnemy(e,base,true,dx/d,dz/d);onHitFx(e,true);}}","p.hits.add(e);window.__stg=2;damageEnemy(e,base,true,dx/d,dz/d);window.__stg=0;onHitFx(e,true);}}")
 rep("if(d<R+e.r){damageEnemy(e,dmg*(1-d/(R+1.5)),true,(e.x-x)/(d||1),(e.z-z)/(d||1));onHitFx(e,true);}}}","if(d<R+e.r){window.__stg=2;damageEnemy(e,dmg*(1-d/(R+1.5)),true,(e.x-x)/(d||1),(e.z-z)/(d||1));window.__stg=0;onHitFx(e,true);}}}")
+rep("    fire.col.set(p.ember?[1,.55,.2,al]:[1,.33+.62*h*h,.06+.5*h*h*h,al],i*4);});","    {const FC=window.__flameCol;fire.col.set(p.ember?(FC?[FC[0]*.7,FC[1]*.85,1,al]:[1,.55,.2,al]):(FC?[.3+.45*h*h,.5+.45*h*h,1,al]:[1,.33+.62*h*h,.06+.5*h*h*h,al]),i*4);}});")
 rep("function pickMob(lv){","function pickMob(lv){{const k=window.__mobs&&__mobs.pick(lv);if(k)return k;}")
 rep("updCell();cam.position.set(camPos.x+sx,20,camPos.z+15+sz);cam.lookAt(camPos.x+sx,0,camPos.z+sz);","updCell();cam.position.set(camPos.x+sx,20,camPos.z+15+sz);cam.lookAt(camPos.x+sx,0,camPos.z+sz);if(window.CAMO){cam.position.copy(CAMO.p);cam.lookAt(CAMO.l);}")
 # low-poly renderer hooks

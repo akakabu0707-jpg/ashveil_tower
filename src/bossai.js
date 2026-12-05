@@ -228,8 +228,37 @@ const iceFx=n=>(e,s)=>{if(window.VOXFX){for(let i=0;i<n;i++){let x=s.x,z=s.z;if(
 const BM={swing:{wind:S(.85),act:.2,rec:.75,dmg:30,reach:2,arc:1.6,lunge:.45,W:KP2.swW,S:KP2.swS},
   toll:{wind:S(1.35),act:.25,rec:1.15,dmg:34,reach:4,arc:7,noHit:true,big:true,W:KP2.rendW,S:KP2.rendS,pose:slamPose,
     zone:{lead:1.05,at:.55,build:e=>{const[x,z]=fwd(e,1.2);return[C(x,z,4.6)];},split:s=>[C(s.x,s.z,1.6),ring(s.x,s.z,1.6,3.1,.34),ring(s.x,s.z,3.1,4.6,.68)],fx:iceFx(34)}}};
-window.__BM=BM;window.__iceFx=iceFx;window.__zoneC=C;
+window.__BM=BM;
+// 無音の聖女ヴェルミナ — read her body: a staff thrust, a wide sweep, she steps to your side and strikes.
+// Read the floor: the veil of silence round her (caught in it, your arts are sealed for a while), frozen bells falling on you,
+// rings sung outward twice, and once wounded a procession of three white lines and the sisters she calls.
+let SILT=0;window.__silT=()=>SILT;
+const silence=(e,s)=>{iceFx(60)(e,s);if(inside(s,player.x,player.z,player.r*.5)&&!player.dead&&!player.iframe){SILT=4;}};
+setInterval(()=>{if(SILT>0&&!paused)SILT=Math.max(0,SILT-.1);},100);
+function vBlinkPose(e,ph,k){slamPose(e,ph,k);if(ph==='wind'&&k>.3&&!e._bl){e._bl=1;const p=player,a=Math.atan2(e.x-p.x,e.z-p.z)+(Math.random()<.5?1:-1)*rnd(1.1,1.8),d=1.7;
+    const nx=p.x+Math.sin(a)*d,nz=p.z+Math.cos(a)*d;if(window.VOXFX)VOXFX.puff(e.x,1.4,e.z,[.85,.92,1.2],22);if(!solidAt(nx,nz)){e.x=nx;e.z=nz;collide(e);}e.face=Math.atan2(p.x-e.x,p.z-e.z);if(window.VOXFX)VOXFX.puff(e.x,1.4,e.z,[.85,.92,1.2],22);}
+  if(ph!=='wind')e._bl=0;}
+const VM={
+  thrust:{...KM.thrust,dmg:34,wind:S(.7),lunge:2.6},
+  sweep:{...KM.sweep,dmg:32,wind:S(.85)},
+  step:{wind:S(.75),act:.18,rec:.7,dmg:34,reach:1.9,arc:1.5,lunge:.4,W:KP2.swW,S:KP2.swS,pose:vBlinkPose},
+  veil:{cool:9,wind:S(1.5),act:.3,rec:1.2,dmg:30,reach:5,arc:7,noHit:true,big:true,W:KP2.plW,S:KP2.plS,pose:slamPose,
+    zone:{lead:1.25,at:.5,build:e=>[C(e.x,e.z,4.2)],fx:silence}},
+  bells:{wind:S(1.3),act:.2,rec:1,dmg:34,reach:12,arc:7,noHit:true,big:true,W:KP2.thW,S:KP2.thS,pose:slamPose,
+    zone:{lead:1.1,at:.5,build:(e,tg)=>scatter(e,tg,1.5,e.p2?5:3,5),fx:(e,s)=>{iceFx(26)(e,s);spikesIn(s,3,.8);}}},
+  canon:{wind:S(1.6),act:.25,rec:1.3,dmg:36,reach:8,arc:7,noHit:true,big:true,W:KP2.rendW,S:KP2.rendS,pose:slamPose,
+    zone:{lead:1.15,at:.55,build:e=>[C(e.x,e.z,7.2)],split:s=>[ring(s.x,s.z,1.4,3,0),ring(s.x,s.z,3,4.6,.32),ring(s.x,s.z,4.6,6,.64),ring(s.x,s.z,6,7.2,.96)],fx:iceFx(30)}},
+  march:{wind:S(1.7),act:.25,rec:1.4,dmg:38,reach:9,arc:7,noHit:true,big:true,W:KP2.rendW,S:KP2.rendS,pose:slamPose,
+    zone:{lead:1.2,at:.6,build:e=>[-1,0,1].map(i=>{const a=e.face+Math.PI/2;return{t:'line',x:e.x+Math.sin(a)*i*2.4,z:e.z+Math.cos(a)*i*2.4,ang:e.face,len:9,w:1.3};}),split:splitLine(6,.05),fx:iceFx(24)}}};
+const VTABLE=[{A:VM.thrust,w:[1,2.5,1.4],min:1.2,max:3.6},{A:VM.sweep,w:[3,1,.3],max:2.1},{A:VM.step,w:[.4,2.6,2.2],min:2.2,max:8},
+  {A:VM.veil,w:[3,1.5,.5],max:3.2},{A:VM.bells,w:[1,2.2,2.8],max:12},{A:VM.canon,w:[2.2,2,1],max:5},{A:VM.march,w:[1.5,2.5,2],max:8,p2:true}];
+ETYPES.vermina={...ETYPES.skking,name:'無音の聖女ヴェルミナ',make:()=>{const st=skeleton({king:true});return window.__vVermina?__vVermina(st):st;},scale:1.95,spd:1.55,hitY:1.9,
+  phase2(e){for(const s of[-1,1]){const n=spawn('nun',e.x+s*2.2,e.z+1,{state:'chase'});n.room=e.room;}for(const m of e.c.mats)m.userData.e+=.2;}};
+XPV.vermina=480;FOE_N.vermina='無音の聖女ヴェルミナ';
+ETYPES.zalvos.phase2=function(e){for(const s of[-1,1]){const k=spawn('skel',e.x+s*2,e.z+1,{});k.room=e.room;}};
+window.__iceFx=iceFx;window.__zoneC=C;
 const MOVES={
+  vermina:{atk:VM.sweep,pick(e,g){return planPick(e,g,VTABLE);}},
   lancerE:{atk:LM.t1,pick(e,g){if(g<2.2)return choose(e,[[LM.t1,4],[LM.spin,1.5],[LM.skewer,1]]);if(g<7)return choose(e,[[LM.charge,3],[LM.skewer,1.5],[null,3]]);return choose(e,[[LM.charge,2],[null,3]]);}},
   zalvos:{atk:KM.cut,pick(e,g){return planPick(e,g,ZTABLE);}},
   skking:{atk:KM.cut,pick(e,g){return planPick(e,g,KTABLE);}},

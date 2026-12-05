@@ -1233,7 +1233,7 @@ function updFx(dt,t){
     p.gt-=dt;if(p.gt<=0){p.gt=rnd(.05,.12);p.glyph=p.ember?FXI['.']:pick(a<.2?fA:a<.5?fB:a<.8?fC:fD);}
     fire.pos.set([p.x,p.y,p.z],i*3);fire.gl[i]=p.glyph;
     const h=1-a,al=p.life<p.max?(a<.1?a*10:1)*(1-a*a):0;
-    fire.col.set(p.ember?[1,.55,.2,al]:[1,.33+.62*h*h,.06+.5*h*h*h,al],i*4);});
+    {const FC=window.__flameCol;fire.col.set(p.ember?(FC?[FC[0]*.7,FC[1]*.85,1,al]:[1,.55,.2,al]):(FC?[.3+.45*h*h,.5+.45*h*h,1,al]:[1,.33+.62*h*h,.06+.5*h*h*h,al]),i*4);}});
   smoke.parts.forEach((p,i)=>{p.life+=dt;const a=Math.min(1,p.life/p.max);p.x+=p.vx*dt+Math.sin(t*1.3+i)*.12*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;
     p.gt-=dt;if(p.gt<=0){p.gt=rnd(.2,.5);p.glyph=pick(smokeG);}
     smoke.pos.set([p.x,p.y,p.z],i*3);smoke.gl[i]=p.glyph;smoke.col.set([.5,.48,.46,p.life<p.max?Math.min(1,a*5)*(1-a)*.5:0],i*4);});
@@ -3105,8 +3105,37 @@ const iceFx=n=>(e,s)=>{if(window.VOXFX){for(let i=0;i<n;i++){let x=s.x,z=s.z;if(
 const BM={swing:{wind:S(.85),act:.2,rec:.75,dmg:30,reach:2,arc:1.6,lunge:.45,W:KP2.swW,S:KP2.swS},
   toll:{wind:S(1.35),act:.25,rec:1.15,dmg:34,reach:4,arc:7,noHit:true,big:true,W:KP2.rendW,S:KP2.rendS,pose:slamPose,
     zone:{lead:1.05,at:.55,build:e=>{const[x,z]=fwd(e,1.2);return[C(x,z,4.6)];},split:s=>[C(s.x,s.z,1.6),ring(s.x,s.z,1.6,3.1,.34),ring(s.x,s.z,3.1,4.6,.68)],fx:iceFx(34)}}};
-window.__BM=BM;window.__iceFx=iceFx;window.__zoneC=C;
+window.__BM=BM;
+// 無音の聖女ヴェルミナ — read her body: a staff thrust, a wide sweep, she steps to your side and strikes.
+// Read the floor: the veil of silence round her (caught in it, your arts are sealed for a while), frozen bells falling on you,
+// rings sung outward twice, and once wounded a procession of three white lines and the sisters she calls.
+let SILT=0;window.__silT=()=>SILT;
+const silence=(e,s)=>{iceFx(60)(e,s);if(inside(s,player.x,player.z,player.r*.5)&&!player.dead&&!player.iframe){SILT=4;}};
+setInterval(()=>{if(SILT>0&&!paused)SILT=Math.max(0,SILT-.1);},100);
+function vBlinkPose(e,ph,k){slamPose(e,ph,k);if(ph==='wind'&&k>.3&&!e._bl){e._bl=1;const p=player,a=Math.atan2(e.x-p.x,e.z-p.z)+(Math.random()<.5?1:-1)*rnd(1.1,1.8),d=1.7;
+    const nx=p.x+Math.sin(a)*d,nz=p.z+Math.cos(a)*d;if(window.VOXFX)VOXFX.puff(e.x,1.4,e.z,[.85,.92,1.2],22);if(!solidAt(nx,nz)){e.x=nx;e.z=nz;collide(e);}e.face=Math.atan2(p.x-e.x,p.z-e.z);if(window.VOXFX)VOXFX.puff(e.x,1.4,e.z,[.85,.92,1.2],22);}
+  if(ph!=='wind')e._bl=0;}
+const VM={
+  thrust:{...KM.thrust,dmg:34,wind:S(.7),lunge:2.6},
+  sweep:{...KM.sweep,dmg:32,wind:S(.85)},
+  step:{wind:S(.75),act:.18,rec:.7,dmg:34,reach:1.9,arc:1.5,lunge:.4,W:KP2.swW,S:KP2.swS,pose:vBlinkPose},
+  veil:{cool:9,wind:S(1.5),act:.3,rec:1.2,dmg:30,reach:5,arc:7,noHit:true,big:true,W:KP2.plW,S:KP2.plS,pose:slamPose,
+    zone:{lead:1.25,at:.5,build:e=>[C(e.x,e.z,4.2)],fx:silence}},
+  bells:{wind:S(1.3),act:.2,rec:1,dmg:34,reach:12,arc:7,noHit:true,big:true,W:KP2.thW,S:KP2.thS,pose:slamPose,
+    zone:{lead:1.1,at:.5,build:(e,tg)=>scatter(e,tg,1.5,e.p2?5:3,5),fx:(e,s)=>{iceFx(26)(e,s);spikesIn(s,3,.8);}}},
+  canon:{wind:S(1.6),act:.25,rec:1.3,dmg:36,reach:8,arc:7,noHit:true,big:true,W:KP2.rendW,S:KP2.rendS,pose:slamPose,
+    zone:{lead:1.15,at:.55,build:e=>[C(e.x,e.z,7.2)],split:s=>[ring(s.x,s.z,1.4,3,0),ring(s.x,s.z,3,4.6,.32),ring(s.x,s.z,4.6,6,.64),ring(s.x,s.z,6,7.2,.96)],fx:iceFx(30)}},
+  march:{wind:S(1.7),act:.25,rec:1.4,dmg:38,reach:9,arc:7,noHit:true,big:true,W:KP2.rendW,S:KP2.rendS,pose:slamPose,
+    zone:{lead:1.2,at:.6,build:e=>[-1,0,1].map(i=>{const a=e.face+Math.PI/2;return{t:'line',x:e.x+Math.sin(a)*i*2.4,z:e.z+Math.cos(a)*i*2.4,ang:e.face,len:9,w:1.3};}),split:splitLine(6,.05),fx:iceFx(24)}}};
+const VTABLE=[{A:VM.thrust,w:[1,2.5,1.4],min:1.2,max:3.6},{A:VM.sweep,w:[3,1,.3],max:2.1},{A:VM.step,w:[.4,2.6,2.2],min:2.2,max:8},
+  {A:VM.veil,w:[3,1.5,.5],max:3.2},{A:VM.bells,w:[1,2.2,2.8],max:12},{A:VM.canon,w:[2.2,2,1],max:5},{A:VM.march,w:[1.5,2.5,2],max:8,p2:true}];
+ETYPES.vermina={...ETYPES.skking,name:'無音の聖女ヴェルミナ',make:()=>{const st=skeleton({king:true});return window.__vVermina?__vVermina(st):st;},scale:1.95,spd:1.55,hitY:1.9,
+  phase2(e){for(const s of[-1,1]){const n=spawn('nun',e.x+s*2.2,e.z+1,{state:'chase'});n.room=e.room;}for(const m of e.c.mats)m.userData.e+=.2;}};
+XPV.vermina=480;FOE_N.vermina='無音の聖女ヴェルミナ';
+ETYPES.zalvos.phase2=function(e){for(const s of[-1,1]){const k=spawn('skel',e.x+s*2,e.z+1,{});k.room=e.room;}};
+window.__iceFx=iceFx;window.__zoneC=C;
 const MOVES={
+  vermina:{atk:VM.sweep,pick(e,g){return planPick(e,g,VTABLE);}},
   lancerE:{atk:LM.t1,pick(e,g){if(g<2.2)return choose(e,[[LM.t1,4],[LM.spin,1.5],[LM.skewer,1]]);if(g<7)return choose(e,[[LM.charge,3],[LM.skewer,1.5],[null,3]]);return choose(e,[[LM.charge,2],[null,3]]);}},
   zalvos:{atk:KM.cut,pick(e,g){return planPick(e,g,ZTABLE);}},
   skking:{atk:KM.cut,pick(e,g){return planPick(e,g,KTABLE);}},
@@ -3838,7 +3867,7 @@ function vNun(st){const M=mt(st),sw=sword(st);stripAll(st.g);const S=.04;
   put(st,st.hips,'nuS',()=>{const b=VB(S);for(let y=-26;y<=1;y++){const w=6+Math.floor((1-y)/5),d=4+Math.floor((1-y)/7);for(let x=-w;x<w;x++)for(let z=-d;z<d;z++){if(!(x===-w||x===w-1||z===-d||z===d-1||y===1||y===-26))continue;
     b.set(x,y,z,y<-23?CLDK:(x===-1||x===0)&&z===d-1?BLU:cloth(CLW,5)(0,0,0,0,0,0,x,y,z));}}return b;},M);
   for(const[a,sd]of[[st.armL,-1],[st.armR,1]]){put(st,a.sh,'nuA1'+sd,()=>VB(S).box(-2,-8,-2,5,9,5,cloth(CLW,6)),M);
-    put(st,a.el,'nuA2',()=>{const b=VB(S);for(let y=-8;y<=0;y++){const w=2+Math.floor(-y/3);b.box(-w,y,-w,w*2+1,1,w*2+1,(i,j,k,ww,h,d,x,yy,z)=>(Math.abs(x)===w||Math.abs(z)===w)?(yy===-8?BLU:cloth(CLW,7)(0,0,0,0,0,0,x,yy,z)):null);}return b;},M);
+    put(st,a.el,'nuA2',()=>{const b=VB(S);for(let y=-8;y<=0;y++){const w=2+Math.floor(-y/3);b.box(-w,y,-w,w*2+1,1,w*2+1,(i,j,k,ww,h,d,x,yy,z)=>(Math.abs(x)===w||Math.abs(z)===w)?(yy===-8?BLU:cloth(CLW,7)(0,0,0,0,0,0,x,yy,z)):(yy===-8?BLD:null));}return b;},M);
     put(st,a.hand,'nuA3',()=>VB(S).box(-1,-3,-1,3,3,3,BONEC),M);}
   if(sw)put(st,sw,'nuSw',()=>{const b=VB(S);b.box(0,0,0,1,7,1,BLD);b.box(-1,7,-1,3,1,3,SIL);for(let y=8;y<30;y++){const c=Math.round(Math.sin((y-8)/22*1.4)*4);b.set(c,y,0,y%3?SIL:CLW);b.set(c+1,y,0,ICE);}return b;},M);
   return st;}
@@ -3877,6 +3906,30 @@ function vFrost(st){const M=mt(st),sw=sword(st);stripAll(st.g);const S=.04;const
   for(const l of[st.legL,st.legR]){put(st,l.hp,'frL1',()=>VB(S).box(-1,-9,-1,2,9,2,BONEC),M);put(st,l.kn,'frL2',()=>VB(S).box(-1,-9,-1,2,9,2,BONED),M);put(st,l.an,'frL3',()=>VB(S).box(-1,-1,-1,3,1,4,BONED),M);}
   if(sw)put(st,sw,'frSw',()=>{const b=VB(S);b.box(0,0,0,1,6,1,BLD);b.box(-2,6,-1,5,1,3,SID);for(let y=7;y<28;y++){const w=y<25?1:0;for(let x=-w;x<=w;x++)b.set(x,y,0,x===0?ICEH:ICE);}return b;},M);
   return st;}
+// 無音の聖女ヴェルミナ: veiled, robed to the floor and floating, a ring of frozen bells behind her head, a staff crowned with a bell that never rings
+function vVermina(st){const M=mt(st),sw=sword(st);stripAll(st.g);const S=.04;const GD=C(0xd8c890),GDD=C(0x9a8850),VW=C(0xc8d0dc),VB2=C(0x2c4680);
+  put(st,st.head,'vmH',()=>{const b=VB(S);
+    b.box(-4,0,-4,8,9,8,(i,j,k,w,h,d,x,y,z)=>z===3?(y===4&&(x===-2||x===1)?EYEB:(y>=1&&y<=6?C(0xdce4f0):VW)):VW);
+    b.box(-5,1,-5,10,10,2,cloth(VW,30));b.box(-5,1,-5,1,10,10,cloth(VW,31));b.box(4,1,-5,1,10,10,cloth(VW,31));b.box(-5,9,-5,10,2,10,cloth(VW,32));   // the veil, over the head and down the back
+    for(let x=-5;x<5;x++)b.set(x,8,5,(x&1)?VB2:GD);                                                                                     // embroidered hem across the brow
+    b.box(-3,11,-3,6,1,6,GD);for(const[x,z]of[[-3,-3],[2,-3],[-3,2],[2,2],[0,3],[-1,-4]])b.box(x,12,z,1,2,1,GD);                          // a thin gold circlet
+    // the halo: a ring of eight small bells, frozen
+    for(let n=0;n<64;n++){const t=n/64*Math.PI*2;for(const rr of[10,11])b.set(Math.round(Math.cos(t)*rr),Math.round(Math.sin(t)*rr)+6,-7,rr===10?SID:SIL);}
+    for(let n=0;n<8;n++){const t=n/8*Math.PI*2,cx=Math.round(Math.cos(t)*10),cy=Math.round(Math.sin(t)*10)+6;const bx=Math.round(Math.cos(t)*10.5),by=Math.round(Math.sin(t)*10.5)+6;b.box(bx-1,by-1,-9,3,3,3,(i,j,k)=>j===0?BRD:(i+k)%2?BR:GD);b.set(bx,by+2,-8,GDD).set(bx,by-2,-8,ICEH);}
+    return b;},M);
+  put(st,st.torso,'vmT',()=>{const b=VB(S);b.box(-6,0,-4,12,13,8,(i,j,k,w,h,d,x,y,z)=>(x===-3||x===2)&&z===3?VB2:(x===-2||x===1)&&z===3?GD:cloth(VW,33)(0,0,0,0,0,0,x,y,z));
+    b.box(-7,11,-5,14,3,10,(i,j,k,w,h,d,x,y,z)=>y===13?GD:cloth(VW,34)(0,0,0,0,0,0,x,y,z));b.box(-1,5,4,2,4,1,GDD);b.set(-1,9,4,ICE).set(0,9,4,ICE);return b;},M);
+  put(st,st.hips,'vmS',()=>{const b=VB(S);for(let y=-30;y<=1;y++){const w=6+Math.floor((1-y)/4),d=4+Math.floor((1-y)/6);for(let x=-w;x<w;x++)for(let z=-d;z<d;z++){if(!(x===-w||x===w-1||z===-d||z===d-1||y===1))continue;
+      if(y<-24&&hsh(x,y,z,35)<(-24-y)/7)continue;b.set(x,y,z,(x===-3||x===2)&&z===d-1?VB2:(x===-2||x===1)&&z===d-1?GD:y<-26?C(0xb8c8e0):cloth(VW,36)(0,0,0,0,0,0,x,y,z));}}return b;},M);
+  for(const[a,sd]of[[st.armL,-1],[st.armR,1]]){put(st,a.sh,'vmA1'+sd,()=>VB(S).box(-2,-8,-2,5,9,5,cloth(VW,37)).box(-3,-1,-3,7,2,7,GD),M);
+    put(st,a.el,'vmA2',()=>{const b=VB(S);for(let y=-9;y<=0;y++){const w=2+Math.floor(-y/3);b.box(-w,y,-w,w*2+1,1,w*2+1,(i,j,k,ww,h,d,x,yy,z)=>(Math.abs(x)===w||Math.abs(z)===w)?(yy===-9?VB2:cloth(VW,38)(0,0,0,0,0,0,x,yy,z)):(yy===-9?VB2:null));}return b;},M);
+    put(st,a.hand,'vmA3',()=>VB(S).box(-1,-3,-1,3,3,3,C(0xe8ecf4)),M);}
+  // the staff: silver, a hand-bell at the top with an ice clapper that does not move
+  if(sw)put(st,sw,'vmSw',()=>{const b=VB(S);b.box(0,-8,0,1,44,1,SIL);b.box(-1,-9,-1,3,2,3,GD);for(let y=10;y<34;y+=8)b.box(-1,y,-1,3,1,3,GD);
+    for(let y=36;y<46;y++){const r=y<37?4.6:y<39?4:y<42?3.4:y<44?2.6:1.8;for(let x=-5;x<=5;x++)for(let z=-5;z<=5;z++){if(x*x+z*z>r*r)continue;b.set(x,y,z,y===36?GDD:(x+y+z)%4?SIL:C(0xe0e6f0));}}
+    b.box(-1,37,-1,2,3,2,ICEH);b.box(-1,46,-1,2,2,2,GD);return b;},M);
+  return st;}
+window.__vVermina=vVermina;
 Object.assign(window,{__vNun:vNun,__vBell:vBell,__vChoir:vChoir,__vFrost:vFrost});
 
 window.__vc={vOoze,vMimic,vImp,vKing};
@@ -4540,7 +4593,7 @@ place=function(o,mv,dt,t){const c=o.c;if(o===player&&window.__heroPre)__heroPre(
 // a section's look: the atlas, the sky and ground fill, the moonlight, and a tint on every torch
 const DEFTH={hemi:[0x6a7088,0x1a1614,.32],sun:0xb0b8e0,lt:null};
 function theme(name,def){def=def||DEFTH;if(THEME.name===name)return;THEME.name=name;if(!ATLS[name])ATLS[name]=mkAtlas(def.pal||null);ATL=ATLS[name];
-  floorMat.map=ATL;wallMat.map=ATL;floorMat.needsUpdate=wallMat.needsUpdate=true;const H=def.hemi||DEFTH.hemi;hemi.color.setHex(H[0]);hemi.groundColor.setHex(H[1]);hemi.intensity=H[2];sun.color.setHex(def.sun||DEFTH.sun);THEME.lt=def.lt||null;}
+  floorMat.map=ATL;wallMat.map=ATL;floorMat.needsUpdate=wallMat.needsUpdate=true;const H=def.hemi||DEFTH.hemi;hemi.color.setHex(H[0]);hemi.groundColor.setHex(H[1]);hemi.intensity=H[2];sun.color.setHex(def.sun||DEFTH.sun);THEME.lt=def.lt||null;window.__flameCol=def.flame||null;}
 window.__lpr={on:ON,theme,BONES,render,walls:lpWalls,sun,hemi,PL};
 }
 
@@ -5279,10 +5332,10 @@ enterFloor=function(lv,...a){window.__tOut=false;const D=cur();
   if(D&&lv>=1){RUNSEED=D.seed;lastFire=lv;window.__dropDeep=D.deep?D.deep(lv):true;const dp=D.drops&&(window.__dropDeep||lv>SEC.floors?D.drops.deep:D.drops.shallow);window.__dropPool=dp||null;}
   _ef(lv,...a);
   if(!D)return;
-  if(lv===SEC.floors+1){const rm=ROOMS.find(r=>r.boss);if(rm&&rm.spawns[0])rm.spawns[0][3]=Object.assign({},rm.spawns[0][3]||{},{hpTo:D.bossHp});if(D.hall)D.hall(rm);return;}
+  if(lv===SEC.floors+1){const rm=ROOMS.find(r=>r.boss);if(rm&&rm.spawns[0])rm.spawns[0][3]=Object.assign({},rm.spawns[0][3]||{},{hpTo:D.bossHp});if(D.hall)D.hall(rm);if(D.post)D.post(lv);return;}
   if(lv<1||lv>SEC.floors)return;
   seeded((D.seed^Math.imul(lv,0x27d4eb2d))>>>0,()=>extras(D,lv));
-  respawn(D,lv);
+  respawn(D,lv);if(D.post)D.post(lv);
   if(SEC.wp.includes(lv)&&wpSet(SEC.id,lv))setTimeout(()=>toast(`転送点：${lv}階から出撃できるようになった`,'#ffc488'),1400);};
 // ---- starting a run at a chosen floor ----
 startRun=function(sec,at){clearOz();SEC=sec;
@@ -5356,6 +5409,8 @@ function xp(e,n){const k=Math.max(4,Math.min(16,Math.round(3+n/12))),per=n/k;
 function flush(){for(const o of XP)if(!o.done){o.done=true;o.t=o.life;gainXp(o.xp);}XP.length=0;}
 // a little column of the rarity's colour over a drop
 function spark(x,y,z,col){add({x:x+R(-.25,.25),y,z:z+R(-.25,.25),vx:0,vy:R(1,2.2),vz:0,s:R(.04,.08),life:R(.5,.9),grav:0,bounce:0,drag:0,col,glow:1});}
+// a slow mote drifting down, for cold air
+function mote(x,y,z,col){add({x,y,z,vx:R(-.15,.15),vy:R(-.35,-.15),vz:R(-.15,.15),s:R(.025,.05),life:R(3,5),grav:0,bounce:0,drag:0,col,glow:.6});}
 function puff(x,y,z,col,n=10){for(let i=0;i<n;i++){const a=R(0,6.28),v=R(1,3);add({x,y,z,vx:Math.cos(a)*v,vy:R(.5,2.5),vz:Math.sin(a)*v,s:R(.04,.08),life:R(.3,.5),grav:3,col,glow:1});}}
 function tick(dt){let n=0;const px=player.x,pz=player.z;
   for(let i=L.length-1;i>=0;i--){const o=L[i];o.t+=dt;if(o.t>=o.life){L.splice(i,1);continue;}
@@ -5382,7 +5437,7 @@ function itemModel(it){const g=new THREE.Group();let h;
   if(it.kind==='weapon')piv.rotation.z=.35;return g;}
 let last=performance.now();const _vt=window.__vfxTick;
 window.__vfxTick=function(){const t=performance.now(),dt=Math.min(.05,(t-last)/1000);last=t;if(_vt)_vt();if(!paused)tick(dt);};
-window.VOXFX={hit,kill,xp,flush,spark,puff,itemModel};
+window.VOXFX={hit,kill,xp,flush,spark,puff,mote,itemModel};
 // leaving a floor or dying: whatever experience is still in the air is yours
 const _ef=enterFloor;enterFloor=function(...a){flush();L.length=0;return _ef(...a);};
 }
@@ -5559,7 +5614,7 @@ function watch(dt){const p=player;for(const T of TRIG)if(T.t>0)T.t-=dt;
 const _onKill=__hs.onKill;__hs.onKill=function(e){_onKill.call(__hs,e);const at={x:e.x,z:e.z};setTimeout(()=>fire('kill',at),60);};
 // ---- the two buttons ----
 let cd2=0,A2=false,inArt2=false;
-const _sa=startArt;startArt=function(){const p=player,two=A2;A2=false;
+const _sa=startArt;startArt=function(){const p=player,two=A2;A2=false;if(window.__silT&&__silT()>0)return;
   if(!two)return _sa();if(cd2>0||!ARTS.gem2)return;const c1=p.artCd;p.artCd=0;p.eq.weapon.art='gem2';_sa();
   if(p.state==='art'){cd2=p.artCd;inArt2=true;}else p.eq.weapon.art='gem1';p.artCd=c1;};
 const _ua=updArt;updArt=function(dt,vx,vz){const p=player,was=p.phase,st=p.state,key=p.eq.weapon.art;CUR=FXS[key]||null;_ua(dt,vx,vz);
@@ -5575,10 +5630,10 @@ function release(p,key){const P=ARTP[key],fx=FXS[key]||{},base=BASE()*P.mult;
   setTimeout(()=>fire('art'),200);}
 const b1=$('artBtn'),b2=b1.cloneNode(true);b2.id='art2Btn';
 b2.querySelectorAll('[id]').forEach(n=>n.id=n.id.replace(/^a/,'a2'));b1.after(b2);
-{const st=document.createElement('style');st.textContent=`#art2Btn{right:calc(max(14px,env(safe-area-inset-right)) + 84px);bottom:calc(max(18px,env(safe-area-inset-bottom)) + 126px)}#art2Btn.none{display:none}`;document.head.appendChild(st);}
+{const st=document.createElement('style');st.textContent=`#art2Btn{right:calc(max(14px,env(safe-area-inset-right)) + 84px);bottom:calc(max(18px,env(safe-area-inset-bottom)) + 126px)}#art2Btn.none{display:none}.pb.sealed{filter:grayscale(1) brightness(.5);box-shadow:inset 0 0 0 3px #8ab8ff}`;document.head.appendChild(st);}
 b2.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();A2=true;artReq=true;});
 b1.addEventListener('pointerdown',()=>{A2=false;});
-function hud(){const A=ARTS.gem2;b2.classList.toggle('none',!A||!!CAMP);if(!A)return;
+function hud(){const sil=window.__silT&&__silT()>0;b1.classList.toggle('sealed',!!sil);b2.classList.toggle('sealed',!!sil);const A=ARTS.gem2;b2.classList.toggle('none',!A||!!CAMP);if(!A)return;
   const cf=cd2>0?Math.min(1,cd2/A.cd):0;$('a2Name').textContent=A.n;$('a2Cd').textContent='';$('a2Cv').style.height=(cf*100).toFixed(1)+'%';
   const v=cf>0?String(Math.ceil(cd2)):'';const ic=$('a2Ic');if(ic.dataset.v!==v||(!v&&!ic.querySelector('svg')&&$('aIc').querySelector('svg'))){ic.dataset.v=v;ic.innerHTML=v?`<b class="cdn">${v}</b>`:($('aIc').querySelector('svg')?$('aIc').innerHTML:ic.innerHTML);}
   b2.classList.toggle('cool',cf>0);b2.disabled=cf>0;}
@@ -5752,7 +5807,7 @@ const css=`
 `;
 {const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);}
 // ---- the version, small under the title ----
-window.VERSION='v0.1.2';
+window.VERSION='v0.1.3';
 {const v=document.createElement('p');v.id='bVer';v.textContent='残火の塔 討伐 '+VERSION;v.style.cssText='margin:14px 0 0;text-align:center;font-size:11px;letter-spacing:.2em;color:#6a5e4e';$('bTitle').querySelector('.bx').appendChild(v);}
 // ---- the run, kept in this browser so a closed app picks up where it was ----
 const KEY='ashveil_hunt_run';
@@ -5811,9 +5866,9 @@ ETYPES.choir=T('shaman',{name:'聖歌の亡霊',make:()=>V('__vChoir',skeleton({
 Object.assign(XPV,{frostskel:12,frostcrawl:8,nun:15,bell:26,choir:14});
 Object.assign(FOE_N,{frostskel:'凍えた骸',frostcrawl:'凍え這う骸',nun:'白衣の修道女',bell:'鐘撞き',choir:'聖歌の亡霊'});
 // placeholder keeper until she is built
-if(!ETYPES.vermina){ETYPES.vermina=Object.assign({},ETYPES.zalvos,{name:'無音の聖女ヴェルミナ'});XPV.vermina=480;FOE_N.vermina='無音の聖女ヴェルミナ';}
+
 // ---- the look: cold blue stone, polished slabs, blue flames ----
-const LOOK={pal:{tint:[.8,.92,1.14],marble:[.33,.27],rug:[.1,.15,.34],rugB:[.7,.74,.84],frost:[.92,1,1.18]},hemi:[0x8a9ac8,0x10141c,.44],sun:0xc4d4ff,lt:[.5,.72,1.3]};
+const LOOK={pal:{tint:[.8,.92,1.14],marble:[.33,.27],rug:[.1,.15,.34],rugB:[.7,.74,.84],frost:[.92,1,1.18]},hemi:[0x8a9ac8,0x10141c,.44],sun:0xc4d4ff,lt:[.5,.72,1.3],flame:[.5,.75,1.3]};
 window.__secDef(2,{ready:false,seed:0x5E1E7C2B,lvk:[1,2.6,3.0,3.5,4.1,4.7,4.5],bossHp:8000,deep:lv=>lv>=4,theme:'chapel',look:LOOK,
   roles:{
     1:{pool:[['frostskel',30],['frostcrawl',22],['nun',10]],n:[4,5],el:.1},
@@ -5825,8 +5880,18 @@ window.__secDef(2,{ready:false,seed:0x5E1E7C2B,lvk:[1,2.6,3.0,3.5,4.1,4.7,4.5],b
   // rows of pews where you arrive, and in the treasure rooms
   extras:(lv)=>{for(const r of ROOMS.filter(r=>r.type==='start'||r.type==='treasure'))if(r.x1-r.x0>=9&&r.z1-r.z0>=7)pews(r);},
   drops:{shallow:{sets:['frostmonk'],weps:['frostgs']},deep:{sets:['frostmonk','belfry','belfry'],weps:['frostgs','bellgs','bellgs']}},
+  // light through tall windows: pale shafts and coloured pools on the floor, in the bigger rooms
+  post:(lv)=>{const big=ROOMS.filter(r=>(r.x1-r.x0)*(r.z1-r.z0)>=70||r.boss);let n=0;
+    for(const r of big){const k=r.boss?3:2;for(let i=0;i<k;i++){const x=r.x0+1.5+((i+.5)/k)*(r.x1-r.x0-3),z=r.z0+1.6;
+      const sh=new THREE.Mesh(new THREE.PlaneGeometry(1.5,8),new THREE.MeshBasicMaterial({color:0x6a88c8,transparent:true,opacity:.1,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
+      sh.position.set(x+1.3,3.6,z+1.4);sh.rotation.set(-.42,0,.18);sh.userData.noCast=true;floorG.add(sh);
+      const cols=[0x5a7ad8,0x8a6ad8,0xd8b860];const pool=new THREE.Mesh(new THREE.CircleGeometry(1.1,20),new THREE.MeshBasicMaterial({color:cols[(i+n)%3],transparent:true,opacity:.16,blending:THREE.AdditiveBlending,depthWrite:false}));
+      pool.rotation.x=-Math.PI/2;pool.position.set(x+2.6,.03,z+3);pool.scale.set(1,1.5,1);floorG.add(pool);n++;}}},
   boon:{n:'聖堂の静寂',d:'与えるダメージ +10%',run:x=>{x.dmgB=(x.dmgB||0)+.1;}}});
 }
+
+// cold air: motes drifting down around you while you are in this section
+setInterval(()=>{if(!SEC||SEC.id!==2||paused||!window.VOXFX)return;for(let i=0;i<2;i++)VOXFX.mote(camPos.x+rnd(-7,7),rnd(3,5),camPos.z+rnd(-7,7),[.75,.85,1.1]);},120);
 
 // ================= item thumbnails (rendered once per item look, cached) + the richer HUD =================
 {

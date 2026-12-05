@@ -107,7 +107,7 @@ function watch(dt){const p=player;for(const T of TRIG)if(T.t>0)T.t-=dt;
 const _onKill=__hs.onKill;__hs.onKill=function(e){_onKill.call(__hs,e);const at={x:e.x,z:e.z};setTimeout(()=>fire('kill',at),60);};
 // ---- the two buttons ----
 let cd2=0,A2=false,inArt2=false;
-const _sa=startArt;startArt=function(){const p=player,two=A2;A2=false;
+const _sa=startArt;startArt=function(){const p=player,two=A2;A2=false;if(window.__silT&&__silT()>0)return;
   if(!two)return _sa();if(cd2>0||!ARTS.gem2)return;const c1=p.artCd;p.artCd=0;p.eq.weapon.art='gem2';_sa();
   if(p.state==='art'){cd2=p.artCd;inArt2=true;}else p.eq.weapon.art='gem1';p.artCd=c1;};
 const _ua=updArt;updArt=function(dt,vx,vz){const p=player,was=p.phase,st=p.state,key=p.eq.weapon.art;CUR=FXS[key]||null;_ua(dt,vx,vz);
@@ -123,10 +123,10 @@ function release(p,key){const P=ARTP[key],fx=FXS[key]||{},base=BASE()*P.mult;
   setTimeout(()=>fire('art'),200);}
 const b1=$('artBtn'),b2=b1.cloneNode(true);b2.id='art2Btn';
 b2.querySelectorAll('[id]').forEach(n=>n.id=n.id.replace(/^a/,'a2'));b1.after(b2);
-{const st=document.createElement('style');st.textContent=`#art2Btn{right:calc(max(14px,env(safe-area-inset-right)) + 84px);bottom:calc(max(18px,env(safe-area-inset-bottom)) + 126px)}#art2Btn.none{display:none}`;document.head.appendChild(st);}
+{const st=document.createElement('style');st.textContent=`#art2Btn{right:calc(max(14px,env(safe-area-inset-right)) + 84px);bottom:calc(max(18px,env(safe-area-inset-bottom)) + 126px)}#art2Btn.none{display:none}.pb.sealed{filter:grayscale(1) brightness(.5);box-shadow:inset 0 0 0 3px #8ab8ff}`;document.head.appendChild(st);}
 b2.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();A2=true;artReq=true;});
 b1.addEventListener('pointerdown',()=>{A2=false;});
-function hud(){const A=ARTS.gem2;b2.classList.toggle('none',!A||!!CAMP);if(!A)return;
+function hud(){const sil=window.__silT&&__silT()>0;b1.classList.toggle('sealed',!!sil);b2.classList.toggle('sealed',!!sil);const A=ARTS.gem2;b2.classList.toggle('none',!A||!!CAMP);if(!A)return;
   const cf=cd2>0?Math.min(1,cd2/A.cd):0;$('a2Name').textContent=A.n;$('a2Cd').textContent='';$('a2Cv').style.height=(cf*100).toFixed(1)+'%';
   const v=cf>0?String(Math.ceil(cd2)):'';const ic=$('a2Ic');if(ic.dataset.v!==v||(!v&&!ic.querySelector('svg')&&$('aIc').querySelector('svg'))){ic.dataset.v=v;ic.innerHTML=v?`<b class="cdn">${v}</b>`:($('aIc').querySelector('svg')?$('aIc').innerHTML:ic.innerHTML);}
   b2.classList.toggle('cool',cf>0);b2.disabled=cf>0;}

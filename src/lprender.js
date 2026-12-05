@@ -247,6 +247,6 @@ place=function(o,mv,dt,t){const c=o.c;if(o===player&&window.__heroPre)__heroPre(
 // a section's look: the atlas, the sky and ground fill, the moonlight, and a tint on every torch
 const DEFTH={hemi:[0x6a7088,0x1a1614,.32],sun:0xb0b8e0,lt:null};
 function theme(name,def){def=def||DEFTH;if(THEME.name===name)return;THEME.name=name;if(!ATLS[name])ATLS[name]=mkAtlas(def.pal||null);ATL=ATLS[name];
-  floorMat.map=ATL;wallMat.map=ATL;floorMat.needsUpdate=wallMat.needsUpdate=true;const H=def.hemi||DEFTH.hemi;hemi.color.setHex(H[0]);hemi.groundColor.setHex(H[1]);hemi.intensity=H[2];sun.color.setHex(def.sun||DEFTH.sun);THEME.lt=def.lt||null;}
+  floorMat.map=ATL;wallMat.map=ATL;floorMat.needsUpdate=wallMat.needsUpdate=true;const H=def.hemi||DEFTH.hemi;hemi.color.setHex(H[0]);hemi.groundColor.setHex(H[1]);hemi.intensity=H[2];sun.color.setHex(def.sun||DEFTH.sun);THEME.lt=def.lt||null;window.__flameCol=def.flame||null;}
 window.__lpr={on:ON,theme,BONES,render,walls:lpWalls,sun,hemi,PL};
 }

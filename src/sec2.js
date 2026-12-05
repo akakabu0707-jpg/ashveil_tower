@@ -29,9 +29,9 @@ ETYPES.choir=T('shaman',{name:'聖歌の亡霊',make:()=>V('__vChoir',skeleton({
 Object.assign(XPV,{frostskel:12,frostcrawl:8,nun:15,bell:26,choir:14});
 Object.assign(FOE_N,{frostskel:'凍えた骸',frostcrawl:'凍え這う骸',nun:'白衣の修道女',bell:'鐘撞き',choir:'聖歌の亡霊'});
 // placeholder keeper until she is built
-if(!ETYPES.vermina){ETYPES.vermina=Object.assign({},ETYPES.zalvos,{name:'無音の聖女ヴェルミナ'});XPV.vermina=480;FOE_N.vermina='無音の聖女ヴェルミナ';}
+
 // ---- the look: cold blue stone, polished slabs, blue flames ----
-const LOOK={pal:{tint:[.8,.92,1.14],marble:[.33,.27],rug:[.1,.15,.34],rugB:[.7,.74,.84],frost:[.92,1,1.18]},hemi:[0x8a9ac8,0x10141c,.44],sun:0xc4d4ff,lt:[.5,.72,1.3]};
+const LOOK={pal:{tint:[.8,.92,1.14],marble:[.33,.27],rug:[.1,.15,.34],rugB:[.7,.74,.84],frost:[.92,1,1.18]},hemi:[0x8a9ac8,0x10141c,.44],sun:0xc4d4ff,lt:[.5,.72,1.3],flame:[.5,.75,1.3]};
 window.__secDef(2,{ready:false,seed:0x5E1E7C2B,lvk:[1,2.6,3.0,3.5,4.1,4.7,4.5],bossHp:8000,deep:lv=>lv>=4,theme:'chapel',look:LOOK,
   roles:{
     1:{pool:[['frostskel',30],['frostcrawl',22],['nun',10]],n:[4,5],el:.1},
@@ -43,5 +43,15 @@ window.__secDef(2,{ready:false,seed:0x5E1E7C2B,lvk:[1,2.6,3.0,3.5,4.1,4.7,4.5],b
   // rows of pews where you arrive, and in the treasure rooms
   extras:(lv)=>{for(const r of ROOMS.filter(r=>r.type==='start'||r.type==='treasure'))if(r.x1-r.x0>=9&&r.z1-r.z0>=7)pews(r);},
   drops:{shallow:{sets:['frostmonk'],weps:['frostgs']},deep:{sets:['frostmonk','belfry','belfry'],weps:['frostgs','bellgs','bellgs']}},
+  // light through tall windows: pale shafts and coloured pools on the floor, in the bigger rooms
+  post:(lv)=>{const big=ROOMS.filter(r=>(r.x1-r.x0)*(r.z1-r.z0)>=70||r.boss);let n=0;
+    for(const r of big){const k=r.boss?3:2;for(let i=0;i<k;i++){const x=r.x0+1.5+((i+.5)/k)*(r.x1-r.x0-3),z=r.z0+1.6;
+      const sh=new THREE.Mesh(new THREE.PlaneGeometry(1.5,8),new THREE.MeshBasicMaterial({color:0x6a88c8,transparent:true,opacity:.1,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
+      sh.position.set(x+1.3,3.6,z+1.4);sh.rotation.set(-.42,0,.18);sh.userData.noCast=true;floorG.add(sh);
+      const cols=[0x5a7ad8,0x8a6ad8,0xd8b860];const pool=new THREE.Mesh(new THREE.CircleGeometry(1.1,20),new THREE.MeshBasicMaterial({color:cols[(i+n)%3],transparent:true,opacity:.16,blending:THREE.AdditiveBlending,depthWrite:false}));
+      pool.rotation.x=-Math.PI/2;pool.position.set(x+2.6,.03,z+3);pool.scale.set(1,1.5,1);floorG.add(pool);n++;}}},
   boon:{n:'聖堂の静寂',d:'与えるダメージ +10%',run:x=>{x.dmgB=(x.dmgB||0)+.1;}}});
 }
+
+// cold air: motes drifting down around you while you are in this section
+setInterval(()=>{if(!SEC||SEC.id!==2||paused||!window.VOXFX)return;for(let i=0;i<2;i++)VOXFX.mote(camPos.x+rnd(-7,7),rnd(3,5),camPos.z+rnd(-7,7),[.75,.85,1.1]);},120);

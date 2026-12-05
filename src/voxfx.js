@@ -33,6 +33,8 @@ function xp(e,n){const k=Math.max(4,Math.min(16,Math.round(3+n/12))),per=n/k;
 function flush(){for(const o of XP)if(!o.done){o.done=true;o.t=o.life;gainXp(o.xp);}XP.length=0;}
 // a little column of the rarity's colour over a drop
 function spark(x,y,z,col){add({x:x+R(-.25,.25),y,z:z+R(-.25,.25),vx:0,vy:R(1,2.2),vz:0,s:R(.04,.08),life:R(.5,.9),grav:0,bounce:0,drag:0,col,glow:1});}
+// a slow mote drifting down, for cold air
+function mote(x,y,z,col){add({x,y,z,vx:R(-.15,.15),vy:R(-.35,-.15),vz:R(-.15,.15),s:R(.025,.05),life:R(3,5),grav:0,bounce:0,drag:0,col,glow:.6});}
 function puff(x,y,z,col,n=10){for(let i=0;i<n;i++){const a=R(0,6.28),v=R(1,3);add({x,y,z,vx:Math.cos(a)*v,vy:R(.5,2.5),vz:Math.sin(a)*v,s:R(.04,.08),life:R(.3,.5),grav:3,col,glow:1});}}
 function tick(dt){let n=0;const px=player.x,pz=player.z;
   for(let i=L.length-1;i>=0;i--){const o=L[i];o.t+=dt;if(o.t>=o.life){L.splice(i,1);continue;}
@@ -59,7 +61,7 @@ function itemModel(it){const g=new THREE.Group();let h;
   if(it.kind==='weapon')piv.rotation.z=.35;return g;}
 let last=performance.now();const _vt=window.__vfxTick;
 window.__vfxTick=function(){const t=performance.now(),dt=Math.min(.05,(t-last)/1000);last=t;if(_vt)_vt();if(!paused)tick(dt);};
-window.VOXFX={hit,kill,xp,flush,spark,puff,itemModel};
+window.VOXFX={hit,kill,xp,flush,spark,puff,mote,itemModel};
 // leaving a floor or dying: whatever experience is still in the air is yours
 const _ef=enterFloor;enterFloor=function(...a){flush();L.length=0;return _ef(...a);};
 }

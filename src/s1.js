@@ -79,10 +79,10 @@ enterFloor=function(lv,...a){window.__tOut=false;const D=cur();
   if(D&&lv>=1){RUNSEED=D.seed;lastFire=lv;window.__dropDeep=D.deep?D.deep(lv):true;const dp=D.drops&&(window.__dropDeep||lv>SEC.floors?D.drops.deep:D.drops.shallow);window.__dropPool=dp||null;}
   _ef(lv,...a);
   if(!D)return;
-  if(lv===SEC.floors+1){const rm=ROOMS.find(r=>r.boss);if(rm&&rm.spawns[0])rm.spawns[0][3]=Object.assign({},rm.spawns[0][3]||{},{hpTo:D.bossHp});if(D.hall)D.hall(rm);return;}
+  if(lv===SEC.floors+1){const rm=ROOMS.find(r=>r.boss);if(rm&&rm.spawns[0])rm.spawns[0][3]=Object.assign({},rm.spawns[0][3]||{},{hpTo:D.bossHp});if(D.hall)D.hall(rm);if(D.post)D.post(lv);return;}
   if(lv<1||lv>SEC.floors)return;
   seeded((D.seed^Math.imul(lv,0x27d4eb2d))>>>0,()=>extras(D,lv));
-  respawn(D,lv);
+  respawn(D,lv);if(D.post)D.post(lv);
   if(SEC.wp.includes(lv)&&wpSet(SEC.id,lv))setTimeout(()=>toast(`転送点：${lv}階から出撃できるようになった`,'#ffc488'),1400);};
 // ---- starting a run at a chosen floor ----
 startRun=function(sec,at){clearOz();SEC=sec;
