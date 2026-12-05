@@ -9,7 +9,7 @@ const AC={plate:{sets:['wander','knight','blackiron','grave'],imp:'arm',v:[22,40
   leather:{sets:['hunter','thief','emberp'],imp:'eva',v:[30,55,40],n:['革帽子','革鎧','革の長靴']},cloth:{sets:['pilgrim','ashpriest','rags'],imp:'st',v:[6,12,8],imp2:'ult',v2:[3,6,4],n:['頭巾','法衣','脚絆']}};
 const RINGB={iron:{n:'鉄の指輪',imp:'life',v:[8,14]},ruby:{n:'紅玉の指輪',imp:'fire',v:[2,4]},sapph:{n:'青玉の指輪',imp:'cold',v:[2,4]},topaz:{n:'黄玉の指輪',imp:'light',v:[1,6]},bone:{n:'骨の指輪',imp:'crit',v:[1,1.5]}};
 window.__hsBases={WB,AC};AC.plate.v=[22,40,28,18];AC.plate.n=['兜','鎧','脚甲','盾'];AC.plate.sets=['rusted','gateknight','ashwarden'];
-WB.rustgs={n:'錆びた大剣',art:'slam'};WB.sunclv={n:'黒陽の大剣',art:'slam'};WB.ashgs={n:'灰守の大剣',art:'slam'};WB.embersword={n:'残火の大剣',art:'slam'};
+WB.rustgs={n:'錆びた大剣',art:'slam'};WB.frostgs={n:'霜刃の大剣',art:'pierce'};WB.bellgs={n:'鐘鳴りの大剣',art:'slam'};WB.sunclv={n:'黒陽の大剣',art:'slam'};WB.ashgs={n:'灰守の大剣',art:'slam'};WB.embersword={n:'残火の大剣',art:'slam'};
 var DROPW=['rustgs','embersword','ashgs','greatsword'];WB.rustsword={n:'錆びた直剣',art:'pierce'};AC.cloth.sets.push('hollow');
 const SLOTN={weapon:'武器',head:'頭',body:'胴',legs:'脚',shield:'盾',ring:'指輪'};
 // ---------- modifiers: [item level needed, min, max] per tier, best last ----------
@@ -51,10 +51,10 @@ function rollMod(it,ilvl,taken){const pool=Object.keys(MOD).filter(k=>okOn(k,it)
   const w=tiers.map((_,i)=>1/(1+i*.9));let r=Math.random()*w.reduce((a,b)=>a+b,0),ti=0;for(;ti<tiers.length-1;ti++){r-=w[ti];if(r<=0)break;}
   const T=tiers[ti];taken.add(M.g);return{k,t:ti,v:r1(T[1],T[2],M.dec)};}
 function baseItem(kind,ilvl){
-  if(kind==='weapon'){const id=pick(DROPW.filter(k=>window.__dropDeep!==false||!/^(ashgs|embersword)$/.test(k)));return{uid:UID++,kind,base:id,ilvl,art:WB[id].art};}
+  if(kind==='weapon'){const DP=window.__dropPool,id=DP?pick(DP.weps):pick(DROPW.filter(k=>window.__dropDeep!==false||!/^(ashgs|embersword)$/.test(k)));return{uid:UID++,kind,base:id,ilvl,art:WB[id].art};}
   if(kind==='ring'){const id=pick(Object.keys(RINGB)),B=RINGB[id];return{uid:UID++,kind,base:id,ilvl,imp:{k:B.imp,v:r1(B.v[0],B.v[1],B.imp==='crit')}};}
   const cls='plate',slot=pick(ASL),A=AC[cls],si=ASL.indexOf(slot);
-  return{uid:UID++,kind:'armor',slot,cls,set:pick([...new Set(A.sets)].filter(k=>k==='rusted'||window.__dropDeep!==false)),ilvl,imp:{k:A.imp,v:Math.round(A.v[si]*(1+ilvl/40))},imp2:A.imp2?{k:A.imp2,v:A.v2[si]}:null};}
+  return{uid:UID++,kind:'armor',slot,cls,set:window.__dropPool?pick(window.__dropPool.sets):pick([...new Set(A.sets)].filter(k=>k==='rusted'||window.__dropDeep!==false)),ilvl,imp:{k:A.imp,v:Math.round(A.v[si]*(1+ilvl/40))},imp2:A.imp2?{k:A.imp2,v:A.v2[si]}:null};}
 const nPre=it=>it.mods.filter(m=>MOD[m.k].p).length,nSuf=it=>it.mods.filter(m=>!MOD[m.k].p).length;
 function addMod(it,isP){const taken=new Set(it.mods.map(m=>MOD[m.k].g));const pool=Object.keys(MOD).filter(k=>!!MOD[k].p===isP&&okOn(k,it)&&!taken.has(MOD[k].g)&&MOD[k].tr[0][0]<=it.ilvl);
   if(!pool.length)return false;const k=pick(pool),M=MOD[k],tiers=M.tr.filter(t=>t[0]<=it.ilvl);const w=tiers.map((_,i)=>1/(1+i*.9));let r=Math.random()*w.reduce((a,b)=>a+b,0),ti=0;for(;ti<tiers.length-1;ti++){r-=w[ti];if(r<=0)break;}

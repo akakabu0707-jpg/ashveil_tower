@@ -118,6 +118,61 @@ function vZalvos(st){const M=mt(st),CH=C(0x4a4038),CHL=C(0x6a5e52),CHD=C(0x221c1
     for(let y=9;y<42;y++){const w=y<37?3:y<40?2:1;for(let x=-w;x<=w;x++)b.set(x,y,0,x===0?(y%2?EM:EMH):Math.abs(x)===w?CHD:BL);}b.set(0,42,0,EM);return b;},M);
   return st;}
 window.__vZalvos=vZalvos;
+// ---------------- 沈黙の聖堂層: the silent cathedral's dead ----------------
+const CLW=C(0xd8dce4),CLG=C(0x9aa2b0),CLDK=C(0x5a6272),SIL=C(0xb8c4d4),SID=C(0x6a7484),BR=C(0xa07a3a),BRD=C(0x6a4a20),BLU=C(0x3a5a9a),BLD=C(0x223660),
+  ICE=[.75,.92,1.25],ICEH=[1.1,1.3,1.6],BONEC=C(0xc8d4e0),BONED=C(0x8a98a8),EYEB=[.6,1.2,2.4],DKC=[.03,.03,.05];
+const cloth=(base,seed)=>(i,j,k,w,h,d,x,y,z)=>sh(base,.86+.2*hsh(x>>1,y,z>>1,seed)-((x+z)%3===0?.06:0));
+function sword(st){return st.tip&&st.tip.parent;}
+// a hooded sister, robed to the floor; she steps through the air behind you
+function vNun(st){const M=mt(st),sw=sword(st);stripAll(st.g);const S=.04;
+  put(st,st.head,'nuH',()=>{const b=VB(S);b.box(-5,0,-5,10,11,10,(i,j,k,w,h,d,x,y,z)=>{if(z>=3&&x>=-3&&x<=2&&y>=2&&y<=7)return z===4?null:(y===5&&(x===-2||x===1))?EYEB:DKC;return cloth(CLW,1)(0,0,0,0,0,0,x,y,z);});
+    b.box(-4,11,-4,8,1,8,cloth(CLW,2));b.box(-5,-2,-6,10,4,2,cloth(CLG,3));for(let x=-5;x<5;x++)b.set(x,1,5,BLU);return b;},M);
+  put(st,st.torso,'nuT',()=>{const b=VB(S);b.box(-6,0,-4,12,13,8,(i,j,k,w,h,d,x,y,z)=>x===-1||x===0?(y>3?BLU:BLD):cloth(CLW,4)(0,0,0,0,0,0,x,y,z));
+    b.box(-1,4,4,2,3,1,SIL);b.set(-1,3,4,SID).set(0,3,4,SID);return b;},M);
+  put(st,st.hips,'nuS',()=>{const b=VB(S);for(let y=-26;y<=1;y++){const w=6+Math.floor((1-y)/5),d=4+Math.floor((1-y)/7);for(let x=-w;x<w;x++)for(let z=-d;z<d;z++){if(!(x===-w||x===w-1||z===-d||z===d-1||y===1||y===-26))continue;
+    b.set(x,y,z,y<-23?CLDK:(x===-1||x===0)&&z===d-1?BLU:cloth(CLW,5)(0,0,0,0,0,0,x,y,z));}}return b;},M);
+  for(const[a,sd]of[[st.armL,-1],[st.armR,1]]){put(st,a.sh,'nuA1'+sd,()=>VB(S).box(-2,-8,-2,5,9,5,cloth(CLW,6)),M);
+    put(st,a.el,'nuA2',()=>{const b=VB(S);for(let y=-8;y<=0;y++){const w=2+Math.floor(-y/3);b.box(-w,y,-w,w*2+1,1,w*2+1,(i,j,k,ww,h,d,x,yy,z)=>(Math.abs(x)===w||Math.abs(z)===w)?(yy===-8?BLU:cloth(CLW,7)(0,0,0,0,0,0,x,yy,z)):null);}return b;},M);
+    put(st,a.hand,'nuA3',()=>VB(S).box(-1,-3,-1,3,3,3,BONEC),M);}
+  if(sw)put(st,sw,'nuSw',()=>{const b=VB(S);b.box(0,0,0,1,7,1,BLD);b.box(-1,7,-1,3,1,3,SIL);for(let y=8;y<30;y++){const c=Math.round(Math.sin((y-8)/22*1.4)*4);b.set(c,y,0,y%3?SIL:CLW);b.set(c+1,y,0,ICE);}return b;},M);
+  return st;}
+// a bell-ringer bent under his bell: an old bronze bell for a helm, another on a pole
+function vBell(st){const M=mt(st),sw=sword(st);stripAll(st.g);const S=.04;
+  put(st,st.head,'blH',()=>{const b=VB(S);b.box(-4,0,-4,8,7,8,(i,j,k,w,h,d,x,y,z)=>z===3&&y>=2&&y<=4&&(x===-2||x===1)?EYEB:noisy(BONEC,.08,1)(0,0,0,0,0,0,x,y,z));
+    for(let y=6;y<13;y++){const r=y<7?5:y<10?4:3;for(let x=-r;x<r;x++)for(let z=-r;z<r;z++){if(!(x===-r||x===r-1||z===-r||z===r-1||y===13))continue;b.set(x,y,z,y===6?BRD:(x+y)%4?BR:BRD);}}b.box(-1,13,-1,2,2,2,BRD);return b;},M);
+  put(st,st.jaw,'blJ',()=>VB(S).box(-3,-2,0,6,2,4,BONED),M);
+  put(st,st.torso,'blT',()=>{const b=VB(S);b.box(-7,0,-5,14,13,10,(i,j,k,w,h,d,x,y,z)=>y>9&&z<0?cloth(BLD,8)(0,0,0,0,0,0,x,y,z):cloth(BLU,9)(0,0,0,0,0,0,x,y,z));
+    b.box(-8,10,-6,16,3,11,cloth(CLDK,10));b.box(-7,2,-5,14,1,10,C(0x8a7a58));for(const x of[-5,-1,3])b.box(x,-1,5,2,3,1,(i,j)=>j===0?BRD:BR);return b;},M);
+  put(st,st.hips,'blS',()=>{const b=VB(S);for(let x=-7;x<7;x++)for(let z=-5;z<5;z++){if(!(x===-7||x===6||z===-5||z===4))continue;for(let y=-12;y<=0;y++)b.set(x,y,z,y===-12?BLD:cloth(BLU,11)(0,0,0,0,0,0,x,y,z));}return b;},M);
+  for(const[a,sd]of[[st.armL,-1],[st.armR,1]]){put(st,a.sh,'blA1'+sd,()=>VB(S).box(-2,-8,-2,5,9,5,cloth(BLU,12)).box(-3,-1,-3,7,3,7,BRD),M);
+    put(st,a.el,'blA2',()=>VB(S).box(-1,-8,-1,3,8,3,BONEC).box(-2,-3,-2,5,3,5,cloth(CLDK,13)),M);put(st,a.hand,'blA3',()=>VB(S).box(-2,-3,-2,4,4,4,BONEC),M);}
+  for(const l of[st.legL,st.legR]){put(st,l.hp,'blL1',()=>VB(S).box(-1,-10,-1,3,10,3,BONEC),M);put(st,l.kn,'blL2',()=>VB(S).box(-1,-9,-1,3,9,3,BONED),M);put(st,l.an,'blL3',()=>VB(S).box(-2,-1,-2,4,2,6,BRD),M);}
+  // the striker: a long beam of wood, banded in bronze, swung like a ram
+  if(sw)put(st,sw,'blSw',()=>{const b=VB(S);b.box(0,-4,0,1,26,1,C(0x3a2a1a));const WD=C(0x6a4a2a),WL=C(0x8a6438);
+    b.box(-3,22,-9,6,6,18,(i,j,k,w,h,d,x,y,z)=>(z===-9||z===8)?C(0x4a3420):(z===-6||z===5)?BR:(y+x+z)%3?WD:WL);b.box(-1,21,-1,2,1,2,BRD);return b;},M);
+  return st;}
+// a spirit of the choir: no feet, an open hymnal, a mouth that glows when it sings
+function vChoir(st){const M=mt(st);stripAll(st.g);const S=.04;const SP=C(0xa8c0e8),SPD=C(0x6a84b8);
+  put(st,st.head,'chH',()=>{const b=VB(S);b.box(-4,0,-4,8,9,8,(i,j,k,w,h,d,x,y,z)=>{if(z===3){if(y===5&&(x===-2||x===1))return EYEB;if(y===2&&x>=-1&&x<=0)return ICEH;if(y>=1&&y<=6&&x>=-3&&x<=2)return DKC;}return cloth(SP,14)(0,0,0,0,0,0,x,y,z);});
+    b.box(-5,8,-5,10,2,10,cloth(SPD,15));return b;},M);
+  put(st,st.torso,'chT',()=>{const b=VB(S);b.box(-5,0,-3,10,12,6,cloth(SP,16));for(let x=-6;x<6;x++)for(let z=-4;z<4;z++)if(x===-6||x===5||z===-4||z===3)b.set(x,11,z,(x+z)%2?CLW:CLG);return b;},M);
+  put(st,st.hips,'chS',()=>{const b=VB(S);for(let y=-20;y<=0;y++){const w=5+Math.floor(-y/6),d=3+Math.floor(-y/8);for(let x=-w;x<w;x++)for(let z=-d;z<d;z++){if(!(x===-w||x===w-1||z===-d||z===d-1))continue;if(y<-12&&hsh(x,y,z,17)<(-12-y)/9)continue;b.set(x,y,z,cloth(y<-10?SPD:SP,18)(0,0,0,0,0,0,x,y,z));}}return b;},M);
+  for(const[a,sd]of[[st.armL,-1],[st.armR,1]]){put(st,a.sh,'chA1'+sd,()=>VB(S).box(-2,-8,-2,4,9,4,cloth(SP,19)),M);put(st,a.el,'chA2',()=>VB(S).box(-2,-7,-2,4,7,4,cloth(SPD,20)),M);
+    put(st,a.hand,'chA3'+sd,()=>{const b=VB(S).box(-1,-2,-1,2,2,2,ICE);if(sd<0)b.box(-3,-4,0,6,1,4,(i,j,k)=>i===3?BRD:CLW).box(-3,-5,0,6,1,4,BLD);return b;},M);}
+  return st;}
+// the cold dead: pale bones, frost on the shoulders and along the spine
+function vFrost(st){const M=mt(st),sw=sword(st);stripAll(st.g);const S=.04;const BN=(x,y,z)=>hsh(x,y,z,21)<.08?ICE:noisy(BONEC,.08,22)(0,0,0,0,0,0,x,y,z);
+  put(st,st.head,'frH',()=>{const b=VB(S);b.box(-4,0,-4,8,8,8,(i,j,k,w,h,d,x,y,z)=>z===3&&y===4&&(x===-2||x===1)?EYEB:z===3&&y===2&&x>=-2&&x<=1?DKC:BN(x,y,z));for(const[x,z,h]of[[-3,-3,3],[2,-3,4],[-1,-4,5]])for(let y=8;y<8+h;y++)b.set(x,y,z,y===7+h?ICEH:ICE);return b;},M);
+  put(st,st.jaw,'frJ',()=>VB(S).box(-3,-2,0,6,2,4,BONED),M);
+  put(st,st.torso,'frT',()=>{const b=VB(S);b.box(-1,0,-2,2,12,2,BONED);for(const y of[3,5,7,9]){for(let x=-4;x<4;x++)for(let z=-3;z<3;z++)if(x===-4||x===3||z===-3||z===2){if(z===2&&Math.abs(x+.5)<1)continue;b.set(x,y,z,BN(x,y,z));}}
+    for(let y=2;y<12;y+=2)b.set(0,y,-3,ICE).set(0,y+1,-4,ICEH);for(const s of[-1,1])for(let k=0;k<4;k++)b.set(s*(4+k),11+k,0,k===3?ICEH:ICE);return b;},M);
+  put(st,st.hips,'frP',()=>VB(S).box(-4,-2,-2,8,2,4,BONED).box(-5,-6,-3,10,4,6,cloth(CLDK,23)),M);
+  for(const[a,sd]of[[st.armL,-1],[st.armR,1]]){put(st,a.sh,'frA1'+sd,()=>VB(S).box(-1,-8,-1,2,8,2,BONEC).box(-2,-1,-2,4,2,4,ICE),M);put(st,a.el,'frA2',()=>VB(S).box(-1,-7,-1,2,7,2,BONED),M);put(st,a.hand,'frA3',()=>VB(S).box(-1,-2,-1,2,2,2,BONEC),M);}
+  for(const l of[st.legL,st.legR]){put(st,l.hp,'frL1',()=>VB(S).box(-1,-9,-1,2,9,2,BONEC),M);put(st,l.kn,'frL2',()=>VB(S).box(-1,-9,-1,2,9,2,BONED),M);put(st,l.an,'frL3',()=>VB(S).box(-1,-1,-1,3,1,4,BONED),M);}
+  if(sw)put(st,sw,'frSw',()=>{const b=VB(S);b.box(0,0,0,1,6,1,BLD);b.box(-2,6,-1,5,1,3,SID);for(let y=7;y<28;y++){const w=y<25?1:0;for(let x=-w;x<=w;x++)b.set(x,y,0,x===0?ICEH:ICE);}return b;},M);
+  return st;}
+Object.assign(window,{__vNun:vNun,__vBell:vBell,__vChoir:vChoir,__vFrost:vFrost});
+
 window.__vc={vOoze,vMimic,vImp,vKing};
 // hook the builders (after the old ones are defined; the creature voxelifier stays as fallback for the rest)
 const _oz=ooze;ooze=function(color){const st=_oz(color);try{return vOoze(st,color);}catch(e){console.error(e);return st;}};

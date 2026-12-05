@@ -76,7 +76,7 @@ window.__wpOf=wpOf;
 const _ef=enterFloor;
 enterFloor=function(lv,...a){window.__tOut=false;const D=cur();
   if(window.__lpr&&__lpr.theme)__lpr.theme(D?D.theme:'ash',D&&D.look);
-  if(D&&lv>=1){RUNSEED=D.seed;lastFire=lv;window.__dropDeep=D.deep?D.deep(lv):true;}
+  if(D&&lv>=1){RUNSEED=D.seed;lastFire=lv;window.__dropDeep=D.deep?D.deep(lv):true;const dp=D.drops&&(window.__dropDeep||lv>SEC.floors?D.drops.deep:D.drops.shallow);window.__dropPool=dp||null;}
   _ef(lv,...a);
   if(!D)return;
   if(lv===SEC.floors+1){const rm=ROOMS.find(r=>r.boss);if(rm&&rm.spawns[0])rm.spawns[0][3]=Object.assign({},rm.spawns[0][3]||{},{hpTo:D.bossHp});if(D.hall)D.hall(rm);return;}
@@ -118,5 +118,5 @@ const _er=endRun;endRun=function(won,...a){const r=_er(won,...a);const H=__hs.HS
   if(won&&B&&!H.x.boons.includes(SEC.id)){H.x.boons.push(SEC.id);B.run(H.x);__hs.save();
     setTimeout(()=>{$('brD').insertAdjacentHTML('afterbegin',`<p class="r3">守り手の遺したもの ─ ${B.n}：${B.d}</p><p class="em">野営地のオズに頼めば、鞄か倉庫を一度だけ広げられるようになった</p>`);},3700);}
   return r;};
-const _ec=enterCamp;enterCamp=function(...a){window.__dropDeep=undefined;if(window.__lpr&&__lpr.theme)__lpr.theme('ash');return _ec(...a);};
+const _ec=enterCamp;enterCamp=function(...a){window.__dropDeep=undefined;window.__dropPool=null;if(window.__lpr&&__lpr.theme)__lpr.theme('ash');return _ec(...a);};
 }

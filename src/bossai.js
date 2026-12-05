@@ -223,6 +223,12 @@ XPV.zalvos=320;FOE_N.zalvos='陽喰らいのザルヴォス';
 // 灰の槍騎士 as a 3F elite, on the standard body: the thrust chain, the charge, the spin, the long skewer (no wounded-phase arts)
 ETYPES.lancerE={...ETYPES.lancer,name:'灰の槍騎士',boss:false,hp:110,scale:1.35,make:()=>buildHero({weapon:mkW('spear'),head:mkA('gateknight','head'),body:mkA('gateknight','body'),legs:mkA('gateknight','legs'),shield:mkA('gateknight','shield')})};
 XPV.lancerE=60;FOE_N.lancerE='灰の槍騎士';
+// 沈黙の聖堂層: the bell-ringer's moves — a heavy swing, and the toll: rings of sound spreading from where the bell strikes
+const iceFx=n=>(e,s)=>{if(window.VOXFX){for(let i=0;i<n;i++){let x=s.x,z=s.z;if(s.t==='circle'){const a=rnd(0,6.28),d=Math.sqrt(Math.random())*s.r;x+=Math.cos(a)*d;z+=Math.sin(a)*d;}else if(s.t==='sector'){const a=s.ang+rnd(-s.arc,s.arc),d=rnd(s.r0||0,s.r);x+=Math.sin(a)*d;z+=Math.cos(a)*d;}VOXFX.spark(x,rnd(.05,.5),z,pick([[.7,.85,1.2],[.9,1,1.3],[.5,.7,1.1]]));}}shake=Math.max(shake,.22);};
+const BM={swing:{wind:S(.85),act:.2,rec:.75,dmg:30,reach:2,arc:1.6,lunge:.45,W:KP2.swW,S:KP2.swS},
+  toll:{wind:S(1.35),act:.25,rec:1.15,dmg:34,reach:4,arc:7,noHit:true,big:true,W:KP2.rendW,S:KP2.rendS,pose:slamPose,
+    zone:{lead:1.05,at:.55,build:e=>{const[x,z]=fwd(e,1.2);return[C(x,z,4.6)];},split:s=>[C(s.x,s.z,1.6),ring(s.x,s.z,1.6,3.1,.34),ring(s.x,s.z,3.1,4.6,.68)],fx:iceFx(34)}}};
+window.__BM=BM;window.__iceFx=iceFx;window.__zoneC=C;
 const MOVES={
   lancerE:{atk:LM.t1,pick(e,g){if(g<2.2)return choose(e,[[LM.t1,4],[LM.spin,1.5],[LM.skewer,1]]);if(g<7)return choose(e,[[LM.charge,3],[LM.skewer,1.5],[null,3]]);return choose(e,[[LM.charge,2],[null,3]]);}},
   zalvos:{atk:KM.cut,pick(e,g){return planPick(e,g,ZTABLE);}},
