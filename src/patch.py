@@ -141,7 +141,7 @@ rep("if(on&&!GATE.blk.length){for(let i=-2;i<=2;i++){const b=[GATE.x+i*.75,GATE.
 rep("const south=dr.side==='s',H=dr.side==='n'?3.4:south?.9:2.4,","const south=dr.side==='s'||dr.side==='e',H=(dr.side==='n'||dr.side==='w')?3.4:.9,")
 
 party=open('bossai.js').read()+'\n'+open('party3d.js').read()+'\n'+open('hs.js').read()+'\n'+open('mobs.js').read()+'\n'+open('lowpoly.js').read()+'\n'+open('vcreat.js').read()+'\nwindow.__FSETS={'+','.join(f'"{f[:-5]}":'+open('../sets/'+f).read() for f in sorted(__import__('os').listdir('../sets')))+'};\n'+open('gear.js').read()+'\n'+open('lprender.js').read()+'\n'+open('skelanim.js').read()+'\n'+open('vfx.js').read()+'\n'+open('heroanim.js').read()
-glue=open('glue.js').read()+'\n'+open('s1.js').read()+'\n'+open('voxfx.js').read()+'\n'+open('gacha.js').read()+'\n'+open('gems.js').read()+'\n'+open('npc.js').read()+'\n'+open('ui2.js').read()
+glue=open('glue.js').read()+'\n'+open('s1.js').read()+'\n'+open('voxfx.js').read()+'\n'+open('gacha.js').read()+'\n'+open('gems.js').read()+'\n'+open('npc.js').read()+'\n'+open('qol.js').read()+'\n'+open('ui2.js').read()
 # inject our ui right before the closing of the html body section (before first <script> that holds the game)
 i=src.index('<script>\n',src.index('<div id="title">'))
 src=src[:i]+ui+'\n'+src[i:]

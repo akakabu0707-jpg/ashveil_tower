@@ -173,13 +173,23 @@ function gemUI(d,it,refresh){if(!it||it.unid||!it.so)return;scan();
   for(let i=0;i<it.so;i++){const g=gs[i],b=document.createElement('button');b.type='button';const role=g&&ROLE.get(g);
     b.className=(g?kindOf(g):'e')+(role&&role.startsWith('使われない')?' dead':'')+(PICK&&PICK.it===it&&PICK.i===i?' on':'');
     b.innerHTML=g?`${esc(gTitle(g))}<small>${esc(role||kindName(g))}</small>`:`空き<small>はめる</small>`;
-    b.onclick=()=>{PICK=PICK&&PICK.it===it&&PICK.i===i?null:{it,i};refresh();};box.appendChild(b);
+    b.onclick=()=>{PICK={it,i};sheet(it,i,refresh);};box.appendChild(b);
     if(i<it.so-1){const l=document.createElement('i');l.className=it.ln[i]?'lk':'gp';box.appendChild(l);}}
-  const btn=d.querySelector('.hsbtn');if(btn)btn.before(box);else d.appendChild(box);
+  const hd=document.createElement('div');hd.className='gskh';hd.textContent='穴をタップして石をはめる（─ はつながり）';
+  const btn=d.querySelector('.hsbtn');if(btn)btn.before(box);else d.appendChild(box);box.before(hd);
   const sm=document.createElement('div');sm.className='gsum';
   sm.innerHTML=`ボタン：${[1,2].map(k=>ARTS['gem'+k]?`<b>${esc(ARTS['gem'+k].n)}</b>`:'─').join('　')}${TRIG.length?`<br>自動：${TRIG.map(T=>`<i>${esc(gTitle(T.g))}${Object.keys(T.fx).length?'＋'+Object.keys(T.fx).length:''}</i>`).join('　')}`:''}`;
-  box.after(sm);
-  if(PICK&&PICK.it===it)picker(sm,it,refresh);}
+  box.after(sm);}
+function sheet(it,i,refresh){const cur=it.gems[i],grp=groups(it).find(g=>g.includes(i))||[i];
+  const mates=grp.filter(j=>j!==i).map(j=>it.gems[j]?gTitle(it.gems[j]):`穴${j+1}（空き）`);
+  const L=k=>H.inv.map((g,j)=>[g,j]).filter(([g])=>g.kind==='gem'&&!g.unid&&kindOf(g)===k);
+  const row=(g,j)=>`<button type="button" data-k="${j}"><img src="${window.__thumb?__thumb(g,64):''}" alt=""><span><b style="color:${GC[kindOf(g)]}">${esc(gName(g))}</b><small>${esc(gDesc(g))}</small></span></button>`;
+  const sec=(k,t)=>{const l=L(k);return l.length?`<h5>${t}</h5>`+l.map(([g,j])=>row(g,j)).join(''):'';};
+  const body=sec('a','戦技石 ─ ボタンで使う（装備の左から2つまで）')+sec('t','発動石 ─ 条件がそろうと勝手に出る')+sec('s','補助石 ─ 同じ線でつながった石に効く');
+  const html=(cur?`<button type="button" class="x" data-k="-1">外す ─ ${esc(gName(cur))}</button>`:'')+(body||'<p>持ち物に石がない。石は未鑑定の包みから出る。</p>');
+  window.__gemSheetClose=()=>{PICK=null;__gemSheet.close();refresh();};
+  __gemSheet.open(`${it.kind==='weapon'?'武器':({head:'頭',body:'胴',legs:'脚',shield:'盾'}[it.slot]||'')}の穴 ${i+1}`,mates.length?`この穴は ${mates.join('・')} とつながっている`:'この穴はどこともつながっていない',html,k=>{
+    const g=k>=0?H.inv[k]:null;if(g)H.inv.splice(k,1);if(cur)H.inv.push(cur);it.gems[i]=g;PICK=null;__gemSheet.close();refresh();});}
 function picker(after,it,refresh){const i=PICK.i,cur=it.gems[i],pk=document.createElement('div');pk.className='gpk';
   const L=k=>H.inv.map((g,j)=>[g,j]).filter(([g])=>g.kind==='gem'&&!g.unid&&kindOf(g)===k);
   const sec=(k,t)=>{const l=L(k);return l.length?`<h4>${t}</h4>`+l.map(([g,j])=>`<button type="button" data-k="${j}" style="color:${GC[k]}">${esc(gName(g))}<small>${esc(gDesc(g))}</small></button>`).join(''):'';};
