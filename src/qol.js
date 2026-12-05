@@ -40,7 +40,7 @@ const css=`
 `;
 {const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);}
 // ---- the version, small under the title ----
-window.VERSION='v0.2.0';
+window.VERSION='v0.2.1';
 {const v=document.createElement('p');v.id='bVer';v.textContent='残火の塔 討伐 '+VERSION;v.style.cssText='margin:14px 0 0;text-align:center;font-size:11px;letter-spacing:.2em;color:#6a5e4e';$('bTitle').querySelector('.bx').appendChild(v);}
 // ---- the run, kept in this browser so a closed app picks up where it was ----
 const KEY='ashveil_hunt_run';

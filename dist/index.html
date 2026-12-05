@@ -1627,7 +1627,7 @@ function damageEnemy(e,dmg,heavy,nx,nz,src){if(src===undefined)src=player;if(src
   const kb=e.T.boss?0:heavy?.55:(e.state==='wind'||e.state==='act')?0:.25;e.x+=nx*kb;e.z+=nz*kb;collide(e);
   shock(new THREE.Vector3(e.x-nx*e.r*.8,e.hitY,e.z-nz*e.r*.8),[1,.75,.4],e.c.splat,heavy);if(window.VOXFX)VOXFX.hit(e,nx,nz,heavy);
   if(e.hp<=0){killEnemy(e);return;}
-  if(src===player){e.thP=(e.thP||0)+dmg;if(window.__party)__party.addPUlt(dmg*.16);}
+  if(src===player){e.thP=(e.thP||0)+dmg;if(window.__party)__party.addPUlt(Math.min(4,dmg/Math.max(1,e.max)*(e.T.boss?40:8)));}
   if(e.T.boss){e.poise=(e.poise||0)+dmg*(heavy?1.4:1);if(e.poise>e.max*.13&&e.state!=='act'){e.poise=-e.max*.06;e.state='stag';e.pt=0;e.stT=1.2;e.c.slashing=false;e.c.atkOn=false;e.yOff=0;shake=Math.max(shake,.25);}return;}
   const _sl=window.__stg||1,_sm=e.T.small&&!e.elite,_st=e.elite||e.T.sturdy;
   if(_sm?(heavy||(e.state!=='wind'&&e.state!=='act')):_sl>=2&&!(_st&&e.state==='act')){e.state='stag';e.pt=0;e.stT=heavy?.65:.28;e.c.slashing=false;e.c.atkOn=false;}
@@ -1639,7 +1639,7 @@ function killEnemy(e){if(window.__hs)__hs.onKill(e);onKillRes(e);RUNST.kills++;i
 const FOE_N={skel:'スケルトン',archer:'弓スケルトン',ooze:'粘体',rust:'錆喰い',imp:'小鬼',eye:'浮遊する眼',mimic:'擬態箱'};
 let LASTHIT='何か';const foeName=e=>!e||e===player?'自らの火':(e.elite?'精鋭の':'')+(e.T.name||FOE_N[e.kind]||'何か');
 function hurtPlayer(dmg,nx,nz,kb=.55){if(player.dead||player.inv>0)return;if(player.iframe){if(relN('ghost')&&player.ghostArm){player.ghostArm=false;player.ghostN=1;}onDodge();return;}
-  const hm=preHit();if(hm===0)return;const h0=player.hp;player.hp-=dmgTaken(dmg)*hm*(window.__party?__party.guardK():1);postHit(h0-player.hp);if(window.__party)__party.addPUlt((h0-player.hp)*.35);player.c.flash=.25;hitstop=Math.max(hitstop,.09);shake=Math.max(shake,.26);
+  const hm=preHit();if(hm===0)return;const h0=player.hp;player.hp-=dmgTaken(dmg)*hm*(window.__party?__party.guardK():1);postHit(h0-player.hp);if(window.__party)__party.addPUlt((h0-player.hp)/player.max*25);player.c.flash=.25;hitstop=Math.max(hitstop,.09);shake=Math.max(shake,.26);
   if(!player.poised){player.stun=Math.max(player.stun,.4);player.state='free';player.c.slashing=false;player.drink=-1;player.combo=0;player.comboT=0;player.x+=nx*kb;player.z+=nz*kb;collide(player);}
   $('vig').style.boxShadow='inset 0 0 160px rgba(200,20,20,.85)';setTimeout(()=>$('vig').style.boxShadow='',180);
   if(player.hp<=0){if(relN('endure')&&!player.endured){player.endured=true;player.hp=1;banner('— 不屈 —');}else{player.hp=0;player.dead=true;player.dieT=0;showOver(false);}}}
@@ -1654,7 +1654,7 @@ function enemyHit(e,A){
   if(player.dead||player.inv>0)return;const dx=player.x-e.x,dz=player.z-e.z,d=Math.hypot(dx,dz)||1;
   if(d-e.r-player.r>A.reach||angDiff(Math.atan2(dx,dz),e.face)>A.arc)return;
   if(player.iframe){if(relN('ghost')&&player.ghostArm){player.ghostArm=false;player.ghostN=1;}onDodge();return;}
-  const hm=preHit();if(hm===0)return;LASTHIT=foeName(e);const h0=player.hp;player.hp-=dmgTaken(A.dmg*LV()*1.2*(e.elite?1.45:1))*hm*(window.__party?__party.guardK():1);postHit(h0-player.hp);if(window.__party)__party.addPUlt((h0-player.hp)*.35);if(e.T.onHit)e.T.onHit(e);player.c.flash=.25;hitstop=Math.max(hitstop,.09);shake=.26;
+  const hm=preHit();if(hm===0)return;LASTHIT=foeName(e);const h0=player.hp;player.hp-=dmgTaken(A.dmg*LV()*1.2*(e.elite?1.45:1))*hm*(window.__party?__party.guardK():1);postHit(h0-player.hp);if(window.__party)__party.addPUlt((h0-player.hp)/player.max*25);if(e.T.onHit)e.T.onHit(e);player.c.flash=.25;hitstop=Math.max(hitstop,.09);shake=.26;
   if(!player.poised){player.stun=Math.max(player.stun,.4);player.state='free';player.c.slashing=false;player.drink=-1;player.combo=0;player.comboT=0;}
   player.x+=dx/d*.55;player.z+=dz/d*.55;collide(player);
   shock(new THREE.Vector3(player.x-dx/d*.2,1,player.z-dz/d*.2),[1,.22,.12],null,false);
@@ -5825,7 +5825,7 @@ const css=`
 `;
 {const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);}
 // ---- the version, small under the title ----
-window.VERSION='v0.2.0';
+window.VERSION='v0.2.1';
 {const v=document.createElement('p');v.id='bVer';v.textContent='残火の塔 討伐 '+VERSION;v.style.cssText='margin:14px 0 0;text-align:center;font-size:11px;letter-spacing:.2em;color:#6a5e4e';$('bTitle').querySelector('.bx').appendChild(v);}
 // ---- the run, kept in this browser so a closed app picks up where it was ----
 const KEY='ashveil_hunt_run';

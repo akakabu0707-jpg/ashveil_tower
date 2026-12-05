@@ -97,11 +97,11 @@ rep("y:src&&src!==player?1.15:.65","y:src&&src!==player&&!src.ally?1.15:.65")
 rep("  const tg=e.tgt||player,isP=tg===player,tgDead=isP&&player.dead;",
     "  if("+P+"&&e.state==='chase')__party.pickTarget(e,dt);\n  const tg=e.tgt||player,isP=tg===player||!!tg.ally,tgDead=tg===player?player.dead:!!tg.dead;")
 # threat / ult gauge from the knight's blows; player getting hit charges too
-rep("  if(src===player)e.tgt=null;","  if(src===player){e.thP=(e.thP||0)+dmg;if("+P+")__party.addPUlt(dmg*.16);}")
+rep("  if(src===player)e.tgt=null;","  if(src===player){e.thP=(e.thP||0)+dmg;if("+P+")__party.addPUlt(Math.min(4,dmg/Math.max(1,e.max)*(e.T.boss?40:8)));}")
 rep("const hm=preHit();if(hm===0)return;const h0=player.hp;player.hp-=dmgTaken(dmg)*hm;postHit(h0-player.hp);",
-    "const hm=preHit();if(hm===0)return;const h0=player.hp;player.hp-=dmgTaken(dmg)*hm*("+P+"?__party.guardK():1);postHit(h0-player.hp);if("+P+")__party.addPUlt((h0-player.hp)*.35);")
+    "const hm=preHit();if(hm===0)return;const h0=player.hp;player.hp-=dmgTaken(dmg)*hm*("+P+"?__party.guardK():1);postHit(h0-player.hp);if("+P+")__party.addPUlt((h0-player.hp)/player.max*25);")
 rep("const hm=preHit();if(hm===0)return;LASTHIT=foeName(e);const h0=player.hp;player.hp-=dmgTaken(A.dmg*LV()*1.2*(e.elite?1.45:1))*hm;postHit(h0-player.hp);",
-    "const hm=preHit();if(hm===0)return;LASTHIT=foeName(e);const h0=player.hp;player.hp-=dmgTaken(A.dmg*LV()*1.2*(e.elite?1.45:1))*hm*("+P+"?__party.guardK():1);postHit(h0-player.hp);if("+P+")__party.addPUlt((h0-player.hp)*.35);")
+    "const hm=preHit();if(hm===0)return;LASTHIT=foeName(e);const h0=player.hp;player.hp-=dmgTaken(A.dmg*LV()*1.2*(e.elite?1.45:1))*hm*("+P+"?__party.guardK():1);postHit(h0-player.hp);if("+P+")__party.addPUlt((h0-player.hp)/player.max*25);")
 # boss blows: lock marked shapes during the wind, no turning once locked, land them during the act
 rep("    case 'wind':{const A=e.atk,k=Math.min(1,e.pt/(A.wind*TELE*(e.elite?.85:1)));\n      if(T.ranged){if(k<.72&&!tgDead)e.face=Math.atan2(dx,dz);}\n      else if(k<.6){e.face=Math.atan2(dx,dz);if(gap>A.reach*.7){",
     "    case 'wind':{const A=e.atk,k=Math.min(1,e.pt/(A.wind*TELE*(e.elite?.85:1)));if(window.__zones)__zones.windTick(e,A);\n      if(T.ranged){if(k<.72&&!tgDead)e.face=Math.atan2(dx,dz);}\n      else if(k<.6&&!e.zone){e.face=Math.atan2(dx,dz);if(gap>A.reach*.7&&!A.zone){")
